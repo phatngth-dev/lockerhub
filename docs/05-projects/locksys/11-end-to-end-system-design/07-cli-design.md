@@ -206,7 +206,7 @@ Paging flags:
 | Flag | Effect |
 |---|---|
 | `--page-size <n>` | Requests `n` records per page. The CLI passes the value to the API pagination parameters document 08 defines. Writers mark the parameter names Proposed, because `docs/05-projects/locksys/05-development/api-contracts.md` Section 2 records the planned pagination rule as a JSON:API envelope promise (ADR-001, Proposed) and the legacy code rule as Unknown. |
-| `--page <n>` / `--page-token <token>` | Selects the page directly. The CLI supports whichever cursor form document 08 confirms and rejects the other form with a usage error. |
+| `--page <n>` / `--page-token <token>` | The user selects a specific page with this flag. The CLI supports whichever cursor form document 08 confirms and rejects the other form with a usage error. |
 | `--all` | Follows every next page until the API returns no further token, printing one progress line per page on stderr. The CLI emits all records in one payload. |
 
 Writers cap `--page-size` at a documented maximum (Proposed 500) and exit 2 above the cap, so one flag never triggers an unbounded scan. Writers route the cap decision to document 08 in the traceability note.
@@ -324,7 +324,7 @@ battery        82%
 alerts         none
 ```
 
-Writers treat every value in the sequence as illustrative sample data marked Assumption. The sequence demonstrates two output shapes the CLI must render: a multi-row table for `tenant list`, and a field block for a single-record diagnostics read. The UI Designer keeps both shapes inside the 1200 x 760 canvas without horizontal scrolling at the stated padding, and the designer records any overflow decision against this frame plan rather than silently shrinking text below readability.
+Writers treat every value in the sequence as illustrative sample data marked Assumption. The sequence demonstrates two output shapes the CLI must render: a multi-row table for `tenant list`, and a field block for a single-record diagnostics read. The UI Designer keeps both shapes inside the 1200 x 760 canvas without horizontal scrolling at the stated padding, and the designer records any overflow decision against this frame plan and shrinks no text below readability in silence.
 
 ## 10. Verification hooks
 

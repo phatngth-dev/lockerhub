@@ -38,10 +38,10 @@ Both owners sign acceptance here: Outgoing owner [name and date]. Incoming owner
 ## Quality rules
 
 - Writer transfers artifacts by path and grants access before the meeting, never after.
-- Writer lists open defects and risks honestly with statuses and owners.
+- Writer lists open defects and risks with statuses and owners.
 - Reviewer rejects handovers without a signed acceptance block.
 - Writer schedules a follow-up review in [review date] and logs unresolved items as actions.
-- Incoming owner confirms each transferred item during the meeting and records gaps immediately.
+- Incoming owner confirms each transferred item during the meeting and records gaps in the handover notes.
 
 ## Traceability and status note
 

@@ -31,7 +31,7 @@ The pack ships 20 agent definition files under `LockSys-OpenCode-Prompt-Pack-v1.
 
 Installation state rules out native invocation today. This activity verified both absences on 2026-12-15: the repository root holds no `.opencode/` directory, and `~/.config/opencode/agents` does not exist. OpenCode therefore exposes none of the A0 to A19 pack profiles as configured agents in this repository today.
 
-This harness instead exposes general and explore subagents. Phase 00 therefore runs general subagents under role assignments (A1, A2, A5/A6, A18, coordinated by A0) rather than native A-profile invocation. This document states the arrangement plainly: role assignment through a general subagent carried this activity, and no configured `a02-standards-regulatory-researcher` subagent ran here. Readers must not cite this document as evidence of native A-profile execution.
+This harness instead exposes general and explore subagents. Phase 00 therefore runs general subagents under role assignments (A1, A2, A5/A6, A18, coordinated by A0). Native A-profile invocation did not happen here. This document states the arrangement plainly: role assignment through a general subagent carried this activity, and no configured `a02-standards-regulatory-researcher` subagent ran here. Readers must not cite this document as evidence of native A-profile execution.
 
 == 4. Skills readiness
 

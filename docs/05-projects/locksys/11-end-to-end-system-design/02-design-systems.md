@@ -87,7 +87,7 @@ Writers build each M3 theme at the system layer. Writers name colour roles as sy
 
 ### 3.2 Colour roles
 
-Writers retrieved the Material Design 3 colour roles page on 2026-12-15 (https://m3.material.io/styles/color/roles). The page states that colour roles are tokenized, that teams apply colours only in the intended pairs and layering orders, and that the system builds accessible pairings such as a surface colour with its paired text colour. Writers use these role groups:
+Writers retrieved the Material Design 3 colour roles page on 2026-12-15 (https://m3.material.io/styles/color/roles). The page states that Material Design 3 tokenizes colour roles, that teams apply colours only in the intended pairs and layering orders, and that the system builds accessible pairings such as a surface colour with its paired text colour. Writers use these role groups:
 
 - Primary group: `primary` for high-emphasis fills, text, and icons, `on-primary` for text and icons on primary, `primary-container` for standout fills such as a FAB, and `on-primary-container` for text and icons on primary container.
 - Secondary group: `secondary`, `on-secondary`, `secondary-container`, and `on-secondary-container` for less prominent elements such as filter chips and tonal buttons.

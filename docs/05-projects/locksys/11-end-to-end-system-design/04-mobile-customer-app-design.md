@@ -87,7 +87,7 @@ Writers inherit row M3 rental steps and row M5 mobile confirmation steps from `d
 
 Writers keep the assignment result read-only on A2. Writers route a manual override request to the platform and record the reason through the platform flow under FR-017. Writers do not let the customer edit the assigned locker identity on the phone.
 
-Writers place plan change, cancellation, and renewal actions on Rentals detail and Account surfaces rather than inside the first rental purchase step:
+Writers place plan change, cancellation, and renewal actions on Rentals detail and Account surfaces. The first rental purchase step carries none of these actions:
 
 - FR-052 upgrade takes immediate effect and downgrade takes effect at the next billing cycle, with prorated billing and feature adjustment.
 - FR-053 cancellation shows request state, confirmation, data retention handling, and a reactivation option.

@@ -8,7 +8,7 @@ The owner directed the CLI path instead of the desktop app on 2026-12-15. The bu
 
 1. `openpencil import` creates a blank seed document once.
 2. `openpencil eval` (Figma plugin API) clears the seed page per screen.
-3. `openpencil tool call render` renders each screen as native OpenPencil JSX (the same `render` tool the MCP server exposes). No HTML authoring remains in the build; an earlier HTML-import scaffold was discarded at the owner's direction.
+3. `openpencil tool call render` renders each screen as native OpenPencil JSX (the same `render` tool the MCP server exposes). No HTML authoring remains in the build; the owner discarded an earlier HTML-import scaffold.
 4. `openpencil export --node <frame id>` writes one PNG per frame plus one PDF per frame. `build_mockups.py` merges the 12 PDFs into `locksys-mockup.pdf` (12 pages).
 5. Verification runs through the MCP toolset: `openpencil tool call get_page_tree` (depth 1) confirms each file holds one root frame with the mandated name and size. All 12 frames verified 2026-12-15.
 

@@ -26,6 +26,6 @@ Expected output ends with PASS when all conditions hold: page count above zero, 
 
 ## Current state note
 
-The 2026-12-15 build produced 71 pages with headings PASS and images=22. Mockup frames M1 to M12 (generic set) and S1/W/A/C surface frames (end-to-end set) render natively in OpenPencil through the headless CLI (`docs/mockup/source/build_mockups.py` and `build_surface_mockups.py`); each mockup page embeds the exported PNG.
+The 2026-12-15 build produced 80 pages with headings PASS and images=22. Mockup frames M1 to M12 (generic set) and S1/W/A/C surface frames (end-to-end set) render natively in OpenPencil through the headless CLI (`docs/mockup/source/build_mockups.py` and `build_surface_mockups.py`); each mockup page embeds the exported PNG.
 
 Sources are fixed in the `SECTIONS` list inside `build_pdf.py`. A missing source file fails the build on purpose.

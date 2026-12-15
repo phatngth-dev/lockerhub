@@ -47,7 +47,7 @@ Writer states coding and synthesis steps in [synthesis method], finding severity
 
 ## Quality rules
 
-- Writer recruits participants who match the defined user groups and states sample limits honestly.
+- Writer recruits participants who match the defined user groups, states sample limits, and names who the sample excludes.
 - Writer pilots tasks and fixes confusing wording before real sessions.
 - Reviewer rejects findings without participant evidence or session references.
 - Writer separates observations from interpretations in every finding.
