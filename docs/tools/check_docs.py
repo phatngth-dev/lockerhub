@@ -4,7 +4,7 @@
 Usage: python3 docs/tools/check_docs.py   (exit 1 if any gate FAILs)
 Gates: G-LINK, G-TRACE, G-ID-COVER, G-PHRASE, G-STANDARDS, G-PROSE, G-MOCKUP, G-PDF
 G-PROSE is a manual stop-slop pass recorded in the plan file; this script reports SKIP.
-G-PDF checks existence/size here; full content check lives in docs/pdf/build_pdf.py --check.
+G-PDF requires the built PDF plus all 12 mockup PNGs; full content check lives in docs/pdf/build_pdf.py --check.
 """
 import re
 import sys
@@ -110,8 +110,9 @@ def gate_mockup():
 
 def gate_pdf():
     pdf = DOCS / "pdf/LockSys-Communication-Pack.pdf"
-    ok = pdf.exists() and pdf.stat().st_size > 10000
-    report("G-PDF", ok, f"size={pdf.stat().st_size if pdf.exists() else 0}")
+    images = len(list((DOCS / "mockup").glob("m*.png")))
+    ok = pdf.exists() and pdf.stat().st_size > 10000 and images == 12
+    report("G-PDF", ok, f"size={pdf.stat().st_size if pdf.exists() else 0} images={images}")
 
 
 def main():

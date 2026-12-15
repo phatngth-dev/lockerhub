@@ -1,6 +1,6 @@
 # PDF communication pack
 
-`LockSys-Communication-Pack.pdf` builds from the markdown sources in `docs/` and the mockup PNGs in `docs/mockup/` through `build_pdf.py`.
+`LockSys-Communication-Pack.pdf` builds from the markdown sources in `docs/` through `build_pdf.py`. Mockup pages embed the PNGs in `docs/mockup/` once the mockup phase exports them; until then each mockup page carries its frame specification and a pending-export note.
 
 ## Toolchain
 
