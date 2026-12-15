@@ -82,6 +82,8 @@ Writers state the limit of automated scanning plainly. A scan result proves only
 
 Writers record one trace tension for the QA Engineer to resolve before the first run. NFR-024 in [test-plans.md](../06-verification/test-plans.md) Section 4 still states WCAG 2.1 AA. This document and the office design target WCAG 2.2 AA checks. Writers test to the WCAG 2.2 target in the governing header and writers flag the NFR-024 row for owner correction. Writers change no NFR text in this document.
 
+**WCAG reconciliation (AG-08).** Writers record the reconciliation in this section and preserve both positions in C-71 in `docs/05-projects/locksys/10-maintenance/contradiction-log.md`. WCAG 2.2 AA governs new frame checks in this document and in documents 02 to 06 in this folder. Writers carry the DESIGN.md Section 3 contrast ratios as provenance only and claim no measured result from the source ratios. The input border defect at 1.5:1 stays open against the stated at least 3:1 requirement until an owner lands a token patch, and writers carry the defect forward as OD-07. Writers keep every DESIGN.md Section 3 keyboard, touch target, and screen reader checklist item Not run until a test record exists. Writers close C-71 only on a Sponsor/QA decision record that names the governing WCAG version for new frame checks and for the NFR-024 correction.
+
 ### 2.4 SignalR realtime update tests for FR-009
 
 Writers test the SignalR push pattern from Section 3.4 of [03-web-office-design.md](03-web-office-design.md) against TH-FR-009 and FR-009.

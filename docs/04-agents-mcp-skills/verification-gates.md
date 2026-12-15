@@ -14,3 +14,12 @@ This document defines the eight verification gates for the documentation framewo
 | G-PDF | PDF pack builds, extracts headings, and embeds all mockup images | `python3 docs/pdf/build_pdf.py --check` | The command prints PASS for pages, headings, and images, and prints `images=12` |
 
 The main session reruns a failed gate after the owning batch fixes the finding. A fix that touches prose reruns the prose pass. A fix that touches links, IDs, phrases, standards, images, or the PDF reruns every gate that reads the changed files.
+
+## Mapping notes: Security and Operations gates (AG-07)
+
+Writers map the two specv2 Section 8 gates that carry no standalone G gate in the table above to the owning design sections. Writers renumber no gate and rename no gate in this section.
+
+| specv2 Section 8 gate | Owning sections now | Evidence posture writers apply |
+|---|---|---|
+| Security | [10-security-design.md](../05-projects/locksys/11-end-to-end-system-design/10-security-design.md) Section 2 (Authentication per surface), Section 3 (Authorization matrix), Section 4 (Offline credential risk assessment), Section 5 (Device and MQTT security), Section 6 (Data protection per surface), and Section 7 (Threat table per surface), verified through [11-verification-design.md](../05-projects/locksys/11-end-to-end-system-design/11-verification-design.md) Section 2.5 (Role-view authorization matrix tests) and Section 7.4 (Idempotency, concurrency, and tenant isolation tests) | Writers mark every control Proposed and Untested until a test or audit record exists. A gate runner follows the owning sections and records the same pass evidence the runner records for the table gates. |
+| Operations | [11-verification-design.md](../05-projects/locksys/11-end-to-end-system-design/11-verification-design.md) Section 9 (Evidence and reporting) for the record fields, and Section 9.2 (Gate dashboard fields) for the dashboard pass view, with incident and recovery procedure detail in [runbook.md](../05-projects/locksys/08-operations/runbook.md) | Writers compute every dashboard figure only from executed runs with five-part records. Writers show Unknown items as Unknown and never convert an Unknown into a pass. |

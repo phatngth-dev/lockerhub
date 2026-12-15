@@ -103,6 +103,9 @@ DESIGN.md Section 2 states component state styling. Writers restate the load-bea
 | Modal | White background, black overlay at 50 percent opacity, focus trap, Escape closes, focus returns to the trigger. | Proposed |
 | Error banner | Error Light #FEE2E2 with Error left border for errors, Warning Light #FEF3C7 with Warning left border for warnings, Neutral 100 with Secondary left border for success, Info Light #DBEAFE with Info left border for information. | Proposed |
 | Loading and skeleton | Neutral 200 skeleton background with shimmer, spinner rotation 1s linear. | Proposed |
+| Navigation | Desktop bar draws the Logo, five destinations (Dashboard, Facilities, Lockers, Users, Settings), and a user icon entry. Mobile bar draws a hamburger button and the LockSys label. The navigation landmark carries role `navigation` and `aria-label="Main navigation"`. The hamburger button carries `aria-expanded` and `aria-controls`. The active destination carries `aria-current="page"`. DESIGN.md states no active or hover visual values for Navigation. Status for active and hover visual values: Unknown. | Proposed |
+
+The Navigation row traces to DESIGN.md Section 2, Navigation subsection. Writers keep every value the source does not state as Unknown.
 
 Icon set and icon size tokens: Unknown in DESIGN.md. The EXPERIENCE screen inventory and the DESIGN component specs use status colour dots and emoji-free text labels in most places, and the mockup task records any icon choice as an Assumption.
 

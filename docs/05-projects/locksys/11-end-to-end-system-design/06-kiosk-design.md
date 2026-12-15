@@ -90,6 +90,7 @@ Trace: FR-018, FR-019, FR-020, FR-021, FR-022, FR-023, and FR-024 in `../modules
 6. Failure path: the kiosk states the failure in text beside the entry control and keeps the session open for another presentation. FR-022 applies five failures for a 30-minute lockout, ten failures for permanent revocation, lockout alerts, and counter reset on success. The kiosk shows lockout and revocation states as text with an attendant help path and grants no access during lockout.
 7. Revocation path: FR-024 invalidates a revoked credential instantly, terminates active sessions, and logs the revocation with no reactivation path. The kiosk denies a revoked credential at presentation and shows a contact-support message with no credential detail.
 8. Grant path: the kiosk shows the locker number only after a grant. The device layer then moves the locker through the states in Section 5, and the kiosk confirms door opening from the door sensor before the kiosk tells the customer to take the contents.
+9. IT asset checkout entry: the employee presents a badge and enters a PIN at the kiosk to start Journey E in `01-discovery-ba-domain.md` Section 5.5. The platform validates the presentation and the checkout authorization under FR-032 in `docs/05-projects/locksys/modules/it-assets.md` before the device layer assigns and opens a charging locker. Writers reuse the M6 PIN pattern for this step and land no new frame in this patch.
 
 ### 3.3 Courier deposit assist and parcel pickup on the M9 pattern
 

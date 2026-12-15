@@ -29,6 +29,7 @@ Writers use the frame prefixes that the surface documents assign. W names web of
 | 09-e2e-architecture.md | System Architect | ISO/IEC/IEEE 42010:2022 | All surfaces (end-to-end architecture) | None listed in the Phase 3 brief. Document 09 lands in parallel with this index. |
 | 10-security-design.md | Security Consultant | ISO/IEC 27001:2022 | All surfaces (security design across the set) | None listed in the Phase 3 brief. Document 10 lands in parallel with this index. |
 | 11-verification-design.md | QA Consultant | ISO/IEC/IEEE 29119 series | All surfaces (verification design across the set) | None listed in the Phase 3 brief. Document 11 lands in parallel with this index. |
+| [12-ideals-anchor-map.md](12-ideals-anchor-map.md) | Business Analyst and Technical Writer | ISO/IEC/IEEE 29148:2018; ISO/IEC/IEEE 15289 | All surfaces anchor (ideals provenance traced to surface documents, frames, and module files) | None new. Writers assign no new frame in this map and trace M, W, A, and C frames through Sections 4 and 5. |
 
 Writers cite every standard from the register rows in [docs/00-framework/standards-register.md](../../../00-framework/standards-register.md). Writers record the disclosed 15288 edition mismatch from register row 15288 and claim no clause content from memory. The register states the 15288 scope; document 01 names both editions through that row.
 

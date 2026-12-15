@@ -52,6 +52,23 @@ Writers mark ASTAKE-INT-01 Assumption. The integrator acts through the platform 
 
 Writers record ACT-09 Finance Manager once. Rentals module text also names a Finance Admin label in `docs/05-projects/locksys/modules/rentals.md` Actors. Writers treat that label as the same ACT-09 actor until an owner records a separate finance role.
 
+Writers map each source persona label in Section 3 of `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/epic.md` to the register in this section. Writers mark each judgment mapping Assumption.
+
+| Source persona label (epic.md Section 3) | ACT ID or grouped entry | Rationale | Basis |
+|---|---|---|---|
+| Platform Admin | ACT-01 | The source label matches the register name exactly. | Exact label |
+| Tenant Admin | ACT-02 | The source label matches the register name exactly. | Exact label |
+| Site Manager | ACT-03 | The source label matches the register name exactly. | Exact label |
+| Staff Operator | Grouped Support/Operations, across ACT-03, ACT-06, ACT-08, and ACT-12 | The source assigns daily locker operations to front line staff across site, IT asset, maintenance, and support duties. | Assumption (judgment mapping) |
+| Customer / Member | ACT-04 End User (Customer) | The source assigns parcel pickup and locker use to the end user actor the register names ACT-04. | Assumption (judgment mapping) |
+| Courier / Delivery | ACT-05 Courier | The source assigns parcel deposit to the courier actor the register names ACT-05. | Assumption (judgment mapping) |
+| Technician | ACT-08 Maintenance Technician | The source assigns hardware maintenance to the technician actor the register names ACT-08. | Assumption (judgment mapping) |
+| Evidence Officer | ACT-07 Law Enforcement Officer | The source defines the role as a law enforcement evidence custodian, and the register assigns custody duties to ACT-07. | Assumption (judgment mapping) |
+| IT Admin | ACT-06 | The source label matches the register name exactly. | Exact label |
+| Corporate Account Manager | ACT-09 Finance Manager | The source assigns invoice and cost allocation duties to a billing administrator, and the register assigns invoice duties to ACT-09. | Assumption (judgment mapping) |
+| Finance Admin | ACT-09 Finance Manager | The source assigns revenue and reconciliation duties to a finance actor, and writers already treat the Finance Admin label as ACT-09 in the paragraph before this table. | Assumption (judgment mapping) |
+| Compliance Auditor | ACT-11 Security Auditor | The source assigns audit log export and compliance verification to an auditor actor, and the register assigns compliance log review to ACT-11. | Assumption (judgment mapping) |
+
 ## 3. Surface inventory
 
 Writers assign each surface one governing later document in this folder, numbered 03 to 08. Writers combine the platform API and the device layer in one governing document because the API issues commands to the device layer and no discovery source separates their contracts.
@@ -124,6 +141,19 @@ Writers write each step in execution order. Writers mark each surface change as 
 5. The Tenant Admin registers users, assigns roles, and enforces MFA under FR-073, FR-076, and FR-077 in `docs/05-projects/locksys/01-requirements/srs.md` Section 6.13. Handoff: web office to identity service inside the platform.
 6. The Tenant Admin builds the facility hierarchy Site, Zone, LockerBank, and LockerUnit under FR-008 in `docs/05-projects/locksys/01-requirements/srs.md` Section 6.2. Handoff: web office to device layer registration.
 7. The Tenant Admin activates the subscription and payment under FR-050 in `docs/05-projects/locksys/modules/rentals.md` and FR-055 to FR-058 in `docs/05-projects/locksys/01-requirements/srs.md` Section 6.10. Handoff: web office to billing inside the platform.
+
+### 5.5 Journey E: IT asset checkout and check-in
+
+Writers trace this journey to Journey 3 in `ideals/ReSys.AnyLock/bmad-output/EXPERIENCE.md` and to FR-031 to FR-036 in `docs/05-projects/locksys/modules/it-assets.md`. Writers state the frame posture plainly: frames today reuse M2 locker detail and A4-style staff patterns, and writers land no new frame in this patch.
+
+1. The employee presents a badge and enters a PIN at the kiosk. Handoff: kiosk to platform API.
+2. The platform checks authorization for the checkout under FR-032 in `docs/05-projects/locksys/modules/it-assets.md`. The platform denies the checkout on an authorization failure and records the denial. Handoff: platform API to kiosk.
+3. The platform checks the device battery at or above 80 percent under FR-032 in `docs/05-projects/locksys/modules/it-assets.md`. Battery branch: the platform offers an alternative fully charged device when the first device sits below 80 percent. Handoff: platform API to kiosk, with the accepted device identity.
+4. The platform assigns a charging locker under FR-032 in `docs/05-projects/locksys/modules/it-assets.md`, and the web office watches the charging state under FR-034 in the same module file. No-charging-locker branch: the platform notifies ACT-06 IT Admin when no charging locker remains available, and the kiosk states the wait in text. Handoff: platform API to device layer and to web office.
+5. The device layer opens the assigned locker, and the employee retrieves the device and closes the door. Handoff: device layer to kiosk.
+6. The platform records the checkout and sends a confirmation under FR-032 in `docs/05-projects/locksys/modules/it-assets.md`. Handoff: platform API to kiosk and to the employee confirmation channel.
+7. The platform schedules a return reminder and starts return tracking under FR-032 in `docs/05-projects/locksys/modules/it-assets.md`. Handoff: platform API to notification delivery.
+8. Check-in: the employee returns the device, the platform validates the device condition, updates the asset status, releases the locker, and logs the check-in under FR-033 in `docs/05-projects/locksys/modules/it-assets.md`. Handoff: kiosk and device layer to platform API, and platform API to web office oversight under FR-031 to FR-036 in the same module file.
 
 ## 6. Domain rules
 
