@@ -1,21 +1,23 @@
 # Software Requirements Specification: LockSys Smart Locker Platform
 
-Governing standard: ISO/IEC/IEEE 29148:2018 Requirements engineering. See the standards register entry in `docs/00-framework/standards-register.md`.
-Owner role: `docs/01-roles/business-analyst.md`.
-Reviewers: product manager, system architect, QA engineer, sponsor/product owner, and compliance/privacy roles in `docs/01-roles/`.
-Requirement baseline: restated 2026-12-15 from the frozen sources listed in Section 2. Writers preserve every source ID and never renumber.
+You apply ISO/IEC/IEEE 29148:2018 Requirements engineering. You find the source, URL, and check date in [Standards register](../../../00-framework/standards-register.md).
+Business analyst owns this specification ([owner role](../../../01-roles/business-analyst.md)).
+Product manager, system architect, QA engineer, sponsor/product owner, and compliance/privacy roles review changes. You find role definitions in the [roles directory](../../../01-roles/).
+Business analyst restated the requirement baseline on 2026-12-15 from frozen sources in Section 2. You preserve source IDs and assign no new numbers.
+
+> Provenance: You read this specification standalone. Business analyst restated frozen source archives with IDs, priorities, targets, and acceptance items intact. You find full path traces in [requirement inventory](../10-maintenance/requirement-inventory.md) and [source-freeze manifest](../10-maintenance/source-freeze-manifest.md).
 
 ## 1. Purpose and scope
 
-This specification states what the LockSys platform shall do. Writers restated all 90 functional requirement IDs (FR-001 to FR-090) and all 39 non-functional requirement rows (NFR-001 to NFR-038, with NFR-016 duplicated in the source) from the frozen ideals baseline. Readers use this document to decide scope, to plan module work, and to write and run tests.
+You use this specification to set scope, plan module work, and write and run tests for LockSys. Business analyst restated 90 functional requirements (FR-001 to FR-090) and 39 non-functional rows (NFR-001 to NFR-038, NFR-016 twice) on 2026-12-15 from frozen source archives.
 
-Scope in: the 15 modules in Section 6, the actors in Section 3, and the interfaces in Section 8. Scope out: the ten excluded items in the [PRD scope](prd.md), custom hardware firmware, native mobile applications for v1, and on-premise deployment. The deployment exclusion conflicts with a self-hosted design elsewhere in the sources and stays Contradictory under C-06 in `10-maintenance/contradiction-log.md`.
+Scope covers the 15 modules in Section 6, the 12 actors in Section 3, and the interfaces in Section 8. Scope excludes the ten items listed under [PRD scope](prd.md), custom hardware firmware, native mobile applications for v1, and on-premise deployment. Authors of a self-hosted design in frozen sources conflict with the on-premise exclusion. You keep the conflict status Contradictory under C-06 in [contradiction log](../10-maintenance/contradiction-log.md) and preserve both positions.
 
 ## 2. References and sources
 
-Writers drew each functional requirement from one v2 file under `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/`. Section 6 names the exact file in the ideals source column. Writers drew the non-functional rows from `ideals/ReSys.AnyLock/bmad-output/prd.md` through the v2 SRS table in `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/srs.md`.
+You trace each FR row in Section 6 to a v2 FR plan file. The Section 6 Source column shows the compact label `v2 FR plan`. You find the archive path per FR in [requirement inventory](../10-maintenance/requirement-inventory.md). You trace NFR rows in Section 7 to PRD through the v2 SRS table, and inventory records the path per NFR row.
 
-The freeze manifest in `10-maintenance/source-freeze-manifest.md` records the frozen baseline. SSSS locker code under `SSSS/Intern/` supplies implementation evidence for module files. This specification carries no SSSS evidence column because module files record dated snapshot paths claim by claim. Writers mark every requirement here Proposed because the v2 source files state planning intent only: each v2 FR page states "Verified to exist as planning intent. Not implemented, not tested."
+The [source-freeze manifest](../10-maintenance/source-freeze-manifest.md) records the frozen baseline. You cite older locker-hub code as implementation evidence in module files, and you read code behaviour in plain LockSys terms in Appendix A. Module files record lineage and snapshot date claim by claim. This specification carries no evidence column. You mark each requirement Proposed: each v2 FR page states planning intent: "Verified to exist as planning intent. Not implemented, not tested."
 
 ## 3. Stakeholders, actors, and user classes
 
@@ -34,47 +36,46 @@ The freeze manifest in `10-maintenance/source-freeze-manifest.md` records the fr
 | ACT-11 | Security Auditor | Secondary | Reviews compliance logs, access trails, and audit reports |
 | ACT-12 | Support Agent | Secondary | Handles customer issues, tracks resolutions, and manages escalation |
 
-The v2 SRS adds the ACT numbers for traceability. The BMAD product brief names the same twelve personas without IDs in `ideals/ReSys.AnyLock/bmad-output/product-brief.md`.
+V2 SRS authors assign ACT-01 to ACT-12 numbers. BMAD product brief authors name the same 12 actors and assign no ACT numbers.
 
 ## 4. Overall description and constraints
 
-Writers describe LockSys as a planned multi-tenant SaaS platform that manages smart locker networks across parcels, IT assets, evidence, keys, rentals, and other verticals. The sources name a modular monolith with vertical slices, PostgreSQL 16 with row-level security, MQTT 5.0 telemetry, Redis, RabbitMQ, and TimescaleDB. The v2 charter records the .NET 8 baseline and flags its Microsoft end of support date of 2026-11-10 under contradiction C-13. Writers keep the stack statements as Proposed planning claims and keep design choices out of this specification.
+Frozen-source authors describe LockSys as a planned multi-tenant SaaS platform for smart locker networks across parcels, IT assets, evidence, keys, rentals, and other verticals. Authors specify a modular monolith with vertical slices, PostgreSQL 16 with row-level security, MQTT 5.0 telemetry, Redis, RabbitMQ, and TimescaleDB. Charter authors set the .NET 8 baseline and flag the Microsoft end of support date 2026-11-10 under contradiction C-13. You keep stack claims Proposed, and you keep design choices in architecture documents. You take requirement statements and test targets from this specification.
 
 ## 5. Evidence rules
 
-Writers apply the evidence vocabulary in `docs/00-framework/evidence-and-traceability.md`:
+You apply the evidence vocabulary from [evidence and traceability](../../../00-framework/evidence-and-traceability.md):
 
 | Status | Use in this specification |
 |---|---|
-
-| Implemented | Present in application or infrastructure artifacts, evidenced by SSSS source code at a dated snapshot |
+| Implemented | Older locker-hub code at a dated snapshot shows behaviour in running code |
 | Verified | Supported by an identifiable source, an approved requirement, a configuration, or a reproducible observation |
 | Tested | A real test or verification result exists and a record references it |
 | Approved | An authorized stakeholder accepted the decision and the approval record exists |
 | Proposed | Recommended or designed but not approved or implemented |
-| Assumption | Used provisionally and still requires confirmation |
+| Assumption | Used on a temporary basis and still requires confirmation |
 | Unknown | The available evidence does not establish the fact |
 | Contradictory | Relevant sources disagree and the conflict stays unresolved |
 
-Writers mark a requirement Implemented only with SSSS code evidence at a dated snapshot. Writers mark requirements Proposed where ideals planning sources state the requirement and no built evidence exists. Writers mark conflicts Contradictory and preserve both positions in `10-maintenance/contradiction-log.md`. The traceability matrix in [traceability-matrix.md](traceability-matrix.md) links each requirement to its module file, its story ID, and its test hook.
+You mark a requirement Implemented after dated older locker-hub code confirms the behaviour and the module file records lineage plus snapshot date. You mark Proposed where frozen planning sources state the requirement and no built code confirms the behaviour. You mark conflicts Contradictory and preserve both positions in [contradiction log](../10-maintenance/contradiction-log.md). You follow ID links to module file, story ID, and test hook in [traceability matrix](traceability-matrix.md).
 
 ## 6. Functional requirements
 
-Writers restate one FR file per row. The statement follows "System MUST ..." in the source and keeps the source wording. Priority counts across the 90 rows: Must 61, Should 25, Could 4. Status stays Proposed for every row for the reason in Section 2.
+You read one row per v2 FR file, 90 rows in total. The Statement column keeps source "System MUST ..." wording. Priority totals across the 90 rows: Must 61, Should 25, Could 4. You keep status Proposed on all 90 rows; Section 2 gives the reason.
 
 ### 6.1 Multi-Tenant Provisioning & Management (FR-001 to FR-007)
 
-| ID | Statement | Priority | Ideals source | Status |
+| ID | Statement | Priority | Source | Status |
 |---|---|---|---|---|
-| FR-001 | System MUST create tenants with unique slug, organization details, and subscription plan | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-001.md` | Proposed |
-| FR-002 | System MUST support white-label branding per tenant | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-002.md` | Proposed |
-| FR-003 | System MUST manage feature flags per tenant based on subscription | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-003.md` | Proposed |
-| FR-004 | System MUST configure SLA parameters per tenant | Should | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-004.md` | Proposed |
-| FR-005 | System MUST suspend tenants with data preservation | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-005.md` | Proposed |
-| FR-006 | System MUST export tenant data in JSON/CSV format | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-006.md` | Proposed |
-| FR-007 | System MUST delete tenant with PII anonymization | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-007.md` | Proposed |
+| FR-001 | System MUST create tenants with unique slug, organization details, and subscription plan | Must | v2 FR plan | Proposed |
+| FR-002 | System MUST support white-label branding per tenant | Must | v2 FR plan | Proposed |
+| FR-003 | System MUST manage feature flags per tenant based on subscription | Must | v2 FR plan | Proposed |
+| FR-004 | System MUST configure SLA parameters per tenant | Should | v2 FR plan | Proposed |
+| FR-005 | System MUST suspend tenants with data preservation | Must | v2 FR plan | Proposed |
+| FR-006 | System MUST export tenant data in JSON/CSV format | Must | v2 FR plan | Proposed |
+| FR-007 | System MUST delete tenant with PII anonymization | Must | v2 FR plan | Proposed |
 
-Acceptance items restated from the same v2 files for Multi-Tenant Provisioning & Management:
+You test FR-001 to FR-007 against these acceptance items:
 - FR-001: Slug is URL-safe and unique; Default admin user is provisioned; Welcome email is sent; RLS policies are applied; Audit event is recorded
 - FR-002: Custom logo upload; Custom color scheme; Custom domain with SSL; Branded notifications
 - FR-003: Features toggled per plan; Disabled features return 403; Changes are audited; Flags cached in Redis
@@ -85,14 +86,14 @@ Acceptance items restated from the same v2 files for Multi-Tenant Provisioning &
 
 ### 6.2 Facility Management (FR-008 to FR-011)
 
-| ID | Statement | Priority | Ideals source | Status |
+| ID | Statement | Priority | Source | Status |
 |---|---|---|---|---|
-| FR-008 | System MUST manage hierarchical facilities (Site → Zone → LockerBank → LockerUnit) | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-008.md` | Proposed |
-| FR-009 | System MUST provide real-time dashboard with WebSocket updates | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-009.md` | Proposed |
-| FR-010 | System MUST ingest MQTT telemetry from hardware controllers | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-010.md` | Proposed |
-| FR-011 | System MUST track ADA compliance per facility | Should | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-011.md` | Proposed |
+| FR-008 | System MUST manage hierarchical facilities (Site → Zone → LockerBank → LockerUnit) | Must | v2 FR plan | Proposed |
+| FR-009 | System MUST provide real-time dashboard with WebSocket updates | Must | v2 FR plan | Proposed |
+| FR-010 | System MUST ingest MQTT telemetry from hardware controllers | Must | v2 FR plan | Proposed |
+| FR-011 | System MUST track ADA compliance per facility | Should | v2 FR plan | Proposed |
 
-Acceptance items restated from the same v2 files for Facility Management:
+Acceptance items for FR-008 to FR-011:
 - FR-008: CRUD for each level; Parent-child relationships; ADA compliance tracking; Geolocation support
 - FR-009: Occupancy percentage per zone; Device health status; Active alerts; Data refreshes every 30 seconds; Loads within 2 seconds
 - FR-010: Validates against schema; Stored with tenant_id; Threshold monitoring; Supports 10,000+ devices; Queryable within 5 minutes
@@ -100,16 +101,16 @@ Acceptance items restated from the same v2 files for Facility Management:
 
 ### 6.3 Assignment Engine (FR-012 to FR-017)
 
-| ID | Statement | Priority | Ideals source | Status |
+| ID | Statement | Priority | Source | Status |
 |---|---|---|---|---|
-| FR-012 | System MUST auto-assign lockers based on parcel size | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-012.md` | Proposed |
-| FR-013 | System MUST assign lockers with charging awareness for IT assets | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-013.md` | Proposed |
-| FR-014 | System MUST assign lockers based on security level for evidence | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-014.md` | Proposed |
-| FR-015 | System MUST support subscription-based locker assignment | Should | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-015.md` | Proposed |
-| FR-016 | System MUST support day-use locker assignment | Should | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-016.md` | Proposed |
-| FR-017 | System MUST support manual override of automated assignments | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-017.md` | Proposed |
+| FR-012 | System MUST auto-assign lockers based on parcel size | Must | v2 FR plan | Proposed |
+| FR-013 | System MUST assign lockers with charging awareness for IT assets | Must | v2 FR plan | Proposed |
+| FR-014 | System MUST assign lockers based on security level for evidence | Must | v2 FR plan | Proposed |
+| FR-015 | System MUST support subscription-based locker assignment | Should | v2 FR plan | Proposed |
+| FR-016 | System MUST support day-use locker assignment | Should | v2 FR plan | Proposed |
+| FR-017 | System MUST support manual override of automated assignments | Must | v2 FR plan | Proposed |
 
-Acceptance items restated from the same v2 files for Assignment Engine:
+QA engineer checks FR-012 to FR-017 with these items:
 - FR-012: Finds lockers with size >= parcel; Prioritizes closest zone; Returns assignment within 500ms; Records audit event
 - FR-013: Checks battery level >=80%; Excludes maintenance lockers; Assigns charging-capable lockers
 - FR-014: Matches evidence security requirements; Enforces access controls; Logs chain of custody
@@ -119,17 +120,17 @@ Acceptance items restated from the same v2 files for Assignment Engine:
 
 ### 6.4 Access & Credentials (FR-018 to FR-024)
 
-| ID | Statement | Priority | Ideals source | Status |
+| ID | Statement | Priority | Source | Status |
 |---|---|---|---|---|
-| FR-018 | System MUST validate PIN-based access | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-018.md` | Proposed |
-| FR-019 | System MUST validate QR code access | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-019.md` | Proposed |
-| FR-020 | System MUST validate RFID access | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-020.md` | Proposed |
-| FR-021 | System MUST validate biometric access | Should | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-021.md` | Proposed |
-| FR-022 | System MUST enforce brute-force protection | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-022.md` | Proposed |
-| FR-023 | System MUST support guest access with temporary credentials | Should | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-023.md` | Proposed |
-| FR-024 | System MUST revoke credentials immediately | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-024.md` | Proposed |
+| FR-018 | System MUST validate PIN-based access | Must | v2 FR plan | Proposed |
+| FR-019 | System MUST validate QR code access | Must | v2 FR plan | Proposed |
+| FR-020 | System MUST validate RFID access | Must | v2 FR plan | Proposed |
+| FR-021 | System MUST validate biometric access | Should | v2 FR plan | Proposed |
+| FR-022 | System MUST enforce brute-force protection | Must | v2 FR plan | Proposed |
+| FR-023 | System MUST support guest access with temporary credentials | Should | v2 FR plan | Proposed |
+| FR-024 | System MUST revoke credentials immediately | Must | v2 FR plan | Proposed |
 
-Acceptance items restated from the same v2 files for Access & Credentials:
+You verify FR-018 to FR-024 with:
 - FR-018: 6-digit PIN validation; Returns within 200ms; Access event logged
 - FR-019: JWT token validation; Returns within 200ms; Access event logged
 - FR-020: RFID tag validation; Returns within 200ms; Access event logged
@@ -140,16 +141,16 @@ Acceptance items restated from the same v2 files for Access & Credentials:
 
 ### 6.5 Parcel Delivery & Pickup (FR-025 to FR-030)
 
-| ID | Statement | Priority | Ideals source | Status |
+| ID | Statement | Priority | Source | Status |
 |---|---|---|---|---|
-| FR-025 | System MUST support parcel pre-registration | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-025.md` | Proposed |
-| FR-026 | System MUST support courier deposit workflow | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-026.md` | Proposed |
-| FR-027 | System MUST support customer pickup with QR/PIN | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-027.md` | Proposed |
-| FR-028 | System MUST manage overdue parcels | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-028.md` | Proposed |
-| FR-029 | System MUST support return-to-sender workflow | Should | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-029.md` | Proposed |
-| FR-030 | System MUST support damage claims | Should | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-030.md` | Proposed |
+| FR-025 | System MUST support parcel pre-registration | Must | v2 FR plan | Proposed |
+| FR-026 | System MUST support courier deposit workflow | Must | v2 FR plan | Proposed |
+| FR-027 | System MUST support customer pickup with QR/PIN | Must | v2 FR plan | Proposed |
+| FR-028 | System MUST manage overdue parcels | Must | v2 FR plan | Proposed |
+| FR-029 | System MUST support return-to-sender workflow | Should | v2 FR plan | Proposed |
+| FR-030 | System MUST support damage claims | Should | v2 FR plan | Proposed |
 
-Acceptance items restated from the same v2 files for Parcel Delivery & Pickup:
+FR-025 to FR-030 acceptance items:
 - FR-025: Sender pre-registers parcel; Recipient notified; Assignment code generated
 - FR-026: Scans QR/enters code; Auto-assigns locker; Courier confirms deposit; Recipient notified; Hold period starts
 - FR-027: Validates credential; Opens locker; Confirms removal; Closes locker; Survey triggered
@@ -159,16 +160,16 @@ Acceptance items restated from the same v2 files for Parcel Delivery & Pickup:
 
 ### 6.6 IT Asset Management (FR-031 to FR-036)
 
-| ID | Statement | Priority | Ideals source | Status |
+| ID | Statement | Priority | Source | Status |
 |---|---|---|---|---|
-| FR-031 | System MUST register IT assets with metadata | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-031.md` | Proposed |
-| FR-032 | System MUST support checkout workflow with charging check | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-032.md` | Proposed |
-| FR-033 | System MUST support check-in workflow | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-033.md` | Proposed |
-| FR-034 | System MUST monitor charging status in real-time | Should | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-034.md` | Proposed |
-| FR-035 | System MUST schedule preventive maintenance | Should | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-035.md` | Proposed |
-| FR-036 | System MUST integrate with MDM/CMDB systems | Could | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-036.md` | Proposed |
+| FR-031 | System MUST register IT assets with metadata | Must | v2 FR plan | Proposed |
+| FR-032 | System MUST support checkout workflow with charging check | Must | v2 FR plan | Proposed |
+| FR-033 | System MUST support check-in workflow | Must | v2 FR plan | Proposed |
+| FR-034 | System MUST monitor charging status in real-time | Should | v2 FR plan | Proposed |
+| FR-035 | System MUST schedule preventive maintenance | Should | v2 FR plan | Proposed |
+| FR-036 | System MUST integrate with MDM/CMDB systems | Could | v2 FR plan | Proposed |
 
-Acceptance items restated from the same v2 files for IT Asset Management:
+Business analyst restates FR-031 to FR-036 acceptance items:
 - FR-031: Asset CRUD; Device type; Serial number; Ownership; Status tracking
 - FR-032: Validates authorization; Checks battery >=80%; Assigns charging locker; Records checkout; Confirmation sent
 - FR-033: Validates device condition; Updates status; Releases locker; Check-in logged
@@ -178,16 +179,16 @@ Acceptance items restated from the same v2 files for IT Asset Management:
 
 ### 6.7 Evidence Management (FR-037 to FR-042)
 
-| ID | Statement | Priority | Ideals source | Status |
+| ID | Statement | Priority | Source | Status |
 |---|---|---|---|---|
-| FR-037 | System MUST register evidence with metadata | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-037.md` | Proposed |
-| FR-038 | System MUST track chain of custody | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-038.md` | Proposed |
-| FR-039 | System MUST enforce access control based on role | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-039.md` | Proposed |
-| FR-040 | System MUST export evidence with chain of custody | Should | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-040.md` | Proposed |
-| FR-041 | System MUST manage evidence retention (7 years) | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-041.md` | Proposed |
-| FR-042 | System MUST maintain immutable audit trail | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-042.md` | Proposed |
+| FR-037 | System MUST register evidence with metadata | Must | v2 FR plan | Proposed |
+| FR-038 | System MUST track chain of custody | Must | v2 FR plan | Proposed |
+| FR-039 | System MUST enforce access control based on role | Must | v2 FR plan | Proposed |
+| FR-040 | System MUST export evidence with chain of custody | Should | v2 FR plan | Proposed |
+| FR-041 | System MUST manage evidence retention (7 years) | Must | v2 FR plan | Proposed |
+| FR-042 | System MUST maintain immutable audit trail | Must | v2 FR plan | Proposed |
 
-Acceptance items restated from the same v2 files for Evidence Management:
+You test FR-037 to FR-042 against:
 - FR-037: Evidence CRUD; Case number; Description; Chain of custody start
 - FR-038: Every access logged immutably; Transfers recorded; Digital signatures; Tamper-evident
 - FR-039: Role-based access; Clearance validation; Access denied (403); Security alerts
@@ -197,16 +198,16 @@ Acceptance items restated from the same v2 files for Evidence Management:
 
 ### 6.8 Key Management (FR-043 to FR-048)
 
-| ID | Statement | Priority | Ideals source | Status |
+| ID | Statement | Priority | Source | Status |
 |---|---|---|---|---|
-| FR-043 | System MUST register keys with RFID tags | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-043.md` | Proposed |
-| FR-044 | System MUST support key checkout | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-044.md` | Proposed |
-| FR-045 | System MUST support key return | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-045.md` | Proposed |
-| FR-046 | System MUST enforce access scheduling | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-046.md` | Proposed |
-| FR-047 | System MUST support bulk key checkout | Should | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-047.md` | Proposed |
-| FR-048 | System MUST track key location in real-time | Should | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-048.md` | Proposed |
+| FR-043 | System MUST register keys with RFID tags | Must | v2 FR plan | Proposed |
+| FR-044 | System MUST support key checkout | Must | v2 FR plan | Proposed |
+| FR-045 | System MUST support key return | Must | v2 FR plan | Proposed |
+| FR-046 | System MUST enforce access scheduling | Must | v2 FR plan | Proposed |
+| FR-047 | System MUST support bulk key checkout | Should | v2 FR plan | Proposed |
+| FR-048 | System MUST track key location in real-time | Should | v2 FR plan | Proposed |
 
-Acceptance items restated from the same v2 files for Key Management:
+Acceptance for FR-043 to FR-048:
 - FR-043: Key CRUD; RFID tag association; Key type; Location tracking
 - FR-044: Validates authorization; Assigns key; Records checkout; Hold period starts
 - FR-045: Validates return; Updates status; Releases assignment; Return logged
@@ -216,16 +217,16 @@ Acceptance items restated from the same v2 files for Key Management:
 
 ### 6.9 Rentals & Subscriptions (FR-049 to FR-054)
 
-| ID | Statement | Priority | Ideals source | Status |
+| ID | Statement | Priority | Source | Status |
 |---|---|---|---|---|
-| FR-049 | System MUST manage subscription plans | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-049.md` | Proposed |
-| FR-050 | System MUST activate subscriptions | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-050.md` | Proposed |
-| FR-051 | System MUST track usage metrics | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-051.md` | Proposed |
-| FR-052 | System MUST handle plan upgrades/downgrades | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-052.md` | Proposed |
-| FR-053 | System MUST process cancellations | Should | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-053.md` | Proposed |
-| FR-054 | System MUST manage renewals | Should | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-054.md` | Proposed |
+| FR-049 | System MUST manage subscription plans | Must | v2 FR plan | Proposed |
+| FR-050 | System MUST activate subscriptions | Must | v2 FR plan | Proposed |
+| FR-051 | System MUST track usage metrics | Must | v2 FR plan | Proposed |
+| FR-052 | System MUST handle plan upgrades/downgrades | Must | v2 FR plan | Proposed |
+| FR-053 | System MUST process cancellations | Should | v2 FR plan | Proposed |
+| FR-054 | System MUST manage renewals | Should | v2 FR plan | Proposed |
 
-Acceptance items restated from the same v2 files for Rentals & Subscriptions:
+QA engineer verifies FR-049 to FR-054 with:
 - FR-049: Plan CRUD; Feature mapping; Pricing configuration; Plan status management
 - FR-050: Plan selection; Payment processing; Feature enablement; Confirmation sent
 - FR-051: Locker usage hours; API calls; Storage usage; Real-time dashboard
@@ -235,16 +236,16 @@ Acceptance items restated from the same v2 files for Rentals & Subscriptions:
 
 ### 6.10 Billing & Payments (FR-055 to FR-060)
 
-| ID | Statement | Priority | Ideals source | Status |
+| ID | Statement | Priority | Source | Status |
 |---|---|---|---|---|
-| FR-055 | System MUST manage payment methods | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-055.md` | Proposed |
-| FR-056 | System MUST generate invoices | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-056.md` | Proposed |
-| FR-057 | System MUST process payments via Stripe | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-057.md` | Proposed |
-| FR-058 | System MUST handle subscription billing | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-058.md` | Proposed |
-| FR-059 | System MUST support usage-based billing | Should | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-059.md` | Proposed |
-| FR-060 | System MUST provide revenue reporting | Should | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-060.md` | Proposed |
+| FR-055 | System MUST manage payment methods | Must | v2 FR plan | Proposed |
+| FR-056 | System MUST generate invoices | Must | v2 FR plan | Proposed |
+| FR-057 | System MUST process payments via Stripe | Must | v2 FR plan | Proposed |
+| FR-058 | System MUST handle subscription billing | Must | v2 FR plan | Proposed |
+| FR-059 | System MUST support usage-based billing | Should | v2 FR plan | Proposed |
+| FR-060 | System MUST provide revenue reporting | Should | v2 FR plan | Proposed |
 
-Acceptance items restated from the same v2 files for Billing & Payments:
+You check FR-055 to FR-060 against:
 - FR-055: Add/remove cards; Default payment method; Card validation; PCI-DSS compliant
 - FR-056: Monthly invoices; PDF download; Invoice history; Tax calculations
 - FR-057: Payment processing; Receipt generation; Failed payment handling; Webhook processing
@@ -254,16 +255,16 @@ Acceptance items restated from the same v2 files for Billing & Payments:
 
 ### 6.11 Maintenance Management (FR-061 to FR-066)
 
-| ID | Statement | Priority | Ideals source | Status |
+| ID | Statement | Priority | Source | Status |
 |---|---|---|---|---|
-| FR-061 | System MUST create work orders | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-061.md` | Proposed |
-| FR-062 | System MUST assign technicians | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-062.md` | Proposed |
-| FR-063 | System MUST schedule maintenance | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-063.md` | Proposed |
-| FR-064 | System MUST manage parts inventory | Should | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-064.md` | Proposed |
-| FR-065 | System MUST track maintenance history | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-065.md` | Proposed |
-| FR-066 | System MUST schedule preventive maintenance | Should | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-066.md` | Proposed |
+| FR-061 | System MUST create work orders | Must | v2 FR plan | Proposed |
+| FR-062 | System MUST assign technicians | Must | v2 FR plan | Proposed |
+| FR-063 | System MUST schedule maintenance | Must | v2 FR plan | Proposed |
+| FR-064 | System MUST manage parts inventory | Should | v2 FR plan | Proposed |
+| FR-065 | System MUST track maintenance history | Must | v2 FR plan | Proposed |
+| FR-066 | System MUST schedule preventive maintenance | Should | v2 FR plan | Proposed |
 
-Acceptance items restated from the same v2 files for Maintenance Management:
+FR-061 to FR-066 acceptance items:
 - FR-061: Work order CRUD; Priority levels; Photo attachment; Notification to team
 - FR-062: Availability check; Skill matching; Workload balancing; Notification sent
 - FR-063: Calendar integration; Conflict detection; Reminder notifications; Rescheduling support
@@ -273,16 +274,16 @@ Acceptance items restated from the same v2 files for Maintenance Management:
 
 ### 6.12 Notification Engine (FR-067 to FR-072)
 
-| ID | Statement | Priority | Ideals source | Status |
+| ID | Statement | Priority | Source | Status |
 |---|---|---|---|---|
-| FR-067 | System MUST send email notifications | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-067.md` | Proposed |
-| FR-068 | System MUST send SMS notifications | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-068.md` | Proposed |
-| FR-069 | System MUST send push notifications | Should | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-069.md` | Proposed |
-| FR-070 | System MUST send webhook notifications | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-070.md` | Proposed |
-| FR-071 | System MUST send in-app notifications | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-071.md` | Proposed |
-| FR-072 | System MUST manage notification templates | Should | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-072.md` | Proposed |
+| FR-067 | System MUST send email notifications | Must | v2 FR plan | Proposed |
+| FR-068 | System MUST send SMS notifications | Must | v2 FR plan | Proposed |
+| FR-069 | System MUST send push notifications | Should | v2 FR plan | Proposed |
+| FR-070 | System MUST send webhook notifications | Must | v2 FR plan | Proposed |
+| FR-071 | System MUST send in-app notifications | Must | v2 FR plan | Proposed |
+| FR-072 | System MUST manage notification templates | Should | v2 FR plan | Proposed |
 
-Acceptance items restated from the same v2 files for Notification Engine:
+You test FR-067 to FR-072 against:
 - FR-067: Within 30 seconds; HTML/text versions; Unsubscribe support; Delivery tracking
 - FR-068: Within 60 seconds; Delivery confirmation; Opt-out support; Cost tracking
 - FR-069: Within 10 seconds; Platform support (iOS/Android); Badge updates; Delivery tracking
@@ -292,16 +293,16 @@ Acceptance items restated from the same v2 files for Notification Engine:
 
 ### 6.13 Identity & Users (FR-073 to FR-078)
 
-| ID | Statement | Priority | Ideals source | Status |
+| ID | Statement | Priority | Source | Status |
 |---|---|---|---|---|
-| FR-073 | System MUST register users | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-073.md` | Proposed |
-| FR-074 | System MUST authenticate users | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-074.md` | Proposed |
-| FR-075 | System MUST manage user profiles | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-075.md` | Proposed |
-| FR-076 | System MUST manage roles and permissions | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-076.md` | Proposed |
-| FR-077 | System MUST support MFA | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-077.md` | Proposed |
-| FR-078 | System MUST integrate with SSO providers | Should | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-078.md` | Proposed |
+| FR-073 | System MUST register users | Must | v2 FR plan | Proposed |
+| FR-074 | System MUST authenticate users | Must | v2 FR plan | Proposed |
+| FR-075 | System MUST manage user profiles | Must | v2 FR plan | Proposed |
+| FR-076 | System MUST manage roles and permissions | Must | v2 FR plan | Proposed |
+| FR-077 | System MUST support MFA | Must | v2 FR plan | Proposed |
+| FR-078 | System MUST integrate with SSO providers | Should | v2 FR plan | Proposed |
 
-Acceptance items restated from the same v2 files for Identity & Users:
+QA engineer checks FR-073 to FR-078 with:
 - FR-073: Email/password registration; Email verification; Profile creation; Audit logged
 - FR-074: Email/password login; SSO authentication; MFA challenge; JWT token issued; Login audited
 - FR-075: Profile CRUD; Avatar upload; Preference management; Privacy settings
@@ -311,16 +312,16 @@ Acceptance items restated from the same v2 files for Identity & Users:
 
 ### 6.14 Integrations Hub (FR-079 to FR-084)
 
-| ID | Statement | Priority | Ideals source | Status |
+| ID | Statement | Priority | Source | Status |
 |---|---|---|---|---|
-| FR-079 | System MUST manage webhooks | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-079.md` | Proposed |
-| FR-080 | System MUST manage API keys | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-080.md` | Proposed |
-| FR-081 | System MUST integrate with Zapier | Should | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-081.md` | Proposed |
-| FR-082 | System MUST integrate with ERP systems | Could | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-082.md` | Proposed |
-| FR-083 | System MUST monitor integration health | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-083.md` | Proposed |
-| FR-084 | System MUST enforce API rate limiting | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-084.md` | Proposed |
+| FR-079 | System MUST manage webhooks | Must | v2 FR plan | Proposed |
+| FR-080 | System MUST manage API keys | Must | v2 FR plan | Proposed |
+| FR-081 | System MUST integrate with Zapier | Should | v2 FR plan | Proposed |
+| FR-082 | System MUST integrate with ERP systems | Could | v2 FR plan | Proposed |
+| FR-083 | System MUST monitor integration health | Must | v2 FR plan | Proposed |
+| FR-084 | System MUST enforce API rate limiting | Must | v2 FR plan | Proposed |
 
-Acceptance items restated from the same v2 files for Integrations Hub:
+Business analyst restates FR-079 to FR-084 acceptance items:
 - FR-079: Webhook CRUD; Event filtering; Payload signing; Delivery retry; History tracking
 - FR-080: Key generation; Rotation; Rate limiting; Usage tracking; Revocation
 - FR-081: Zapier connector; Trigger events; Action support; Error handling
@@ -330,16 +331,16 @@ Acceptance items restated from the same v2 files for Integrations Hub:
 
 ### 6.15 Pricing & Plans (FR-085 to FR-090)
 
-| ID | Statement | Priority | Ideals source | Status |
+| ID | Statement | Priority | Source | Status |
 |---|---|---|---|---|
-| FR-085 | System MUST define subscription plans | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-085.md` | Proposed |
-| FR-086 | System MUST support pricing models | Must | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-086.md` | Proposed |
-| FR-087 | System MUST manage discounts | Should | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-087.md` | Proposed |
-| FR-088 | System MUST provide plan comparison | Should | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-088.md` | Proposed |
-| FR-089 | System MUST support plan templates | Could | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-089.md` | Proposed |
-| FR-090 | System MUST provide pricing analytics | Could | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-090.md` | Proposed |
+| FR-085 | System MUST define subscription plans | Must | v2 FR plan | Proposed |
+| FR-086 | System MUST support pricing models | Must | v2 FR plan | Proposed |
+| FR-087 | System MUST manage discounts | Should | v2 FR plan | Proposed |
+| FR-088 | System MUST provide plan comparison | Should | v2 FR plan | Proposed |
+| FR-089 | System MUST support plan templates | Could | v2 FR plan | Proposed |
+| FR-090 | System MUST provide pricing analytics | Could | v2 FR plan | Proposed |
 
-Acceptance items restated from the same v2 files for Pricing & Plans:
+You verify FR-085 to FR-090 with:
 - FR-085: Plan CRUD; Feature mapping; Billing intervals; Plan status
 - FR-086: Flat-rate; Usage-based; Tiered; Hybrid models
 - FR-087: Percentage/fixed discounts; Usage limits; Expiration dates; Plan restrictions
@@ -349,11 +350,10 @@ Acceptance items restated from the same v2 files for Pricing & Plans:
 
 ## 7. Non-functional requirements
 
-Writers restate the 39 source rows verbatim in ID, category, requirement, target, and measurement basis. The source carries 38 distinct IDs because NFR-016 names both tenant capacity and device capacity. Writers preserve both rows and flag the duplication under contradiction C-04 in `10-maintenance/contradiction-log.md`. The v2 SRS marks every row "Not measured". Writers therefore state the status of every row as Proposed and Untested, and state that measurement has not run. Writers claim no compliance from listing a framework.
+You read 39 rows in the table below. The source assigns 38 distinct IDs. NFR-016 covers tenant capacity at 500+ tenants and device capacity at 10,000+ devices. You keep both NFR-016 rows. You flag the duplicate under C-04 in [contradiction log](../10-maintenance/contradiction-log.md). V2 SRS authors mark each row "Not measured". You list status Proposed (Untested) on each row and state: measurement has not run. You claim no compliance from a target column naming a framework.
 
 | ID | Category | Requirement | Target | Measurement basis | Status |
 |---|---|---|---|---|---|
-
 | NFR-001 | Performance | Dashboard load time | <2 seconds | p95 for 1,000 lockers | Proposed (Untested; source status: Not measured) |
 | NFR-002 | Performance | MQTT ingestion throughput | 10,000+ concurrent devices | Sustained load | Proposed (Untested; source status: Not measured) |
 | NFR-003 | Performance | Credential validation | <200ms | p95 | Proposed (Untested; source status: Not measured) |
@@ -396,24 +396,37 @@ Writers restate the 39 source rows verbatim in ID, category, requirement, target
 
 ## 8. Interfaces
 
-The sources name these external interfaces: Stripe for payments, SendGrid for email, Twilio for SMS, webhooks, Zapier and ERP connectors, MetroClick, Gantner, and LocknCharge lockers, Zebra FX9600 RFID readers, and STM32F4 and EFR32 controllers over MQTT 5.0. Writers record no interface contracts in this specification. Module files and API contract documents carry contracts where evidence supports them.
+Frozen-source authors name Stripe for payments, SendGrid for email, Twilio for SMS, webhooks, Zapier and ERP connectors, MetroClick, Gantner, and LocknCharge lockers, Zebra FX9600 RFID readers, and STM32F4 and EFR32 controllers over MQTT 5.0. You find interface contracts in module files and API contract documents where evidence supports a contract. You record no interface contracts in this specification.
 
 ## 8A. Data summary
 
-Writers summarise data from [data-model.md](../03-architecture/data-model.md): 87 entity rows, 77 traced to SSSS entity and model code in dated snapshots and 10 planned platform entities. Writers mark SSSS-traced entities Implemented (dated, path in the data model) and planned entities Proposed. Writers state retention per entity in the data model where a source states a period. Writers state retention as Unknown for every entity without a sourced period, including evidence items where the evidence module records a 7-year versus indefinite conflict. Writers classify personal data categories in [security-plan.md](../03-architecture/security-plan.md) Section 6: account identity, contact details, payment references held by the payment provider, credential material, biometrics where FR-020-adjacent story 4.4 applies, and locker telemetry tied to a customer account.
+You count 87 entity rows in [data-model.md](../03-architecture/data-model.md). Authors traced 77 rows to older locker-hub entity and model code in dated snapshots. You mark those 77 Implemented and cite lineage plus snapshot date from the data model. You mark the remaining 10 planned platform entities Proposed.
+
+Older locker-hub code layers controllers over services. Controllers carry auth attributes tied to header keys. Snapshot code contains commented-out actions. You treat commented-out code as planning intent and demand running code at a dated snapshot before you mark behaviour Implemented. You find the full rule in Appendix A.
+
+You record a retention period per entity in the data model where a frozen source states a period. You mark retention Unknown where a source states no period. Evidence items carry a conflict: the evidence module records 7-year retention and indefinite retention, so you keep Unknown there. You classify personal data from [security-plan.md](../03-architecture/security-plan.md) Section 6: account identity; contact details; payment references held by the payment provider; credential material; biometrics where FR-020-adjacent story 4.4 applies; locker telemetry tied to a customer account.
 
 ## 9. Acceptance criteria
 
-Writers restate the acceptance items for each functional requirement in Section 6 under each module heading. Writers count 359 acceptance items across the 90 v2 FR files. The BMAD PRD claims 435 and 475 acceptance criteria in different places. Writers preserve that conflict under contradiction C-02 and treat the counted 359 items from the v2 files as the restated baseline.
+Business analyst restates acceptance items in Section 6 under each module heading. You count 359 acceptance items across the 90 v2 FR files. BMAD PRD authors state 435 acceptance criteria in one place and 475 in another place. You preserve the conflict as C-02 in [contradiction log](../10-maintenance/contradiction-log.md). You test against the counted 359 items.
 
 ## 10. Traceability
 
-Writers link each requirement ID to its module file, its story ID, and its test hook in [traceability-matrix.md](traceability-matrix.md). Writers link each requirement to its ideals source in Section 6 and Section 7 of this document. Module files under `modules/` carry the SSSS evidence paths with snapshot dates for Implemented claims.
+You follow links from ID to module file, story ID, and test hook in [traceability-matrix.md](traceability-matrix.md). You trace Section 6 and Section 7 rows to frozen sources through [requirement inventory](../10-maintenance/requirement-inventory.md); compact Source labels in Section 6 point you to inventory. Module files in [modules](../modules/) record older locker-hub lineage and snapshot dates for Implemented claims. You read lineage and date rules in Appendix A.
 
 ## 11. Open issues and contradictions
 
-Writers log unresolved points in `10-maintenance/contradiction-log.md` and preserve both positions for Contradictory items. Open topics that touch this specification include C-01 implementation existence, C-02 story and acceptance totals, C-03 eleven FRs without a cited story, C-04 the duplicated NFR-016 ID and the NFR-023 metric mismatch, C-06 deployment mode, and C-13 the .NET 8 support horizon.
+You log unresolved points in [contradiction log](../10-maintenance/contradiction-log.md) and preserve both positions on Contradictory items. Six open contradictions touch this specification: C-01 implementation existence; C-02 story and acceptance totals; C-03 eleven FRs without a cited story; C-04 duplicate NFR-016 ID and NFR-023 metric mismatch; C-06 deployment mode; C-13 .NET 8 support horizon.
+
+## Appendix A. Evidence in plain LockSys terms: older locker-hub code
+
+You use this appendix to judge Implemented claims. You cite lineage and snapshot date in words, and you keep archive paths in module files and [data-model.md](../03-architecture/data-model.md).
+
+- Layered controllers: older locker-hub code layers controllers over services.
+- Header-key auth: controllers carry auth attributes tied to header keys.
+- Commented-out actions: snapshot code contains commented-out actions. You treat commented-out code as planning intent. You demand running code at a dated snapshot before you mark behaviour Implemented.
+- Lineage and date: module files and the data model record source lineage and snapshot date per claim. You repeat lineage and date in words in this specification.
 
 ## Traceability and status note
 
-Writers confirm that every requirement above traces to a frozen ideals source path. Writers mark unsupported claims Assumption or Unknown and conflicts Contradictory until evidence resolves them. Sponsor approval date: Unknown. No approval record exists in the sources for this restatement.
+You trace 90 FR rows and 39 NFR rows to frozen source archives through [requirement inventory](../10-maintenance/requirement-inventory.md). You mark unsupported claims Assumption or Unknown. You keep conflicts Contradictory until evidence resolves each conflict. No frozen source records a sponsor approval date. You list sponsor approval date as Unknown.

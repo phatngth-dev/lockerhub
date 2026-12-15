@@ -1,101 +1,133 @@
 # Facilities module
 
-Module folder: `facilities`. Epic 2. Functional requirements FR-008 to FR-011. Stories 2.1 to 2.5.
+Epic and requirements anchor: Epic 2, FR-008, FR-009, FR-010, FR-011, stories 2.1 to 2.5.
+
+> Provenance: Editors pinned the design sources for this module in [source-freeze-manifest.md](../10-maintenance/source-freeze-manifest.md). Open that manifest for lineage dates and controller lists.
 
 ## Purpose
 
-This module models the physical locker network as a hierarchy of Site, Zone, LockerBank and LockerUnit. The system manages each hierarchy level, shows occupancy, device health and alerts on a real-time dashboard, ingests MQTT telemetry from hardware controllers and tracks ADA compliance per facility. The module plan states the problem and solution in `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/facilities/prd.md` Section 3. The module carries four functional requirements for five Epic 2 stories, so this file records the mapping gaps instead of smoothing them.
+Site Manager builds the locker estate as Site, Zone, LockerBank, and LockerUnit. You link each locker unit to a terminal and a block, set hardware address, board address, position, dimensions, and geolocation. Operators watch occupancy, device health, and alerts on a dashboard with WebSocket updates every 30 seconds and load times inside 2 seconds at 1,000 lockers.
+
+Hardware controllers publish MQTT telemetry. You validate messages against schema, store records with tenant_id, watch thresholds, and alert on breaches. Tenant Admin tracks ADA parameters per zone and reads compliance reports. Four requirements (FR-008 to FR-011) cover five Epic 2 stories, and the mapping gaps stay visible in Open decisions.
+
 
 ## Actors
 
-| Actor | Named in |
+| Actor | Role in this module |
 |---|---|
-| Tenant Admin (ACT-02) | `docs/05-projects/locksys/10-maintenance/requirement-inventory.md` actor list; `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/facilities/prd.md` Section 4 |
-| Site Manager (ACT-03) | `docs/05-projects/locksys/10-maintenance/requirement-inventory.md` actor list; `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/facilities/prd.md` Section 4 |
-| Maintenance Technician (ACT-08) | `docs/05-projects/locksys/10-maintenance/requirement-inventory.md` actor list; the module PRD names a Technician persona in `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/facilities/prd.md` Section 4 |
-| Platform Admin (ACT-01) | `docs/05-projects/locksys/10-maintenance/requirement-inventory.md` actor list; `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/facilities/prd.md` Section 4 |
+| Tenant Admin (ACT-02) | Owns facility records and ADA tracking |
+| Site Manager (ACT-03) | Builds sites, zones, banks, and units, watches the dashboard |
+| Maintenance Technician (ACT-08) | Acts on device health alerts from the dashboard |
+| Platform Admin (ACT-01) | Oversees facility data across tenants |
 
-## Restated requirements
+## Responsibilities
 
-| ID | Statement | Priority | Story | Ideals source path | Status |
-|---|---|---|---|---|---|
-| FR-008 | System must manage hierarchical facilities (Site → Zone → LockerBank → LockerUnit) | Must | None recorded | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-008.md` | Proposed |
-| FR-009 | System must provide real-time dashboard with WebSocket updates | Must | 2.5 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-009.md` | Proposed |
-| FR-010 | System must ingest MQTT telemetry from hardware controllers | Must | None recorded | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-010.md` | Proposed |
-| FR-011 | System must track ADA compliance per facility | Should | 2.4 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-011.md` | Proposed |
+- Site, Zone, LockerBank, LockerUnit hierarchy with parent-child links
+- Geolocation on site records
+- Real-time dashboard: occupancy per zone, device health, active alerts
+- MQTT telemetry ingestion with schema validation and tenant_id storage
+- Threshold monitoring with alerts, query access inside 5 minutes at 10,000 devices
+- ADA parameters per facility, compliance reports, non-compliance alerts
+
+## Requirements
+
+| ID | Requirement | Priority | Story | Status |
+|---|---|---|---|---|
+| FR-008 | System must manage hierarchical facilities (Site → Zone → LockerBank → LockerUnit) | Must | None recorded | Proposed |
+| FR-009 | System must provide real-time dashboard with WebSocket updates | Must | 2.5 | Proposed |
+| FR-010 | System must ingest MQTT telemetry from hardware controllers | Must | None recorded | Proposed |
+| FR-011 | System must track ADA compliance per facility | Should | 2.4 | Proposed |
 
 ## Use cases
 
-| ID | Title | Source path |
-|---|---|---|
-| UC-2.1 | Facility Hierarchy, Site/Zone/Bank/Unit CRUD | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/use-cases/UC-2.1.md` |
-| UC-2.2 | Real-Time Dashboard with WebSocket Occupancy/Health | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/use-cases/UC-2.2.md` |
-| UC-2.3 | MQTT Telemetry Ingestion and Storage | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/use-cases/UC-2.3.md` |
-| UC-2.4 | ADA Compliance Tracking and Reporting | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/use-cases/UC-2.4.md` |
-| UC-2.5 | Device Health Monitoring and Alerts | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/use-cases/UC-2.5.md` |
+| ID | Title |
+|---|---|
+| UC-2.1 | Facility Hierarchy, Site/Zone/Bank/Unit CRUD |
+| UC-2.2 | Real-Time Dashboard with WebSocket Occupancy/Health |
+| UC-2.3 | MQTT Telemetry Ingestion and Storage |
+| UC-2.4 | ADA Compliance Tracking and Reporting |
+| UC-2.5 | Device Health Monitoring and Alerts |
+
+## Key flows
+
+1. Site Manager creates site, zone, bank, and unit records, sets geolocation, and links units to terminals and blocks. You audit site creation and seed a default zone (FR-008, story 2.1 by title).
+2. Operator connects a dashboard client over WebSocket. You push occupancy, health, and alert updates, and you serve 1,000 lockers inside 2 seconds (FR-009, story 2.5 in the trace, story 2.2 by title).
+3. Hardware controller publishes telemetry to the MQTT broker. Ingestion validates schema, stores the record with tenant_id, checks thresholds, and alerts on breach (FR-010, story 2.3 by title).
+4. Tenant Admin configures zone ADA reach height, force, and touchless parameters. You generate compliance reports and alert on non-compliance (FR-011, story 2.4).
+
+## Data
+
+- Site record: name, geolocation coordinates
+- Zone record: ADA parameters (reach height, force, touchless), parent site
+- LockerBank and LockerUnit records with parent links
+- Locker record: name, hardware_address, board_address, position, type, status, is_available, width, height, latitude, longitude, terminal, block
+- LockerSize record: key, name, width, height, depth, order
+- Telemetry record: tenant_id, timestamp, door state, battery, temperature, threshold state
+
+## Interfaces
+
+- Old code, relacsys surface: `api/locker` accepts import, create, update, status change, diagram read, and delete. Operators manage locker units there.
+- `api/locker-size` accepts create, update, read, and delete for size records. `api/terminal` accepts terminal CRUD, terminal settings, command log reads, payment method assignment, and item sensor checks.
+- Old code, kiosk surface: `api/terminal` serves settings, available lockers, all lockers, disable-locker, ab-log, packages, locker sizes, payment methods, terms, and data sync for terminal screens.
+- `api/dashboard` serves recent transactions, parcel transaction reads, active locker reads, and utilization and revenue reports by locker size, date, terminal, and package.
+- Target LockSys operations add MQTT ingestion and WebSocket dashboard push (FR-009, FR-010). Old code holds no MQTT ingestion route in either snapshot.
 
 ## Acceptance criteria
 
 ### FR-008
 
-1. CRUD for each level.
-2. Parent-child relationships.
-3. ADA compliance tracking.
-4. Geolocation support.
+- CRUD for each level.
+- Parent-child relationships.
+- ADA compliance tracking.
+- Geolocation support.
 
 ### FR-009
 
-1. Occupancy percentage per zone.
-2. Device health status.
-3. Active alerts.
-4. Data refreshes every 30 seconds.
-5. Loads within 2 seconds.
+- Occupancy percentage per zone.
+- Device health status.
+- Active alerts.
+- Data refreshes every 30 seconds.
+- Load within 2 seconds.
 
 ### FR-010
 
-1. Validates against schema.
-2. Stored with tenant_id.
-3. Threshold monitoring.
-4. Supports 10,000+ devices.
-5. Queryable within 5 minutes.
+- Validate against schema.
+- Stored with tenant_id.
+- Threshold monitoring.
+- Support 10,000+ devices.
+- Queryable within 5 minutes.
 
 ### FR-011
 
-1. ADA parameters configured.
-2. Compliance reports generated.
-3. Non-compliance alerts.
+- ADA parameters configured.
+- Compliance reports generated.
+- Non-compliance alerts.
 
-## SSSS evidence
+## Old-code behaviour
 
-No SSSS evidence in scoped trees. The freeze manifest controller sections 6 to 9 in `docs/05-projects/locksys/10-maintenance/source-freeze-manifest.md` contain no facility controller (no FacilityController row). This file therefore keeps every FR-008 to FR-011 status at Proposed. The manifest lists adjacent dated locker, location and dashboard controllers, for example `LocationController` in `SSSS/Intern/June-15-2025/locker-rental-apis/sl_APIs_Relacsys.Controller/Controller/LocationController.cs` (lineage 2025-06-15, Implemented dated) and `DashboardController` in `SSSS/Intern/June-15-2025/locker-hub-apis/Solution_NET_APIs_SPLL/src/APIs_Relacsys_Service/Controllers/DashboardController.cs` (lineage 2025-06-15, Implemented dated). This task did not read that code, so this file does not claim those controllers as evidence for hierarchy CRUD, ADA tracking or MQTT ingestion behaviour.
+Locker records carry hardware_address, board_address, position, type, status, and availability. Size records carry width, height, and depth. Block records carry a name and a terminal link. Terminal records carry token, operation type, status, online state, and sensor flags.
+Dashboard routes aggregate transactions, active lockers, and revenue by locker size, package, terminal, and date. Kiosk terminal routes return available lockers and locker lists for door screens.
+Hierarchy CRUD for Site, Zone, and LockerBank has no named controller in locker-hub lineage, snapshot 2025-06-15, net8.0, or lockerrental lineage, snapshot 2024-06-29, net6.0. Locker, LockerSize, Block, and Terminal controllers cover the unit level. MQTT ingestion, ADA tracking, and WebSocket push stay target behaviours under FR-009 to FR-011.
 
-## Ideals sources
+## Evidence appendix
 
-- Module plan: `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/facilities/prd.md`
-- Module plan: `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/facilities/project-plan.md`
-- Module plan: `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/facilities/implementation-plan.md`
-- Module plan: `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/facilities/test-strategy.md`
-- Story 2.1 Facility Hierarchy, Site/Zone/Bank/Unit CRUD, status backlog: `ideals/ReSys.AnyLock/bmad-output/stories/2.1.facility-hierarchy.story.md`
-- Story 2.2 Real-Time Dashboard with WebSocket Occupancy/Health, status backlog: `ideals/ReSys.AnyLock/bmad-output/stories/2.2.real-time-dashboard.story.md`
-- Story 2.3 MQTT Telemetry Ingestion and Storage, status backlog: `ideals/ReSys.AnyLock/bmad-output/stories/2.3.mqtt-telemetry.story.md`
-- Story 2.4 ADA Compliance Tracking and Reporting, status backlog: `ideals/ReSys.AnyLock/bmad-output/stories/2.4.ada-compliance.story.md`
-- Story 2.5 Device Health Monitoring and Alerts, status backlog: `ideals/ReSys.AnyLock/bmad-output/stories/2.5.device-health.story.md`
-- Functional requirements FR-008 to FR-011 and use cases UC-2.1 to UC-2.5 under `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/`.
+| Lineage | Controllers and services named | Status |
+|---|---|---|
+| locker-hub lineage, snapshot 2025-06-15 | Locker controller, LockerSize controller, Terminal controllers (kiosk and relacsys), Dashboard controller | Implemented for routes. Hierarchy CRUD, ADA, MQTT rules unproven |
+| lockerrental lineage, snapshot 2024-06-29 | Locker controller, Location controller, Terminal controllers, Dashboard controller | Implemented for routes, historical snapshot |
 
-## Contradictions and open questions
+## Open decisions
 
-- C-08 naming and counts. Position A: the ways-of-work catalog names this folder Facilities and titles the module Facility Management (`ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/facilities/prd.md` Section 1). Position B: the BMAD epic names the same capability Facility and Locker Management (`ideals/ReSys.AnyLock/bmad-output/epics.md`), and the module carries 4 functional requirements against 5 Epic 2 stories (`ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-008.md` to `FR-011.md`; `ideals/ReSys.AnyLock/bmad-output/stories/`). Both positions stay recorded in `docs/05-projects/locksys/10-maintenance/contradiction-log.md` C-08. Open question: which story owns device health if FR-009 maps to story 2.5?
-- C-03 trace gaps. Position A: the v2 planning trace records no story for FR-008 and no story for FR-010. Position B: stories 2.1 and 2.3 cover facility hierarchy and MQTT telemetry by title, and the readiness review records stories 2.1 to 2.3 among story files that cite no FR (`ideals/ReSys.AnyLock/bmad-output/stories/2.1.facility-hierarchy.story.md`; `ideals/ReSys.AnyLock/bmad-output/stories/2.3.mqtt-telemetry.story.md`; `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/10-maintenance/documentation-readiness-review.md`). Open question: does the traceability matrix record stories 2.1 and 2.3 as the owners of FR-008 and FR-010?
-- Dashboard story mapping. Position A: FR-009 requires a real-time dashboard and its v2 trace cites story 2.5 (`ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-009.md`). Position B: story 2.2 titles the dashboard story and story 2.5 titles device health (`ideals/ReSys.AnyLock/bmad-output/stories/2.2.real-time-dashboard.story.md`; `ideals/ReSys.AnyLock/bmad-output/stories/2.5.device-health.story.md`). Open question: does FR-009 belong to story 2.2, to story 2.5, or to both?
-- Module PRD story count. Position A: the module PRD lists seven user stories covering site creation, zone configuration, locker bank setup, locker unit configuration, dashboard, telemetry and ADA tracking (`ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/facilities/prd.md` Section 5). Position B: BMAD lists five Epic 2 stories and merges site, zone, bank and unit work into story 2.1, then adds a separate device health story 2.5 with no module PRD user story of its own. Open question: does story 2.5 expand the module scope beyond the module PRD?
-- Geolocation scope. Position A: FR-008 requires geolocation support and site GPS coordinates (`ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-008.md`; `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/facilities/prd.md` F-FM-003). Position B: the module PRD puts geofencing and GPS based locker discovery out of scope (`ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/facilities/prd.md` Section 8). Open question: does geolocation mean stored site coordinates only, or does it also mean discovery behaviour?
-- C-01 implementation existence. Position A: the v2 SRS states that no requirement is evidenced as implemented or tested (`ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/srs.md`). Position B: SSSS code exists in four dated trees listed in `docs/05-projects/locksys/10-maintenance/source-freeze-manifest.md` Sections 6 to 9. This file found no facility controller row, so FR-008 to FR-011 stay Proposed.
+- **Story links for FR-008 and FR-010.** The trace records no story for either requirement. Story 2.1 titles facility hierarchy and story 2.3 titles MQTT telemetry. Owner decision pending: record the title matches as owners.
+- **Dashboard story owner.** FR-009 traces to story 2.5. Story 2.2 titles the dashboard story and story 2.5 titles device health. Owner decision pending: assign FR-009 to story 2.2, story 2.5, or both.
+- **Story count.** The module plan lists seven user stories. Epic 2 carries five stories and merges site, zone, bank, and unit work into story 2.1. Device health (story 2.5) has no module plan story of its own.
+- **Geolocation scope.** FR-008 requires geolocation support and site GPS coordinates. The module plan puts geofencing and GPS locker discovery out of scope. LockSys stores site coordinates under FR-008. Discovery behaviour needs a separate decision.
 
 ## Test hooks
 
 | Test hook | Requirement | Verification idea |
 |---|---|---|
-| TH-FR-008 | FR-008 | Create site, zone, bank and unit records, then assert parent and child links and an audited site creation with a default zone (test-strategy Section 3.1; checklist T100 to T103). |
-| TH-FR-009 | FR-009 | Connect a dashboard client over WebSocket, assert occupancy, device health and alert updates, then load 1,000 lockers and assert completion within 2 seconds (test-strategy Section 3.3). |
-| TH-FR-010 | FR-010 | Publish controller telemetry over MQTT, assert schema validation, storage with tenant_id, threshold alerting and load handling for 10,000 devices (test-strategy Section 3.2; checklist T110 and T130). |
-| TH-FR-011 | FR-011 | Configure zone ADA reach height, force and touchless parameters, then assert stored parameters, hierarchy visibility and a generated compliance report (test-strategy Section 3.1). |
+| TH-FR-008 | FR-008 | Create site, zone, bank and unit records, then assert parent and child links and an audited site creation with a default zone. |
+| TH-FR-009 | FR-009 | Connect a dashboard client over WebSocket, assert occupancy, device health and alert updates, then load 1,000 lockers and assert completion within 2 seconds. |
+| TH-FR-010 | FR-010 | Publish controller telemetry over MQTT, assert schema validation, storage with tenant_id, threshold alerting and load handling for 10,000 devices. |
+| TH-FR-011 | FR-011 | Configure zone ADA reach height, force and touchless parameters, then assert stored parameters, hierarchy visibility and a generated compliance report. |

@@ -1,136 +1,149 @@
 # Parcels module
 
-LockSys module file for Parcel Delivery and Pickup. Epic 5 carries stories 5.1 to 5.6. Functional requirements FR-025 to FR-030 come from the v2 functional set. The module plan lives in `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/parcels/`. Status words follow the project vocabulary: `Proposed` means an ideals source states the requirement and no implementation evidence supports it yet. `Implemented` with a date means the freeze manifest records the SSSS file in a dated tree. Presence claims nothing about verified behaviour.
+Epic and requirements anchor: Epic 5, FR-025, FR-026, FR-027, FR-028, FR-029, FR-030, stories 5.1 to 5.6.
+
+> Provenance: Editors recorded the design sources for this module in [source-freeze-manifest.md](../10-maintenance/source-freeze-manifest.md). Open that manifest for lineage dates and controller lists.
 
 ## Purpose
 
-The parcels module runs the end to end parcel lifecycle in smart lockers. A sender pre-registers a parcel. A courier deposits the parcel in an assigned locker. A customer picks the parcel up with a QR code or PIN. The system manages overdue parcels, returns parcels to the sender, and handles damage claims. The module PRD states the goal in `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/parcels/prd.md` Section 3: operators need efficient intake, tracking, and pickup so they avoid lost items, missed pickups, and revenue loss from expired hold periods. The project plan repeats the scope in `parcels/project-plan.md` Section 1: pre-registration, size based assignment, courier deposit, multi-factor pickup, and exception handling for overdue parcels, returns, and damage claims.
+Sender pre-registers a parcel and the recipient gets an assignment code. Courier scans the code or enters a code at the kiosk, the engine assigns a locker, courier confirms deposit, recipient notification goes out, and the hold period starts. Customer presents QR code or PIN at pickup, locker opens, customer confirms removal, locker closes, survey prompt follows. Overdue handling sends threshold notices, applies escalation levels, and auto-returns parcels after 7 days (FR-028). Staff initiate return-to-sender, courier returns the parcel, audit event records the flow. Customer files a damage claim with evidence attachments, investigation runs, resolution tracks to close.
+
 
 ## Actors
 
-The module PRD names five personas in Section 4 of `parcels/prd.md`. The table restates each persona and the need the PRD assigns to it.
+| Actor | Role in this module |
+|---|---|
+| Courier / Delivery | Deposits parcels and returns parcels to sender |
+| Customer / Member | Picks up parcels with QR code or PIN, files damage claims |
+| Staff Operator | Handles intake, release, overrides, and issue reports |
+| Site Manager | Manages overdue parcels, returns, and occupancy |
+| Tenant Admin | Sets hold period policies and returns settings |
 
-| Actor | Role in the module | Key need stated in the PRD |
-|---|---|---|
-| Courier / Delivery | External delivery personnel | Fast barcode scanning, locker assignment, photo confirmation |
-| Customer / Member | End user picking up parcels | Quick pickup, access code validation, notifications |
-| Staff Operator | Daily operations staff | Parcel intake and release, access override, issue reporting |
-| Site Manager | On-site operational manager | Occupancy dashboard, overdue parcel management, returns processing |
-| Tenant Admin | Organization administrator | Hold period policies, cold-chain configuration, BOPIS settings |
+## Responsibilities
 
-## Restated requirements
+- Parcel pre-registration with recipient notice and assignment code
+- Courier deposit: scan, auto-assign, confirm, notify, start hold
+- Customer pickup with QR or PIN: validate, open, confirm removal, close, survey
+- Overdue management: threshold notices, escalation, auto-return after 7 days
+- Return-to-sender workflow with courier notice and audit log
+- Damage claims with evidence, investigation, tracked resolution
 
-The table restates FR-025 to FR-030 from `.superpowers/sdd/2026-12-15-multi-role-documentation-framework/fr-statements.md`. Each row names the v2 functional file that owns the statement. FR-026 and FR-027 carry status `Implemented (2025-06-15)` because the freeze manifest records matching kiosk controllers in the June 15 2025 tree. All other rows stay `Proposed`.
+## Requirements
 
-| ID | Statement | Priority | Story | Ideals source (v2 functional FR path) | Status |
-|---|---|---|---|---|---|
-| FR-025 | The system must support parcel pre-registration. | Must | none | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-025.md` | Proposed |
-| FR-026 | The system must support the courier deposit workflow. | Must | 5.2 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-026.md` | Implemented (2025-06-15) |
-| FR-027 | The system must support customer pickup with QR or PIN. | Must | 5.3 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-027.md` | Implemented (2025-06-15) |
-| FR-028 | The system must manage overdue parcels. | Must | 5.1, 5.2, 5.4, 5.5 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-028.md` | Proposed |
-| FR-029 | The system must support the return-to-sender workflow. | Should | 5.5 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-029.md` | Proposed |
-| FR-030 | The system must support damage claims. | Should | 5.6 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-030.md` | Proposed |
-
-FR-025 cites no story in the v2 trace. Story 5.1 covers parcel pre-registration and the Contradictions section records the gap.
+| ID | Requirement | Priority | Story | Status |
+|---|---|---|---|---|
+| FR-025 | The system must support parcel pre-registration | Must | none | Proposed |
+| FR-026 | The system must support the courier deposit workflow | Must | 5.2 | Proposed |
+| FR-027 | The system must support customer pickup with QR or PIN | Must | 5.3 | Proposed |
+| FR-028 | The system must manage overdue parcels | Must | 5.1, 5.2, 5.4, 5.5 | Proposed |
+| FR-029 | The system must support the return-to-sender workflow | Should | 5.5 | Proposed |
+| FR-030 | The system must support damage claims | Should | 5.6 | Proposed |
 
 ## Use cases
 
-The v2 use case set derives one use case per BMAD story. Each file in `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/use-cases/` states planning intent only and marks the lifecycle status as backlog.
+| ID | Title |
+|---|---|
+| UC-5.1 | Parcel Pre-Registration |
+| UC-5.2 | Courier Deposit Workflow |
+| UC-5.3 | Customer Pickup with QR/PIN |
+| UC-5.4 | Overdue Management |
+| UC-5.5 | Return-to-Sender Workflow |
+| UC-5.6 | Damage Claims |
 
-| Use case | Title | Primary actor | Story |
-|---|---|---|---|
-| UC-5.1 | Parcel Pre-Registration | Sender (Courier or Platform Admin) | 5.1 |
-| UC-5.2 | Courier Deposit Workflow | Courier | 5.2 |
-| UC-5.3 | Customer Pickup with QR/PIN | Customer (End User) | 5.3 |
-| UC-5.4 | Overdue Management | Platform Admin or Facility Manager | 5.4 |
-| UC-5.5 | Return-to-Sender Workflow | Platform Admin or Facility Manager | 5.5 |
-| UC-5.6 | Damage Claims | Customer (End User) | 5.6 |
+## Key flows
+
+1. Sender pre-registers parcel details. You notify the recipient and generate an assignment code (FR-025, story 5.1 by title).
+2. Courier scans QR code or enters a code. You auto-assign a locker, record confirmation, notify the recipient, and start the hold period (FR-026, story 5.2).
+3. Customer presents QR code or PIN. You validate, open the locker, record removal confirmation, close the locker, and trigger a survey (FR-027, story 5.3).
+4. Hold window passes thresholds. You send notices per configuration, escalate levels, and auto-return the parcel after 7 days (FR-028, stories 5.1, 5.2, 5.4, 5.5).
+5. Staff Operator starts return-to-sender. You notify the courier, record the return, and write the audit event (FR-029, story 5.5).
+6. Customer submits a damage claim with evidence. You run an investigation workflow and track resolution (FR-030, story 5.6).
+
+## Data
+
+- Preregistration record: sender, recipient, parcel details, assignment code
+- Transaction record: email, mobile number, registration type, status, terminal, completion time
+- SubTransaction records: locker, action, timestamps, snapshot link
+- TransactionImage records for deposit and pickup snapshots
+- Hold state: expiry, notice thresholds, escalation level
+- Damage claim record: evidence attachments, investigation state, resolution
+
+## Interfaces
+
+- Old code, kiosk surface: `api/transaction` accepts create, sub-transaction upsert, snapshot upload, transaction log reads and updates, payment log reads and updates, and invoice information capture.
+- `api/sub-transaction` accepts snapshot upload, sub-transaction updates, and sub-transaction reads.
+- Deposit, Collect, and Retrieve controllers exist in old kiosk code with every line commented out. Deposit routes cover recipient-email check, locker-available read, and transaction create. Collect routes cover login, confirm, skip, and rating. Retrieve routes cover get, confirm, and skip. Commented routes serve no requests in locker-hub lineage, snapshot 2025-06-15.
+- Target LockSys flows map deposit to FR-026 and collect and retrieve flows to FR-027 pickup. Notifications for recipient alerts run through the notifications module.
 
 ## Acceptance criteria
 
-The extract in `fr-statements.md` lists the acceptance criteria per FR. The subsections restate each list in full.
-
 ### FR-025 Parcel pre-registration
 
-1. The sender pre-registers the parcel.
-2. The system notifies the recipient.
-3. The system generates an assignment code.
+- The sender pre-registers the parcel.
+- Notify the recipient.
+- Generate an assignment code.
 
 ### FR-026 Courier deposit workflow
 
-1. The courier scans a QR code or enters a code.
-2. The system auto-assigns a locker.
-3. The courier confirms the deposit.
-4. The system notifies the recipient.
-5. The hold period starts.
+- The courier scans a QR code or enters a code.
+- Auto-assign a locker.
+- The courier confirms the deposit.
+- Notify the recipient.
+- The hold period starts.
 
 ### FR-027 Customer pickup with QR or PIN
 
-1. The system validates the credential.
-2. The system opens the locker.
-3. The customer confirms removal.
-4. The system closes the locker.
-5. The system triggers a survey.
+- Validate the credential.
+- Open the locker.
+- The customer confirms removal.
+- Close the locker.
+- Trigger a survey.
 
 ### FR-028 Overdue parcels
 
-1. The system sends notifications at configured thresholds.
-2. The system applies escalation levels.
-3. The system auto-returns the parcel after 7 days.
+- Send notifications at configured thresholds.
+- Apply escalation levels.
+- Auto-return the parcel after 7 days.
 
 ### FR-029 Return-to-sender workflow
 
-1. Staff initiate the return to sender.
-2. The system notifies the courier.
-3. The courier returns the parcel.
-4. The system logs the audit event.
+- Staff initiate the return to sender.
+- Notify the courier.
+- The courier returns the parcel.
+- Log the audit event.
 
 ### FR-030 Damage claims
 
-1. The customer submits a claim.
-2. The customer attaches evidence.
-3. The system runs an investigation workflow.
-4. The system tracks the resolution.
+- The customer submits a claim.
+- The customer attaches evidence.
+- Run an investigation workflow.
+- Track the resolution.
 
-## SSSS evidence
+## Old-code behaviour
 
-The freeze manifest search found no controller with Parcel in its name in the four scoped trees. The manifest does record kiosk controllers with deposit, retrieve, and collect names in two locker-hub lineages. The table cites each path with its lineage date and the manifest status `Implemented`.
+Transaction services record locker sessions on both surfaces. Transaction records hold email, mobile number, registration type, status, terminal link, and completion time. SubTransaction records hold per-locker actions inside a transaction. Snapshot uploads attach images to transactions and sub-transactions.
+Deposit, Collect, and Retrieve controllers in the kiosk service carry no active code in locker-hub lineage, snapshot 2025-06-15, net8.0. Courier deposit entry and customer pickup entry routes serve no requests in that snapshot. Transaction create and sub-transaction flows stay active and carry the session record.
+Lockerrental lineage, snapshot 2024-06-29, net6.0, holds Transaction controllers on kiosk and relacsys surfaces and a portal controller with rental and transaction history actions. Parcel-named controllers appear in no snapshot. Pre-registration, hold escalation, return, and claims rules in FR-025 to FR-030 stay target behaviours.
 
-| SSSS path | Lineage date | Status | Relates to |
-|---|---|---|---|
-| `SSSS/Intern/June-15-2025/locker-hub-apis/Solution_NET_APIs_SPLL/src/APIs_Kiosk_App_Service/Controllers/DepositController.cs` | 2025-06-15 (folder name) | Implemented (2025-06-15) | FR-026 courier deposit |
-| `SSSS/Intern/June-15-2025/locker-hub-apis/Solution_NET_APIs_SPLL/src/APIs_Kiosk_App_Service/Controllers/RetrieveController.cs` | 2025-06-15 (folder name) | Implemented (2025-06-15) | FR-027 customer pickup |
-| `SSSS/Intern/June-15-2025/locker-hub-apis/Solution_NET_APIs_SPLL/src/APIs_Kiosk_App_Service/Controllers/CollectController.cs` | 2025-06-15 (folder name) | Implemented (2025-06-15) | FR-027 customer pickup |
-| `SSSS/Intern/Mar-24-2025/api-server-locker-hub/Solution_NET_APIs_SPLL/src/APIs_Kiosk_App_Service/Controllers/DepositController.cs` | 2025-03-24 (folder name) | Implemented (2025-03-24) | FR-026 courier deposit, earlier snapshot |
-| `SSSS/Intern/Mar-24-2025/api-server-locker-hub/Solution_NET_APIs_SPLL/src/APIs_Kiosk_App_Service/Controllers/RetrieveController.cs` | 2025-03-24 (folder name) | Implemented (2025-03-24) | FR-027 customer pickup, earlier snapshot |
-| `SSSS/Intern/Mar-24-2025/api-server-locker-hub/Solution_NET_APIs_SPLL/src/APIs_Kiosk_App_Service/Controllers/CollectController.cs` | 2025-03-24 (folder name) | Implemented (2025-03-24) | FR-027 customer pickup, earlier snapshot |
+## Evidence appendix
 
-The June 2025 snapshot supports current behaviour claims. The March 2025 snapshot supports historical statements only. Package and PackageBase controllers also appear in the scoped trees. Those controllers sit in rental and Relacsys services and name subscription packages. This file does not treat them as parcel evidence without a confirmed mapping.
+| Lineage | Controllers and services named | Status |
+|---|---|---|
+| locker-hub lineage, snapshot 2025-06-15 | Transaction controller, SubTransaction controller, commented-out Deposit, Collect, and Retrieve controllers | Implemented for transaction routes. Deposit and pickup entry routes commented out |
+| lockerrental lineage, snapshot 2024-06-29 | Transaction controllers, portal controller with transaction history | Implemented for routes, historical snapshot |
 
-## Ideals sources
+## Open decisions
 
-- Module PRD: `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/parcels/prd.md` (freeze manifest status Verified, modified 2026-08-29)
-- Project plan: `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/parcels/project-plan.md`
-- Implementation plan: `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/parcels/implementation-plan.md`
-- Test strategy: `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/parcels/test-strategy.md`
-- V2 functional requirements: `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-025.md` to `FR-030.md`
-- V2 use cases: `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/use-cases/UC-5.1.md` to `UC-5.6.md`
-- BMAD stories: 5.1 Parcel Pre-Registration (backlog, `5.1.parcel-preregister.story.md`); 5.2 Courier Deposit Workflow (backlog, `5.2.courier-deposit.story.md`); 5.3 Customer Pickup with QR/PIN (backlog, `5.3.customer-pickup.story.md`); 5.4 Overdue Management (backlog, `5.4.overdue-management.story.md`); 5.5 Return-to-Sender Workflow (backlog, `5.5.return-to-sender.story.md`); 5.6 Damage Claims (backlog, `5.6.damage-claims.story.md`), all under `ideals/ReSys.AnyLock/bmad-output/stories/`
-
-## Contradictions and open questions
-
-- FR-025 cites no story in the v2 trace, yet story 5.1 and use case UC-5.1 cover pre-registration. The trace needs an explicit link or an accepted gap note. Status: Contradictory until the owner records the link.
-- The module PRD adds cold-chain monitoring (F-PD-030 to F-PD-033), BOPIS click-and-collect (F-PD-040 to F-PD-042), photo capture at intake, and an immutable parcel chain-of-custody (F-PD-001 to F-PD-053). None of FR-025 to FR-030 states those behaviours. Open question: do cold-chain and BOPIS belong to this module in the new set, or do they move to a later epic?
-- Hold timing conflicts across sources. The module PRD sets a default 72 hour hold, reminders at 24, 4, and 1 hour before expiry, and a 24 hour grace period before return (F-PD-020 to F-PD-023). FR-028 sets auto-return after 7 days. The test strategy checks auto-return at overdue greater than 7 days. Open question: which hold, reminder, and grace values govern, and does a tenant override change them?
-- The module PRD lists insurance claims as out of scope and assigns them to carriers (Section 8). FR-030 requires damage claims with evidence attachment, investigation, and tracked resolution. Open question: does the module own damage claim intake only, or does it own the full investigation workflow?
-- FR-027 acceptance criterion 5 triggers a survey after pickup. The module PRD story US-2 acceptance criteria do not mention a survey. Open question: does the new set keep the survey step?
-- The module PRD lists real-time carrier API integration as out of scope. FR-029 notifies the courier and returns the parcel. Open question: which carrier notification channel satisfies FR-029 without a carrier API?
+- **Story link for FR-025.** The trace records no story for pre-registration. Story 5.1 and UC-5.1 cover pre-registration by title. Owner decision pending: record the link or accept the gap.
+- **Hold timing.** The module plan sets a 72 hour default hold, notices at 24, 4, and 1 hour before expiry, and a 24 hour grace period. FR-028 sets auto-return after 7 days. Owner decision pending: govern hold, notice, and grace values, plus tenant override scope.
+- **Plan scope past the FR set.** The module plan adds cold-chain monitoring, BOPIS click-and-collect, intake photo capture, and an immutable parcel custody chain. FR-025 to FR-030 state no cold-chain, BOPIS, photo, or custody rule.
+- **Damage claim ownership.** The module plan puts insurance claims out of scope and assigns claims to carriers. FR-030 requires claim intake, evidence, investigation, and tracked resolution in this module. Owner decision pending: intake step or full investigation.
+- **Survey step.** FR-027 triggers a survey after pickup. The module plan pickup story lists no survey step. Owner decision pending: keep or drop the survey trigger.
+- **Courier channel.** The module plan puts real-time carrier API integration out of scope. FR-029 notifies the courier on return. Owner decision pending: name the courier notification channel.
 
 ## Test hooks
 
-Each hook traces one FR to the module test strategy in `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/parcels/test-strategy.md`.
-
-| Hook | FR | Test hook from the test strategy |
+| Test hook | Requirement | Verification idea |
 |---|---|---|
 | TH-FR-025 | FR-025 | Unit tests for the parcel lifecycle (#T500) cover pre-registration; the strategy scope lists parcel pre-registration in Section 1. |
 | TH-FR-026 | FR-026 | Section 2.1 tests a successful deposit and rejects an invalid assignment code; integration tests cover the Assignment Engine (#T510). |

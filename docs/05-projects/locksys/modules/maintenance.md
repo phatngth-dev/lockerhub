@@ -1,123 +1,150 @@
-# Maintenance Management (Epic 11)
+# Maintenance module
 
-Requirements FR-061 through FR-066. Stories 11.1 through 11.6. Status: Proposed. The freeze manifest lists no work order, technician, scheduling, or parts controller in the scoped SSSS trees, so this file claims no implemented maintenance behaviour.
+Epic and requirements anchor: Epic 11, FR-061, FR-062, FR-063, FR-064, FR-065, FR-066, stories 11.1 to 11.6.
+
+> Provenance: Archivists recorded the design sources for this module in [source-freeze-manifest.md](../10-maintenance/source-freeze-manifest.md). Open that manifest for lineage dates and controller lists.
 
 ## Purpose
 
-The maintenance module keeps locker hardware in service. It creates work orders for faults, assigns technicians by availability and skill, schedules maintenance visits, tracks spare parts, records maintenance history and cost, and raises preventive maintenance work before usage limits trigger failures. The module PRD also plans inspection checklists, hardware lifecycle and warranty tracking, a maintenance dashboard, and vendor management. Those capabilities carry no FR in FR-061 through FR-066, so this file records them as open scope in the contradictions section.
+Fault report creates a work order with priority classification and photo attachments, and the maintenance team gets notification (FR-061). Assignment checks technician availability, matches skill, balances workload, and notifies the assignee (FR-062). Calendar scheduling integrates visits, detects conflicts, sends reminders, and supports rescheduling (FR-063). Parts inventory tracks stock levels and usage, and raises reorder alerts (FR-064). History keeps maintenance records with cost, downtime reports, and asset lifecycle tracking (FR-065). Preventive maintenance schedules from usage, sends alerts, creates work orders from alerts, and locks the asset during maintenance (FR-066).
+
 
 ## Actors
 
-| Actor | Inventory ID | Role in this module | Source |
-|---|---|---|---|
-| Technician | ACT-08 Maintenance Technician | Reports faults, completes work orders and inspections | Module PRD persona table |
-| Site Manager | ACT-03 | Oversees the maintenance dashboard, vendors, and SLA tracking | Module PRD persona table |
-| Tenant Admin | ACT-02 | Sets maintenance policies, tracks cost and lifecycle | Module PRD persona table |
-| Platform Admin | ACT-01 | Views cross-tenant maintenance and manages vendors | Module PRD persona table |
+| Actor | Role in this module |
+|---|---|
+| Technician | Receives assignments, completes work orders, records parts use |
+| Site Manager | Reports faults, owns site maintenance priorities |
+| Tenant Admin | Owns maintenance policy and history review |
+| Platform Admin | Oversees maintenance across tenants |
 
-## Restated requirements
+## Responsibilities
 
-| ID | Statement | Priority | Story | Ideals source | Status |
-|---|---|---|---|---|---|
-| FR-061 | System must create work orders | Must | 6.3, 11.1 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-061.md` | Proposed |
-| FR-062 | System must assign technicians | Must | 11.2 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-062.md` | Proposed |
-| FR-063 | System must schedule maintenance | Must | 11.3 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-063.md` | Proposed |
-| FR-064 | System must manage parts inventory | Should | 11.4 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-064.md` | Proposed |
-| FR-065 | System must track maintenance history | Must | 11.5 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-065.md` | Proposed |
-| FR-066 | System must schedule preventive maintenance | Should | 6.5, 11.6 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-066.md` | Proposed |
+- Work order CRUD with priority levels, photo attachments, team notification
+- Technician assignment with availability check, skill match, workload balance, assignee notice
+- Maintenance scheduling with calendar, conflict detection, reminders, rescheduling
+- Parts inventory CRUD with stock levels, usage tracking, reorder alerts
+- Maintenance history with cost tracking, downtime reports, asset lifecycle
+- Preventive maintenance from usage with alerts, work orders, asset lock
+
+## Requirements
+
+| ID | Requirement | Priority | Story | Status |
+|---|---|---|---|---|
+| FR-061 | System must create work orders | Must | 6.3, 11.1 | Proposed |
+| FR-062 | System must assign technicians | Must | 11.2 | Proposed |
+| FR-063 | System must schedule maintenance | Must | 11.3 | Proposed |
+| FR-064 | System must manage parts inventory | Should | 11.4 | Proposed |
+| FR-065 | System must track maintenance history | Must | 11.5 | Proposed |
+| FR-066 | System must schedule preventive maintenance | Should | 6.5, 11.6 | Proposed |
 
 ## Use cases
 
-| Use case | Title | Story | Ideals source |
-|---|---|---|---|
-| UC-11.1 | Work Order CRUD | 11.1 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/use-cases/UC-11.1.md` |
-| UC-11.2 | Technician Assignment Workflow | 11.2 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/use-cases/UC-11.2.md` |
-| UC-11.3 | Maintenance Scheduling with Hangfire | 11.3 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/use-cases/UC-11.3.md` |
-| UC-11.4 | Parts Inventory Management | 11.4 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/use-cases/UC-11.4.md` |
-| UC-11.5 | Maintenance History Tracking | 11.5 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/use-cases/UC-11.5.md` |
-| UC-11.6 | Preventive Maintenance Scheduling | 11.6 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/use-cases/UC-11.6.md` |
+| ID | Title |
+|---|---|
+| UC-11.1 | Work Order CRUD |
+| UC-11.2 | Technician Assignment Workflow |
+| UC-11.3 | Maintenance Scheduling with Hangfire |
+| UC-11.4 | Parts Inventory Management |
+| UC-11.5 | Maintenance History Tracking |
+| UC-11.6 | Preventive Maintenance Scheduling |
+
+## Key flows
+
+1. Site Manager reports a fault. You create a work order, classify priority, attach photos, and notify the maintenance team (FR-061, story 11.1).
+2. Dispatcher assigns a technician. You check availability, match skill, balance workload, and notify the assignee (FR-062, story 11.2).
+3. Scheduler books a visit. You integrate the calendar, detect conflicts, send reminders, and support rescheduling (FR-063, story 11.3).
+4. Technician consumes parts. You decrement stock, track usage per work order, and raise reorder alerts at threshold (FR-064, story 11.4).
+5. Work closes. You append history with cost, report downtime, and extend asset lifecycle records (FR-065, story 11.5).
+6. Usage crosses a threshold. You alert, create a preventive work order, and lock the asset during maintenance (FR-066, story 11.6).
+
+## Data
+
+- Work order record: fault, asset, priority, photos, status, assignee
+- Technician record: skills, availability windows, current workload
+- Schedule entry: visit window, calendar link, conflict state, reminders
+- Part record: stock level, reorder threshold, usage history
+- History record: work, cost, downtime, asset lifecycle events
+- Preventive trigger: usage counter, alert state, lock state
+
+## Interfaces
+
+- Target LockSys operations: work order CRUD, technician assignment, calendar scheduling, parts inventory, history reads, preventive scheduling.
+- Hangfire runs scheduled maintenance jobs in the target design (ADR-008, UC-11.3). Job storage choice stays open in the SAD.
+- Old code holds no work order, technician, scheduling, or parts controller in locker-hub lineage, snapshot 2025-06-15, net8.0, or lockerrental lineage, snapshot 2024-06-29, net6.0.
+- Adjacent fault capture in old code: abnormality log routes on `api/logs`, AbnormalityLog and CommandLog entities, terminal item sensor checks, and kiosk ab-log reads. Fault capture records events. Work order behaviour needs new services.
 
 ## Acceptance criteria
 
 ### FR-061 Create work orders (stories 6.3, 11.1)
 
-- The system supports work order CRUD.
-- The system classifies work orders by priority level.
-- The system accepts photo attachments on work orders.
-- The system notifies the maintenance team.
+- Support work order CRUD.
+- Classify work orders by priority level.
+- Accept photo attachments on work orders.
+- Notify the maintenance team.
 
 ### FR-062 Assign technicians (story 11.2)
 
-- The system checks technician availability before assignment.
-- The system matches technicians to work by skill.
-- The system balances workload across technicians.
-- The system notifies the assigned technician.
+- Check technician availability before assignment.
+- Match technicians to work by skill.
+- Balance workload across technicians.
+- Notify the assigned technician.
 
 ### FR-063 Schedule maintenance (story 11.3)
 
-- The system integrates maintenance scheduling with a calendar.
-- The system detects scheduling conflicts.
-- The system sends reminder notifications.
-- The system supports rescheduling.
+- Integrate maintenance scheduling with a calendar.
+- Detect scheduling conflicts.
+- Send reminder notifications.
+- Support rescheduling.
 
 ### FR-064 Manage parts inventory (story 11.4)
 
-- The system supports parts CRUD.
-- The system tracks stock levels.
-- The system raises reorder alerts.
-- The system tracks parts usage.
+- Support parts CRUD.
+- Track stock levels.
+- Raise reorder alerts.
+- Track parts usage.
 
 ### FR-065 Track maintenance history (story 11.5)
 
-- The system keeps complete maintenance history.
-- The system tracks maintenance cost.
-- The system reports downtime.
-- The system tracks asset lifecycle.
+- Keep complete maintenance history.
+- Track maintenance cost.
+- Report downtime.
+- Track asset lifecycle.
 
 ### FR-066 Schedule preventive maintenance (stories 6.5, 11.6)
 
-- The system schedules preventive maintenance by usage.
-- The system sends automated preventive alerts.
-- The system creates work orders from preventive alerts.
-- The system locks the asset during preventive maintenance.
+- Schedule preventive maintenance by usage.
+- Send automated preventive alerts.
+- Create work orders from preventive alerts.
+- Lock the asset during preventive maintenance.
 
-## SSSS evidence
+## Old-code behaviour
 
-The manifest lists no controller for work orders, technician assignment, maintenance scheduling, or parts inventory in any scoped tree. Two fault log entities sit adjacent to this module. Adjacent presence does not evidence work order behaviour.
+Log routes return abnormality records for operators. Command logs record terminal commands. Terminal sensor checks report locker item state.
+No work order entity, technician record, parts record, or scheduling service appears in hub lineage, snapshot 2025-06-15.
+Builders create the work order engine, availability service, calendar scheduling, parts inventory, and preventive triggers from FR-061 to FR-066. Fault logs give a starting event source.
 
-| SSSS path | Lineage date | Status | Supports |
-|---|---|---|---|
-| `SSSS/Intern/June-15-2025/locker-hub-apis/Solution_NET_APIs_SPLL/library/Entity/Entities/LogEntity/AbnormalityLog.cs` | 2025-06-15 | Implemented (presence, adjacent only) | FR-061 (fault capture adjacent) |
-| `SSSS/Intern/June-15-2025/locker-rental-apis/sl_APIs.Entity/Enities/AlarmLog.cs` | 2025-06-15 | Implemented (presence, adjacent only) | FR-061 (alarm capture adjacent) |
-| `SSSS/Intern/June-29th-2024/lockerrental/sl_APIs.Entity/Enities/AlarmLog.cs` | 2024-06-29 | Implemented (presence, adjacent only, historical) | FR-061 (alarm capture adjacent) |
-| `SSSS/Intern/Mar-24-2025/api-server-locker-hub/Solution_NET_APIs_SPLL/library/Entity/Entities/LogEntity/AbnormalityLog.cs` | 2025-03-24 | Implemented (presence, adjacent only, historical) | FR-061 (fault capture adjacent) |
+## Evidence appendix
 
-All six FRs stay Proposed. A builder must create the work order engine, availability service, and parts system from the module plans (project plan technical enablers #1110 through #1112). Nobody verified maintenance behaviour in SSSS code.
+| Lineage | Controllers and services named | Status |
+|---|---|---|
+| locker-hub lineage, snapshot 2025-06-15 | Log controller (abnormality routes), AbnormalityLog and CommandLog entities | Adjacent fault capture. No work orders |
+| lockerrental lineage, snapshot 2024-06-29 | Log controllers in portal set | Adjacent fault capture, historical snapshot |
 
-## Ideals sources
+## Open decisions
 
-- Module plans: `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/maintenance/prd.md`, `project-plan.md`, `implementation-plan.md`, `test-strategy.md` (Verified in the freeze manifest).
-- Functional requirements: `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-061.md` through `FR-066.md`.
-- Stories: `ideals/ReSys.AnyLock/bmad-output/stories/11.1.work-orders.story.md` (11.1 Work Order CRUD), `11.2.technician-assignment.story.md` (11.2 Technician Assignment Workflow), `11.3.maintenance-scheduling.story.md` (11.3 Maintenance Scheduling with Hangfire), `11.4.parts-inventory.story.md` (11.4 Parts Inventory Management), `11.5.maintenance-history.story.md` (11.5 Maintenance History Tracking), `11.6.preventive-maintenance.story.md` (11.6 Preventive Maintenance Scheduling). Each story file states Status: backlog.
-- Epic: `ideals/ReSys.AnyLock/bmad-output/epics.md`, Epic 11 Maintenance and Work Orders.
-- Use cases: UC-11.1 through UC-11.6 in `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/use-cases/`.
-- FR statements, priorities, and acceptance criteria come from `.superpowers/sdd/2026-12-15-multi-role-documentation-framework/fr-statements.md`, Maintenance Management section.
-
-## Contradictions and open questions
-
-- Cross-module story traces: FR-061 also traces to story 6.3 (IT asset check-in). FR-066 also traces to story 6.5 (IT asset preventive maintenance). Question: does the IT assets module own check-in triggered work orders, or does this module own all work orders? Status: Open.
-- Untraced PRD scope: the PRD plans inspection checklists (US-3), hardware lifecycle and warranty tracking (US-4), a maintenance dashboard (US-5), and vendor management (US-6). No FR in FR-061 through FR-066 covers checklists, vendors, or warranty state. FR-065 covers asset lifecycle history only. Question: which FRs own checklists and vendors? Status: Unknown.
-- Scheduling tool wording: UC-11.3 and story 11.3 name Hangfire. The test strategy names scheduling algorithms without a tool. Question: does the platform standardise on Hangfire for maintenance jobs? See also C-04 on ADR-008 storage wording. Status: Open.
-- Duplicate test issue ID: the module test strategy assigns #T1110 to both notification pipeline integration tests and asset locking integration tests. Question: which issue owns FR-062 notifications and which owns FR-066 asset locking? Status: Contradictory in source numbering.
-- Implementation existence: ideals sources state that no verified implementation exists in the v2 set, and the manifest lists no maintenance controller in SSSS (see C-01). This file records Proposed status for every FR. Status: Contradictory until the owner declares a baseline.
+- **Cross-module traces.** FR-061 traces to story 6.3 (IT asset check-in) in addition to story 11.1. FR-066 traces to story 6.5 (IT asset preventive maintenance) in addition to story 11.6. Owner decision pending: IT assets raise requests and maintenance owns work orders, or each module owns the behaviours in full.
+- **Plan scope past the FR set.** The module plan adds inspection checklists, hardware lifecycle and warranty tracking, a maintenance dashboard, and vendor management. FR-061 to FR-066 cover lifecycle history in FR-065 and state no checklist, vendor, or warranty rule.
+- **Scheduling tool.** UC-11.3 and story 11.3 name Hangfire. The test strategy names scheduling algorithms with no tool named. Owner decision pending: standardize maintenance jobs on Hangfire (see ADR-008 storage question in the SAD).
+- **Test issue collision.** The test strategy assigns #T1110 to notification pipeline tests and to asset locking tests. Owner decision pending: renumber one issue in the test plan.
 
 ## Test hooks
 
-| Hook | FR | Test issues from module test strategy | Level | Source |
-|---|---|---|---|---|
-| TH-FR-061 | FR-061 | #T1100 work order validation unit tests; #T1101 priority logic unit tests | Unit | `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/maintenance/test-strategy.md` |
-| TH-FR-062 | FR-062 | #T1110 notification pipeline integration tests (first #T1110 in source) | Integration | Same test strategy |
-| TH-FR-063 | FR-063 | #T1102 scheduling algorithm unit tests | Unit | Same test strategy |
-| TH-FR-064 | FR-064 | No dedicated issue. #T1120 complete maintenance flow E2E test covers parts steps. Gap recorded. | E2E (partial) | Same test strategy |
-| TH-FR-065 | FR-065 | #T1120 complete maintenance flow E2E test | E2E | Same test strategy |
-| TH-FR-066 | FR-066 | #T1121 preventive maintenance cycle E2E test; #T1110 asset locking integration tests (second #T1110 in source) | E2E, integration | Same test strategy |
+| Test hook | Requirement | Verification idea |
+|---|---|---|
+| TH-FR-061 | FR-061 | #T1100 work order validation unit tests; #T1101 priority logic unit tests. |
+| TH-FR-062 | FR-062 | #T1110 notification pipeline integration tests (first #T1110 in source). |
+| TH-FR-063 | FR-063 | #T1102 scheduling algorithm unit tests. |
+| TH-FR-064 | FR-064 | No dedicated issue. #T1120 complete maintenance flow E2E test covers parts steps. Record the gap. |
+| TH-FR-065 | FR-065 | #T1120 complete maintenance flow E2E test. |
+| TH-FR-066 | FR-066 | #T1121 preventive maintenance cycle E2E test; #T1110 asset locking integration tests (second #T1110 in source). |

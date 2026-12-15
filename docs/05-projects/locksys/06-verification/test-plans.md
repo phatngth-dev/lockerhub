@@ -1,24 +1,26 @@
 # LockSys Test Plans
 
-Governing standard: ISO/IEC/IEEE 29119 series, test documentation. Writers structure this plan on the test plan template in `docs/02-templates/test-plan.md` without stating unverified section numbers.
-Owner role: QA Engineer (`docs/01-roles/qa-engineer.md`).
-Companion strategy: [test-strategy.md](test-strategy.md). Writers record strategy approval as Unknown. No approver or approval date exists in the sources for this restatement.
+Governing standard: ISO/IEC/IEEE 29119 series, test documentation. You structure the plan on the [test plan template](../../../02-templates/test-plan.md) and state no section number without verification.
+Owner role: QA Engineer ([qa-engineer.md](../../../01-roles/qa-engineer.md)).
+Companion strategy: [test-strategy.md](test-strategy.md). Strategy approval status: Unknown. No approver or approval date exists in the sources for this restatement.
+
+Provenance: full source paths and freeze details sit in the [source freeze manifest](../10-maintenance/source-freeze-manifest.md).
 
 ## 1. Introduction and scope
 
-Writers state the scope in one rule. Writers test every hook below exactly as the module file states the hook. Writers copy each Test hooks section from `docs/05-projects/locksys/modules/<module>.md` without renumbering any TH-FR identifier. Writers mark every hook Not run because no source records an execution. Writers count a result only with command, environment, outcome, date, and artifact path, per the v2 test strategy result rule in [test-strategy.md](test-strategy.md) Section 3.
+Scope rule: you test each hook below in the form the module file states. Copy each Test hooks section from the module file under [modules/](../modules/) and keep each TH-FR identifier in place. Mark each hook Not run. No source records an execution for the hooks. Count a result with five parts: command, environment, outcome, date, and artifact path. Section 3 of [test-strategy.md](test-strategy.md) states the five-part rule in the v2 test strategy.
 
-Writers trace requirements to the SRS in [../01-requirements/srs.md](../01-requirements/srs.md) and to the traceability matrix in [../01-requirements/traceability-matrix.md](../01-requirements/traceability-matrix.md). Writers exclude no module. Writers record excluded scope as the gap rows in Sections 3.11, 3.13, 3.14, and 3.15.
+Trace requirements to the SRS in [srs.md](../01-requirements/srs.md) and to the [traceability matrix](../01-requirements/traceability-matrix.md). Every module has a plan section here. Gap rows in Sections 3.11, 3.13, 3.14, and 3.15 record the excluded scope inside four modules.
 
 ## 2. Entry and exit criteria
 
-Writers apply the entry and exit gates in [test-strategy.md](test-strategy.md) Section 6 to every module section below. Entry requires the deployment decision for C-06, the runtime decision for C-13, compliance applicability assessments, and story acceptance evidence for the release scope. Exit requires five-part run records, measured NFR results or an explicit Unknown label, human review of security-relevant changes, and no open Critical or High severity defect. Writers state severity definitions as Unknown until the QA Engineer records them.
+Apply the entry and exit gates in Section 6 of [test-strategy.md](test-strategy.md) to each module section below. Entry needs four items: the deployment decision for C-06, the runtime decision for C-13, compliance applicability assessments, and story acceptance evidence for the release scope. Exit needs five-part run records, measured NFR results or an explicit Unknown label, human review of security-relevant changes, and zero open Critical or High severity defects. Severity definitions stay Unknown until the QA Engineer records the definitions.
 
 ## 3. Module test plans
 
 ### 3.1 tenants
 
-Writers copy the Test hooks section from `docs/05-projects/locksys/modules/tenants.md` below. Writers add a Status column value of Not run to every hook in the prose rule: no source records an execution for any hook in this section.
+You copy the Test hooks table from [tenants.md](../modules/tenants.md). Status for each hook below: Not run. No source records an execution for the hooks in this section.
 
 | Test hook | Requirement | Verification idea |
 |---|---|---|
@@ -30,11 +32,11 @@ Writers copy the Test hooks section from `docs/05-projects/locksys/modules/tenan
 | TH-FR-006 | FR-006 | Request a tenant data export, assert JSON/CSV completion within 24 hours and link expiry after 7 days (test-strategy Section 5.5). |
 | TH-FR-007 | FR-007 | Confirm tenant deletion, assert PII anonymization within 30 days, retained anonymized financial records and a logged deletion (test-strategy Section 5.5). |
 
-Status for every hook in this section: Not run. Proposed until a five-part run record exists.
+Hook status here: Not run across the section. Keep each hook Proposed until you hold a five-part run record.
 
 ### 3.2 facilities
 
-Writers copy the Test hooks section from `docs/05-projects/locksys/modules/facilities.md` below. Writers add a Status column value of Not run to every hook in the prose rule: no source records an execution for any hook in this section.
+Hooks come from [facilities.md](../modules/facilities.md), copied with TH-FR identifiers in place. Treat each hook in this section as Not run.
 
 | Test hook | Requirement | Verification idea |
 |---|---|---|
@@ -43,11 +45,11 @@ Writers copy the Test hooks section from `docs/05-projects/locksys/modules/facil
 | TH-FR-010 | FR-010 | Publish controller telemetry over MQTT, assert schema validation, storage with tenant_id, threshold alerting and load handling for 10,000 devices (test-strategy Section 3.2; checklist T110 and T130). |
 | TH-FR-011 | FR-011 | Configure zone ADA reach height, force and touchless parameters, then assert stored parameters, hierarchy visibility and a generated compliance report (test-strategy Section 3.1). |
 
-Status for every hook in this section: Not run. Proposed until a five-part run record exists.
+You keep each hook Proposed and Not run. A five-part run record moves the status.
 
 ### 3.3 assignment-engine
 
-Writers copy the Test hooks section from `docs/05-projects/locksys/modules/assignment-engine.md` below. Writers add a Status column value of Not run to every hook in the prose rule: no source records an execution for any hook in this section.
+The QA Engineer takes each hook from [assignment-engine.md](../modules/assignment-engine.md) and marks the copied hooks Not run in this section.
 
 | Test hook | Requirement | Verification idea |
 |---|---|---|
@@ -58,11 +60,11 @@ Writers copy the Test hooks section from `docs/05-projects/locksys/modules/assig
 | TH-FR-016 | FR-016 | Create a day-use assignment, advance time past expiry and assert automatic release with usage tracking recorded (test-strategy Sections 1 and 3, T210). |
 | TH-FR-017 | FR-017 | Override an automated assignment with a reason, then assert original release, new assignment, dual logging and user notification (test-strategy Section 3, T211). |
 
-Status for every hook in this section: Not run. Proposed until a five-part run record exists.
+Every hook in this section stays Not run. Promotion past Proposed needs a five-part run record.
 
 ### 3.4 access-credentials
 
-Writers copy the Test hooks section from `docs/05-projects/locksys/modules/access-credentials.md` below. Writers add a Status column value of Not run to every hook in the prose rule: no source records an execution for any hook in this section.
+Read each hook in [access-credentials.md](../modules/access-credentials.md) as copied here. Mark the hooks Not run. No execution record exists for this section.
 
 | Test hook | Requirement | Verification idea |
 |---|---|---|
@@ -74,13 +76,13 @@ Writers copy the Test hooks section from `docs/05-projects/locksys/modules/acces
 | TH-FR-023 | FR-023 | Generate a guest pass with a configured expiry, assert time limited access scoped to one locker and assert host notification plus access logging (test-strategy Section 3, T303; module PRD F-AC-031). |
 | TH-FR-024 | FR-024 | Revoke an active credential and assert immediate invalidation, session termination, revocation logging and no reactivation path (test-strategy Section 2.3). |
 
-Status for every hook in this section: Not run. Proposed until a five-part run record exists.
+Status: Not run for each hook in this section. Proposed stands until a five-part run record exists.
 
 ### 3.5 parcels
 
-Writers copy the Test hooks section from `docs/05-projects/locksys/modules/parcels.md` below. Writers add a Status column value of Not run to every hook in the prose rule: no source records an execution for any hook in this section.
+Table source: [parcels.md](../modules/parcels.md). Each hook carries status Not run in this section.
 
-Each hook traces one FR to the module test strategy in `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/parcels/test-strategy.md`.
+Source label: parcels module test strategy. Trace each hook to one FR in the table below.
 
 | Hook | FR | Test hook from the test strategy |
 |---|---|---|
@@ -91,13 +93,13 @@ Each hook traces one FR to the module test strategy in `ideals/ReSys.AnyLock/doc
 | TH-FR-029 | FR-029 | Section 2.3 tests auto return to sender after 7 days; the end to end test covers the RTS flow (#T522). |
 | TH-FR-030 | FR-030 | The strategy scope lists damage claims in Section 1; unit tests for the parcel lifecycle (#T500) and the notification pipeline (#T511) carry the claim flow until a dedicated case exists. |
 
-Status for every hook in this section: Not run. Proposed until a five-part run record exists.
+The QA Engineer records each hook as Not run and Proposed. A run record with five parts changes the record.
 
 ### 3.6 it-assets
 
-Writers copy the Test hooks section from `docs/05-projects/locksys/modules/it-assets.md` below. Writers add a Status column value of Not run to every hook in the prose rule: no source records an execution for any hook in this section.
+You copy the Test hooks table from [it-assets.md](../modules/it-assets.md). Status for each hook below: Not run. No source records an execution for the hooks in this section.
 
-Each hook traces one FR to the module test strategy in `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/it-assets/test-strategy.md`.
+Source label: it-assets module test strategy. Trace each hook to one FR in the table below.
 
 | Hook | FR | Test hook from the test strategy |
 |---|---|---|
@@ -108,13 +110,13 @@ Each hook traces one FR to the module test strategy in `ideals/ReSys.AnyLock/doc
 | TH-FR-035 | FR-035 | Section 2.2 tests the maintenance alert at the usage threshold; the end to end test covers maintenance scheduling (#T621). |
 | TH-FR-036 | FR-036 | Integration tests cover the MDM connector (#T610); the strategy scope lists MDM/CMDB integration in Section 1. |
 
-Status for every hook in this section: Not run. Proposed until a five-part run record exists.
+Hook status here: Not run across the section. Keep each hook Proposed until you hold a five-part run record.
 
 ### 3.7 evidence
 
-Writers copy the Test hooks section from `docs/05-projects/locksys/modules/evidence.md` below. Writers add a Status column value of Not run to every hook in the prose rule: no source records an execution for any hook in this section.
+Hooks come from [evidence.md](../modules/evidence.md), copied with TH-FR identifiers in place. Treat each hook in this section as Not run.
 
-Each hook traces one FR to the module test strategy in `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/evidence/test-strategy.md`.
+Source label: evidence module test strategy. Trace each hook to one FR in the table below.
 
 | Hook | FR | Test hook from the test strategy |
 |---|---|---|
@@ -125,13 +127,13 @@ Each hook traces one FR to the module test strategy in `ideals/ReSys.AnyLock/doc
 | TH-FR-041 | FR-041 | Compliance tests cover retention policy enforcement (#T722) against the 7-year minimum in Section 1. |
 | TH-FR-042 | FR-042 | Integration tests cover the audit logger (#T711) and the encryption service (#T710); compliance tests verify CJIS (#T720). |
 
-Status for every hook in this section: Not run. Proposed until a five-part run record exists.
+You keep each hook Proposed and Not run. A five-part run record moves the status.
 
 ### 3.8 keys
 
-Writers copy the Test hooks section from `docs/05-projects/locksys/modules/keys.md` below. Writers add a Status column value of Not run to every hook in the prose rule: no source records an execution for any hook in this section.
+The QA Engineer takes each hook from [keys.md](../modules/keys.md) and marks the copied hooks Not run in this section.
 
-Each hook traces one FR to the module test strategy in `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/keys/test-strategy.md`.
+Source label: keys module test strategy. Trace each hook to one FR in the table below.
 
 | Hook | FR | Test hook from the test strategy |
 |---|---|---|
@@ -142,11 +144,11 @@ Each hook traces one FR to the module test strategy in `ideals/ReSys.AnyLock/doc
 | TH-FR-047 | FR-047 | Section 2.2 tests bulk checkout of 10 keys in one transaction; the load test covers 50-key bulk checkout (#T831). |
 | TH-FR-048 | FR-048 | Section 2.3 tests RFID detection within 100 ms and real-time location update; performance tests cover RFID latency (#T830). |
 
-Status for every hook in this section: Not run. Proposed until a five-part run record exists.
+Every hook in this section stays Not run. Promotion past Proposed needs a five-part run record.
 
 ### 3.9 rentals
 
-Writers copy the Test hooks section from `docs/05-projects/locksys/modules/rentals.md` below. Writers add a Status column value of Not run to every hook in the prose rule: no source records an execution for any hook in this section.
+Read each hook in [rentals.md](../modules/rentals.md) as copied here. Mark the hooks Not run. No execution record exists for this section.
 
 | Test hook | Requirement | Verification idea |
 |---|---|---|
@@ -157,127 +159,127 @@ Writers copy the Test hooks section from `docs/05-projects/locksys/modules/renta
 | TH-FR-053 | FR-053 | Cancel a subscription and assert confirmation, retained data handling and a reactivation path within the cancellation scope (test-strategy Section 1). |
 | TH-FR-054 | FR-054 | Reach a renewal date with a valid payment method and assert auto-renewal, then repeat with a failing payment and assert reminder, retry and grace period handling (test-strategy Section 1). |
 
-Status for every hook in this section: Not run. Proposed until a five-part run record exists.
+Status: Not run for each hook in this section. Proposed stands until a five-part run record exists.
 
 ### 3.10 billing
 
-Writers copy the Test hooks section from `docs/05-projects/locksys/modules/billing.md` below. Writers add a Status column value of Not run to every hook in the prose rule: no source records an execution for any hook in this section.
+Table source: [billing.md](../modules/billing.md). Each hook carries status Not run in this section.
 
 | Hook | FR | Test issues from module test strategy | Level | Source |
 |---|---|---|---|---|
-| TH-FR-055 | FR-055 | #T1010 Stripe API integration tests; #T1030 PCI-DSS compliance verification | Integration, security | `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/billing/test-strategy.md` |
+| TH-FR-055 | FR-055 | #T1010 Stripe API integration tests; #T1030 PCI-DSS compliance verification | Integration, security | billing module test strategy |
 | TH-FR-056 | FR-056 | #T1000 invoice calculation unit tests; #T1001 tax calculation unit tests | Unit | Same test strategy |
 | TH-FR-057 | FR-057 | #T1010 Stripe API integration tests; #T1011 webhook processing integration tests | Integration | Same test strategy |
 | TH-FR-058 | FR-058 | #T1021 subscription lifecycle E2E test | E2E | Same test strategy |
 | TH-FR-059 | FR-059 | #T1002 usage aggregation unit tests | Unit | Same test strategy |
 | TH-FR-060 | FR-060 | #T1020 complete billing flow E2E test (reporting assertions) | E2E | Same test strategy; project plan names MRR, revenue by tenant/plan, churn, and export |
 
-Status for every hook in this section: Not run. Proposed until a five-part run record exists.
+The QA Engineer records each hook as Not run and Proposed. A run record with five parts changes the record.
 
 ### 3.11 maintenance
 
-Writers copy the Test hooks section from `docs/05-projects/locksys/modules/maintenance.md` below. Writers add a Status column value of Not run to every hook in the prose rule: no source records an execution for any hook in this section.
+You copy the Test hooks table from [maintenance.md](../modules/maintenance.md). Status for each hook below: Not run. No source records an execution for the hooks in this section.
 
 | Hook | FR | Test issues from module test strategy | Level | Source |
 |---|---|---|---|---|
-| TH-FR-061 | FR-061 | #T1100 work order validation unit tests; #T1101 priority logic unit tests | Unit | `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/maintenance/test-strategy.md` |
+| TH-FR-061 | FR-061 | #T1100 work order validation unit tests; #T1101 priority logic unit tests | Unit | maintenance module test strategy |
 | TH-FR-062 | FR-062 | #T1110 notification pipeline integration tests (first #T1110 in source) | Integration | Same test strategy |
 | TH-FR-063 | FR-063 | #T1102 scheduling algorithm unit tests | Unit | Same test strategy |
 | TH-FR-064 | FR-064 | No dedicated issue. #T1120 complete maintenance flow E2E test covers parts steps. Gap recorded. | E2E (partial) | Same test strategy |
 | TH-FR-065 | FR-065 | #T1120 complete maintenance flow E2E test | E2E | Same test strategy |
 | TH-FR-066 | FR-066 | #T1121 preventive maintenance cycle E2E test; #T1110 asset locking integration tests (second #T1110 in source) | E2E, integration | Same test strategy |
 
-Status for every hook in this section: Not run. Proposed until a five-part run record exists.
+Hook status here: Not run across the section. Keep each hook Proposed until you hold a five-part run record.
 
 Gap rows for this module:
 
 | Gap ID | Requirement | Gap | Status |
 |---|---|---|---|
-| TH-FR-064 gap | FR-064 | No dedicated parts inventory issue exists in the module test strategy. #T1120 complete maintenance flow E2E test covers parts steps only. Writers record this hook as a partial gap until an owner adds a dedicated parts inventory issue. | Not run, partial coverage only |
+| TH-FR-064 gap | FR-064 | No dedicated parts inventory issue exists in the module test strategy. #T1120 complete maintenance flow E2E test covers parts steps only. Record this hook as a partial gap until the owner adds a dedicated parts inventory issue. | Not run, partial coverage only |
 
 ### 3.12 notifications
 
-Writers copy the Test hooks section from `docs/05-projects/locksys/modules/notifications.md` below. Writers add a Status column value of Not run to every hook in the prose rule: no source records an execution for any hook in this section.
+Hooks come from [notifications.md](../modules/notifications.md), copied with TH-FR identifiers in place. Treat each hook in this section as Not run.
 
 | Hook | FR | Test issues from module test strategy | Level | Source |
 |---|---|---|---|---|
-| TH-FR-067 | FR-067 | #T1210 email service (SendGrid) integration tests | Integration | `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/notifications/test-strategy.md` |
+| TH-FR-067 | FR-067 | #T1210 email service (SendGrid) integration tests | Integration | notifications module test strategy |
 | TH-FR-068 | FR-068 | #T1211 SMS service (Twilio) integration tests | Integration | Same test strategy |
 | TH-FR-069 | FR-069 | #T1220 multi-channel delivery E2E test | E2E | Same test strategy |
 | TH-FR-070 | FR-070 | #T1202 queue processing unit tests; #T1220 multi-channel delivery E2E test | Unit, E2E | Same test strategy |
 | TH-FR-071 | FR-071 | #T1220 multi-channel delivery E2E test | E2E | Same test strategy |
 | TH-FR-072 | FR-072 | #T1200 template rendering unit tests; #T1201 variable resolution unit tests; #T1221 template management E2E test | Unit, E2E | Same test strategy |
 
-Status for every hook in this section: Not run. Proposed until a five-part run record exists.
+You keep each hook Proposed and Not run. A five-part run record moves the status.
 
 ### 3.13 identity-users
 
-Writers copy the Test hooks section from `docs/05-projects/locksys/modules/identity-users.md` below. Writers add a Status column value of Not run to every hook in the prose rule: no source records an execution for any hook in this section.
+The QA Engineer takes each hook from [identity-users.md](../modules/identity-users.md) and marks the copied hooks Not run in this section.
 
 | Hook | FR | Test issues from module test strategy | Level | Source |
 |---|---|---|---|---|
-| TH-FR-073 | FR-073 | #T1310 auth API integration tests | Integration | `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/identity-users/test-strategy.md` |
+| TH-FR-073 | FR-073 | #T1310 auth API integration tests | Integration | identity-users module test strategy |
 | TH-FR-074 | FR-074 | #T1301 JWT generation unit tests; #T1310 auth API integration tests | Unit, integration | Same test strategy |
 | TH-FR-075 | FR-075 | #T1310 auth API integration tests (profile endpoints) | Integration | Same test strategy |
 | TH-FR-076 | FR-076 | #T1302 RBAC validation unit tests; #T1320 auth endpoint penetration testing | Unit, security | Same test strategy |
 | TH-FR-077 | FR-077 | No dedicated MFA issue. #T1310 auth API integration tests and #T1322 session management tests cover the challenge path. Gap recorded. | Integration, security (partial) | Same test strategy |
 | TH-FR-078 | FR-078 | #T1311 SSO connector integration tests | Integration | Same test strategy |
 
-Status for every hook in this section: Not run. Proposed until a five-part run record exists.
+Every hook in this section stays Not run. Promotion past Proposed needs a five-part run record.
 
 Gap rows for this module:
 
 | Gap ID | Requirement | Gap | Status |
 |---|---|---|---|
-| TH-FR-077 gap | FR-077 | No dedicated MFA issue exists in the module test strategy. #T1310 auth API integration tests and #T1322 session management tests cover the challenge path only. Writers record this hook as a partial gap until an owner adds a dedicated MFA issue. | Not run, partial coverage only |
+| TH-FR-077 gap | FR-077 | No dedicated MFA issue exists in the module test strategy. #T1310 auth API integration tests and #T1322 session management tests cover the challenge path only. Record this hook as a partial gap until the owner adds a dedicated MFA issue. | Not run, partial coverage only |
 
 ### 3.14 integrations
 
-Writers copy the Test hooks section from `docs/05-projects/locksys/modules/integrations.md` below. Writers add a Status column value of Not run to every hook in the prose rule: no source records an execution for any hook in this section.
+Read each hook in [integrations.md](../modules/integrations.md) as copied here. Mark the hooks Not run. No execution record exists for this section.
 
 | Hook | FR | Test issues from module test strategy | Level | Source |
 |---|---|---|---|---|
-| TH-FR-079 | FR-079 | #T1400 webhook signing unit tests; #T1410 webhook delivery integration tests; #T1420 complete webhook flow E2E test | Unit, integration, E2E | `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/integrations/test-strategy.md` |
+| TH-FR-079 | FR-079 | #T1400 webhook signing unit tests; #T1410 webhook delivery integration tests; #T1420 complete webhook flow E2E test | Unit, integration, E2E | integrations module test strategy |
 | TH-FR-080 | FR-080 | #T1402 API key validation unit tests; #T1421 API key lifecycle E2E test | Unit, E2E | Same test strategy |
 | TH-FR-081 | FR-081 | #T1411 Zapier connector integration tests | Integration | Same test strategy |
 | TH-FR-082 | FR-082 | No dedicated ERP issue. #T1411 covers the connector test pattern only. Gap recorded. | Integration (partial) | Same test strategy |
 | TH-FR-083 | FR-083 | No dedicated health monitoring issue. #T1410 webhook delivery integration tests cover delivery monitoring only. Gap recorded. | Integration (partial) | Same test strategy |
 | TH-FR-084 | FR-084 | #T1401 rate limiting logic unit tests; #T1431 rate limiting load test | Unit, performance | Same test strategy |
 
-Status for every hook in this section: Not run. Proposed until a five-part run record exists.
+Status: Not run for each hook in this section. Proposed stands until a five-part run record exists.
 
 Gap rows for this module:
 
 | Gap ID | Requirement | Gap | Status |
 |---|---|---|---|
-| TH-FR-082 gap | FR-082 | No dedicated ERP issue exists in the module test strategy. #T1411 Zapier connector integration tests cover the connector pattern only. Writers record this hook as a partial gap. | Not run, partial coverage only |
-| TH-FR-083 gap | FR-083 | No dedicated integration health monitoring issue exists in the module test strategy. #T1410 webhook delivery integration tests cover delivery monitoring only. Writers record this hook as a partial gap. | Not run, partial coverage only |
+| TH-FR-082 gap | FR-082 | No dedicated ERP issue exists in the module test strategy. #T1411 Zapier connector integration tests cover the connector pattern only. Record this hook as a partial gap. | Not run, partial coverage only |
+| TH-FR-083 gap | FR-083 | No dedicated integration health monitoring issue exists in the module test strategy. #T1410 webhook delivery integration tests cover delivery monitoring only. Record this hook as a partial gap. | Not run, partial coverage only |
 
 ### 3.15 pricing-plans
 
-Writers copy the Test hooks section from `docs/05-projects/locksys/modules/pricing-plans.md` below. Writers add a Status column value of Not run to every hook in the prose rule: no source records an execution for any hook in this section.
+Table source: [pricing-plans.md](../modules/pricing-plans.md). Each hook carries status Not run in this section.
 
 | Hook | FR | Test issues from module test strategy | Level | Source |
 |---|---|---|---|---|
-| TH-FR-085 | FR-085 | #T1510 plan management integration tests | Integration | `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/pricing-plans/test-strategy.md` |
+| TH-FR-085 | FR-085 | #T1510 plan management integration tests | Integration | pricing-plans module test strategy |
 | TH-FR-086 | FR-086 | #T1500 pricing calculation unit tests; #T1520 complete pricing flow E2E test | Unit, E2E | Same test strategy |
 | TH-FR-087 | FR-087 | #T1501 discount validation unit tests; #T1511 discount system integration tests; #T1521 discount redemption E2E test | Unit, integration, E2E | Same test strategy |
 | TH-FR-088 | FR-088 | #T1502 plan comparison unit tests | Unit | Same test strategy |
 | TH-FR-089 | FR-089 | No dedicated template issue. #T1510 plan management integration tests cover plan CRUD only. Gap recorded. | Integration (partial) | Same test strategy |
 | TH-FR-090 | FR-090 | No dedicated analytics issue. #T1500 pricing calculation unit tests cover calculation only. Gap recorded. | Unit (partial) | Same test strategy |
 
-Status for every hook in this section: Not run. Proposed until a five-part run record exists.
+The QA Engineer records each hook as Not run and Proposed. A run record with five parts changes the record.
 
 Gap rows for this module:
 
 | Gap ID | Requirement | Gap | Status |
 |---|---|---|---|
-| TH-FR-089 gap | FR-089 | No dedicated plan template issue exists in the module test strategy. #T1510 plan management integration tests cover plan CRUD only. Writers record this hook as a partial gap. | Not run, partial coverage only |
-| TH-FR-090 gap | FR-090 | No dedicated pricing analytics issue exists in the module test strategy. #T1500 pricing calculation unit tests cover calculation only. Writers record this hook as a partial gap. | Not run, partial coverage only |
+| TH-FR-089 gap | FR-089 | No dedicated plan template issue exists in the module test strategy. #T1510 plan management integration tests cover plan CRUD only. Record this hook as a partial gap. | Not run, partial coverage only |
+| TH-FR-090 gap | FR-090 | No dedicated pricing analytics issue exists in the module test strategy. #T1500 pricing calculation unit tests cover calculation only. Record this hook as a partial gap. | Not run, partial coverage only |
 
 ## 4. Non-functional verification rows
 
-Writers copy each NFR identifier, category, requirement, target, and measurement basis from Section 7 of [../01-requirements/srs.md](../01-requirements/srs.md). Writers preserve both NFR-016 rows because the source carries the identifier twice for tenant capacity and device capacity. Writers mark every row Not run and Proposed because the v2 SRS marks every row Not measured and no execution record exists. Writers never present a target as a measured result.
+You copy each NFR identifier, category, requirement, target, and measurement basis from Section 7 of the [SRS](../01-requirements/srs.md). Keep both NFR-016 rows. The source carries the identifier twice, once for tenant capacity and once for device capacity. Mark each row Not run and Proposed: the v2 SRS marks each row Not measured, and no execution record exists. Present a target as a target. A measured result needs a run record.
 
 | ID | Category | Requirement | Target | Measurement basis | Status |
 |---|---|---|---|---|---|
@@ -323,36 +325,36 @@ Writers copy each NFR identifier, category, requirement, target, and measurement
 
 ## 5. Environments, data, and resources
 
-Writers state environments as Assumptions where the sources stay silent. Writers assume a local developer environment for unit hooks and an integration environment with PostgreSQL, Redis, RabbitMQ, and TimescaleDB test instances or containers for integration hooks. Writers state the hardware test environment for kiosk, RFID, biometric, and locker controller hooks as Unknown. Writers state tool versions and the performance tool choice as Unknown. Writers state owners per [test-strategy.md](test-strategy.md) Section 5 and dates as Unknown because no source states a calendar for test execution.
+State environments as Assumptions where the sources stay silent. Assume a local developer environment for unit hooks. Assume an integration environment with PostgreSQL, Redis, RabbitMQ, and TimescaleDB test instances or containers for integration hooks. Hardware test environment for kiosk, RFID, biometric, and locker controller hooks: Unknown. Tool versions and the performance tool choice: Unknown. Section 5 of [test-strategy.md](test-strategy.md) names owners. Dates for test execution: Unknown. No source states a calendar.
 
 ## 6. References
 
-Writers govern test documents under the ISO/IEC/IEEE 29119 series as recorded in [standards-register.md](../../../00-framework/standards-register.md). Writers trace requirements to [srs.md](../01-requirements/srs.md), design to [sad.md](../03-architecture/sad.md), and module hooks to the 15 files under [modules/](../modules/).
+ISO/IEC/IEEE 29119 series governs test documents here, per the [standards register](../../../00-framework/standards-register.md). Trace requirements to the [SRS](../01-requirements/srs.md), design to the [SAD](../03-architecture/sad.md), and module hooks to the 15 files under [modules/](../modules/).
 
 ## 7. Test items
 
-Writers test one item per module in Section 3 plus the non-functional rows in Section 4. Writers name each item by module file and FR range. Writers mark hardware items (lock controllers, RFID readers, biometric readers, kiosk touch) as items with an Unknown test environment.
+Test one item per module in Section 3, plus the non-functional rows in Section 4. Name each item with the module file and FR range. Hardware items (lock controllers, RFID readers, biometric readers, kiosk touch) carry an Unknown test environment.
 
 ## 8. Features to test and features not to test
 
-Writers test: every TH-FR hook in Section 3, tenant isolation negative cases once an integration environment exists, and NFR rows in Section 4 by measurement method the row names. Writers do not test in this plan: hardware-in-loop locker behaviour (environment Unknown), load and soak volumes beyond the NFR-001 to NFR-003 thresholds (tool choice Unknown), and any compliance certification audit (external assessment, out of scope).
+Test scope: each TH-FR hook in Section 3, tenant isolation negative cases once an integration environment exists, and NFR rows in Section 4 with the measurement method each row names. Out of scope for this plan: hardware-in-loop locker behaviour (environment Unknown), load and soak volumes past the NFR-001 to NFR-003 thresholds (tool choice Unknown), and compliance certification audits (external assessment).
 
 ## 9. Approach
 
-Writers apply the level strategy, test design approach, and entry, suspension, and exit rules in [test-strategy.md](test-strategy.md). Writers run unit hooks in a local developer environment and integration hooks against PostgreSQL, Redis, RabbitMQ, and TimescaleDB test instances where the hook needs them.
+Follow the level strategy, test design approach, and entry, suspension, and exit rules in [test-strategy.md](test-strategy.md). Run unit hooks in a local developer environment. Run integration hooks against PostgreSQL, Redis, RabbitMQ, and TimescaleDB test instances where a hook needs the services.
 
 ## 10. Resources and schedule
 
-Writers assign owners per [test-strategy.md](test-strategy.md) Section 5. Writers state dates, effort, and hardware rig availability as Unknown because no source states a calendar. Writers record the first scheduled run per module in Section 3 when the delivery manager sets one.
+Section 5 of [test-strategy.md](test-strategy.md) assigns owners. Dates, effort, and hardware rig availability stand at Unknown: no source states a calendar. Record the first scheduled run per module in Section 3 after the delivery manager sets a date.
 
 ## 11. Risks and contingencies
 
-Writers trace test risks to [risk-register.md](../02-planning/risk-register.md): environment absence blocks integration hooks, hardware absence blocks device hooks, and the duplicate NFR-016 identifier (C-04) blocks unambiguous NFR reporting until an owner renumbers it. Contingency for each risk: state the blocked hooks as Not run with the reason, never as passed.
+The [risk register](../02-planning/risk-register.md) tracks test risks. Missing environments block integration hooks. Missing hardware blocks device hooks. Duplicate NFR-016 identifier C-04 blocks clear NFR reporting until an owner renumbers the identifier. Contingency per risk: state blocked hooks as Not run with the reason. A blocked hook never counts as passed.
 
 ## 12. Deliverables and traceability
 
-Writers deliver one results record per run under this folder: run date, environment, hook IDs executed, pass or fail per hook, defect links, and the five-part record (command, test, report, result, evidence path) the traceability note requires. Writers trace every result row to its FR identifier in [srs.md](../01-requirements/srs.md).
+Deliver one results record per run in this folder: run date, environment, hook IDs executed, pass or fail per hook, defect links, and the five-part record (command, test, report, result, evidence path). Trace each result row to an FR identifier in the [SRS](../01-requirements/srs.md).
 
 ## Traceability and status note
 
-Writers trace each hook to its FR identifier in [../01-requirements/srs.md](../01-requirements/srs.md), to its module file under `docs/05-projects/locksys/modules/`, and to the module test strategy named inside the copied hook text. Writers trace each NFR row to the SRS Section 7 table. Writers mark the whole plan Proposed. Writers record the first executed run in this folder with the five-part record when a run exists.
+Trace each hook to an FR identifier in the [SRS](../01-requirements/srs.md), to a module file under [modules/](../modules/), and to the module test strategy named in the copied hook text. Trace each NFR row to the SRS Section 7 table. Plan status: Proposed. Record the first executed run in this folder with its five-part record after a run takes place.

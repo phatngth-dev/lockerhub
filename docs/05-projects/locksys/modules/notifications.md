@@ -1,128 +1,152 @@
-# Notification Engine (Epic 12)
+# Notifications module
 
-Requirements FR-067 through FR-072. Stories 12.1 through 12.6. Status: Proposed. SSSS trees hold notification controllers, templates, and queue entities. The manifest lists no SendGrid, Twilio, or push controller by channel name, so channel delivery behaviour stays Proposed.
+Epic and requirements anchor: Epic 12, FR-067, FR-068, FR-069, FR-070, FR-071, FR-072, stories 12.1 to 12.6.
+
+> Provenance: Writers pinned the design sources for this module in [source-freeze-manifest.md](../10-maintenance/source-freeze-manifest.md). Open that manifest for lineage dates and controller lists.
 
 ## Purpose
 
-The notification engine tells users, staff, and external systems about locker events. It sends email, SMS, push, webhook, and in-app messages, renders them from templates, tracks delivery, and honours user preferences and opt-outs. The module PRD also plans WhatsApp Business and Slack channels, scheduled notifications, quiet hours, and delivery analytics. No FR in FR-067 through FR-072 covers WhatsApp, Slack, scheduling, or analytics, so this file records them as open scope in the contradictions section.
+Event trigger starts a send run: the engine renders a managed template, sends through the channel, and tracks delivery. Email sends inside 30 seconds in HTML and text versions, honours unsubscribe, and tracks delivery (FR-067). SMS sends inside 60 seconds, confirms delivery, honours opt-out, and tracks cost (FR-068). Push sends to iOS and Android inside 10 seconds, updates badges, and tracks delivery (FR-069). Webhooks sign payloads, retry with backoff, and keep delivery history (FR-070). In-app delivery pushes in real time, tracks read and unread state, offers a notification centre, and honours user preferences (FR-071). Templates support CRUD, variable interpolation, preview, and version history (FR-072).
+
 
 ## Actors
 
-| Actor | Inventory ID | Role in this module | Source |
-|---|---|---|---|
-| Customer / Member | ACT-04 | Receives notifications and configures channel preferences | Module PRD persona table |
-| Tenant Admin | ACT-02 | Configures templates, delivery settings, and analytics views | Module PRD persona table |
-| Staff Operator | None in inventory (ACT-12 Support Agent is a separate secondary actor) | Receives operational alerts and sends manual notifications | Module PRD persona table |
-| Platform Admin | ACT-01 | Monitors delivery health and channel configuration | Module PRD persona table |
+| Actor | Role in this module |
+|---|---|
+| Customer / Member | Receives parcel and account notices, sets preferences and opt-outs |
+| Tenant Admin | Owns tenant templates and channel settings |
+| Staff Operator | Triggers operational notices and checks delivery |
+| Platform Admin | Oversees providers, queues, and template governance |
 
-## Restated requirements
+## Responsibilities
 
-| ID | Statement | Priority | Story | Ideals source | Status |
-|---|---|---|---|---|---|
-| FR-067 | System must send email notifications | Must | 12.1 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-067.md` | Proposed |
-| FR-068 | System must send SMS notifications | Must | 12.2 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-068.md` | Proposed |
-| FR-069 | System must send push notifications | Should | 12.3 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-069.md` | Proposed |
-| FR-070 | System must send webhook notifications | Must | 12.4 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-070.md` | Implemented (presence, behaviour unverified) |
-| FR-071 | System must send in-app notifications | Must | 12.5 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-071.md` | Proposed |
-| FR-072 | System must manage notification templates | Should | 12.1, 12.6 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-072.md` | Implemented (presence, behaviour unverified) |
+- Email delivery with HTML and text, unsubscribe handling, delivery tracking
+- SMS delivery with delivery confirmation, opt-out handling, cost tracking
+- Push delivery to iOS and Android with badge updates and delivery tracking
+- Webhook delivery with payload signing, backoff retry, delivery history
+- In-app delivery with real-time push, read state, notification centre, preferences
+- Template management: CRUD, variable interpolation, preview, version history
+
+## Requirements
+
+| ID | Requirement | Priority | Story | Status |
+|---|---|---|---|---|
+| FR-067 | System must send email notifications | Must | 12.1 | Proposed |
+| FR-068 | System must send SMS notifications | Must | 12.2 | Proposed |
+| FR-069 | System must send push notifications | Should | 12.3 | Proposed |
+| FR-070 | System must send webhook notifications | Must | 12.4 | Proposed |
+| FR-071 | System must send in-app notifications | Must | 12.5 | Proposed |
+| FR-072 | System must manage notification templates | Should | 12.1, 12.6 | Proposed |
 
 ## Use cases
 
-| Use case | Title | Story | Ideals source |
-|---|---|---|---|
-| UC-12.1 | Email Notifications via SendGrid | 12.1 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/use-cases/UC-12.1.md` |
-| UC-12.2 | SMS Notifications via Twilio | 12.2 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/use-cases/UC-12.2.md` |
-| UC-12.3 | Push Notifications | 12.3 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/use-cases/UC-12.3.md` |
-| UC-12.4 | Webhook Notifications | 12.4 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/use-cases/UC-12.4.md` |
-| UC-12.5 | In-App Notifications via SignalR | 12.5 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/use-cases/UC-12.5.md` |
-| UC-12.6 | Notification Template Management | 12.6 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/use-cases/UC-12.6.md` |
+| ID | Title |
+|---|---|
+| UC-12.1 | Email Notifications via SendGrid |
+| UC-12.2 | SMS Notifications via Twilio |
+| UC-12.3 | Push Notifications |
+| UC-12.4 | Webhook Notifications |
+| UC-12.5 | In-App Notifications via SignalR |
+| UC-12.6 | Notification Template Management |
+
+## Key flows
+
+1. Event fires an email notice. You render the template, send HTML and text versions inside 30 seconds, honour unsubscribe lists, and record delivery (FR-067, story 12.1).
+2. Event fires an SMS notice. You send inside 60 seconds, record delivery confirmation and cost, and honour opt-out requests (FR-068, story 12.2).
+3. Event fires a push notice. You deliver to iOS and Android inside 10 seconds, update badges, and track delivery state (FR-069, story 12.3).
+4. Event fires a webhook. You sign the payload, deliver inside 30 seconds, retry failures with backoff, and keep history (FR-070, story 12.4).
+5. Event fires an in-app notice. You push in real time, mark read and unread state, show the notice centre, and apply user preferences (FR-071, story 12.5).
+6. Tenant Admin edits a template. You support CRUD, interpolate variables, offer preview, and keep version history (FR-072, stories 12.1 and 12.6).
+
+## Data
+
+- Template record: name, key, subject, audience groups and users, body, version
+- Send queue record: channel, recipient, template, state, retry count
+- Delivery log per channel: sent time, confirmation, failure reason
+- SMS cost record and email delivery record
+- User preference record: channel opt-ins, unsubscribe state
+- Webhook delivery record: endpoint, signature, attempts, history
+
+## Interfaces
+
+- Target LockSys operations: send email, send SMS, send push, send webhook, deliver in-app, manage templates.
+- Old code, relacsys surface: `api/notification-template` accepts template create, read, update, delete, and a send action on template id for test sends.
+- `api/send-method` accepts send method CRUD. Send methods name delivery channels in old code.
+- Old-code helpers cover email sending, SMS sending, Telegram bot sending, template data assembly, and notification handling. NotificationLog and SmsLog entities record sends. NotificationWaitSend records queued sends.
+- Target providers in the FR set: SendGrid for email (FR-067 test hooks), Twilio for SMS (FR-068). Old-code send services prove channel sending exists. Delivery timing, opt-out handling, and template versioning under FR-067 to FR-072 stay target behaviours.
 
 ## Acceptance criteria
 
 ### FR-067 Send email notifications (story 12.1)
 
-- The system sends email within 30 seconds of the trigger event.
-- The system sends HTML and text versions of each email.
-- The system honours unsubscribe requests.
-- The system tracks email delivery.
+- Send email within 30 seconds of the trigger event.
+- Send HTML and text versions of each email.
+- Honour unsubscribe requests.
+- Track email delivery.
 
 ### FR-068 Send SMS notifications (story 12.2)
 
-- The system sends SMS within 60 seconds of the trigger event.
-- The system confirms SMS delivery.
-- The system honours SMS opt-out requests.
-- The system tracks SMS cost.
+- Send SMS within 60 seconds of the trigger event.
+- Confirm SMS delivery.
+- Honour SMS opt-out requests.
+- Track SMS cost.
 
 ### FR-069 Send push notifications (story 12.3)
 
-- The system sends push notifications within 10 seconds.
-- The system supports iOS and Android platforms.
-- The system updates notification badges.
-- The system tracks push delivery.
+- Send push notifications within 10 seconds.
+- Support iOS and Android platforms.
+- Update notification badges.
+- Track push delivery.
 
 ### FR-070 Send webhook notifications (story 12.4)
 
-- The system sends webhook notifications within 30 seconds.
-- The system signs webhook payloads.
-- The system retries failed deliveries with backoff.
-- The system keeps webhook delivery history.
+- Send webhook notifications within 30 seconds.
+- Sign webhook payloads.
+- Retry failed deliveries with backoff.
+- Keep webhook delivery history.
 
 ### FR-071 Send in-app notifications (story 12.5)
 
-- The system delivers in-app notifications in real time.
-- The system tracks read and unread status.
-- The system provides a notification centre.
-- The system lets users manage notification preferences.
+- Deliver in-app notifications in real time.
+- Track read and unread status.
+- Provide a notification centre.
+- Let users manage notification preferences.
 
 ### FR-072 Manage notification templates (stories 12.1, 12.6)
 
-- The system supports template CRUD.
-- The system interpolates template variables.
-- The system offers template preview.
-- The system keeps template version history.
+- Support template CRUD.
+- Interpolate template variables.
+- Offer template preview.
+- Keep template version history.
 
-## SSSS evidence
+## Old-code behaviour
 
-Scoped trees hold notification controllers and entities from 2024-06-29 through 2025-06-15. Presence proves files exist at each lineage date. Nobody verified channel delivery, template rendering, or queue processing.
+NotificationTemplate records carry name, key, subject, audience groups and users for to, cc, and bcc, default message, and HTML body fields. Template routes manage records and fire test sends.
+Send services handle email, SMS, and Telegram delivery. Notification handling services assemble template data and queue sends.
+Hub lineage, snapshot 2025-06-15, net8.0, holds template CRUD, send-method CRUD, and send helpers. Lockerrental lineage, snapshot 2024-06-29, net6.0, holds a notification controller in the relacsys portal set.
+Push delivery, webhook signing with history, in-app centre with read state, preference gating, and template version history in FR-069 to FR-072 have no controller counterpart in hub lineage. Template and send routes prove template management and channel sends exist.
 
-| SSSS path | Lineage date | Status | Supports |
-|---|---|---|---|
-| `SSSS/Intern/June-15-2025/locker-hub-apis/Solution_NET_APIs_SPLL/src/APIs_Relacsys_Service/Controllers/NotificationTempleteController.cs` (`NotificationTemplateController`) | 2025-06-15 | Implemented (presence) | FR-072 |
-| `SSSS/Intern/Mar-24-2025/api-server-locker-hub/Solution_NET_APIs_SPLL/src/APIs_Relacsys_Service/Controllers/NotificationTempleteController.cs` (`NotificationTemplateController`) | 2025-03-24 | Implemented (presence, historical) | FR-072 |
-| `SSSS/Intern/June-15-2025/locker-rental-apis/sl_APIs_Relacsys.Controller/Controller/NotificationController.cs` | 2025-06-15 | Implemented (presence) | FR-067 through FR-071 (adjacent) |
-| `SSSS/Intern/June-29th-2024/lockerrental/sl_APIs_Relacsys.Controller/Controller/NotificationController.cs` | 2024-06-29 | Implemented (presence, historical) | FR-067 through FR-071 (adjacent) |
-| `SSSS/Intern/June-15-2025/locker-rental-apis/sl_APIs_Relacsys.Controller/Controller/WebhookController.cs` | 2025-06-15 | Implemented (presence) | FR-070; see also integrations module FR-079 |
-| `SSSS/Intern/June-15-2025/locker-hub-apis/Solution_NET_APIs_SPLL/library/Entity/Entities/NotificationTemplate.cs` | 2025-06-15 | Implemented (presence) | FR-072 |
-| `SSSS/Intern/June-15-2025/locker-hub-apis/Solution_NET_APIs_SPLL/library/Entity/Entities/NotificationWaitSend.cs` | 2025-06-15 | Implemented (presence) | FR-067 through FR-071 (queue adjacent) |
-| `SSSS/Intern/June-15-2025/locker-hub-apis/Solution_NET_APIs_SPLL/library/Entity/Entities/LogEntity/SmsLog.cs` | 2025-06-15 | Implemented (presence, adjacent only) | FR-068 |
-| `SSSS/Intern/June-15-2025/locker-hub-apis/Solution_NET_APIs_SPLL/src/APIs_Relacsys_Service/Controllers/SendMethodController.cs` | 2025-06-15 | Implemented (presence, adjacent only) | FR-067 through FR-071 (channel config adjacent) |
+## Evidence appendix
 
-No scoped tree lists a controller the manifest names for SendGrid email, Twilio SMS, push delivery, or SignalR in-app delivery. FR-067, FR-068, FR-069, and FR-071 stay Proposed. FR-070 and FR-072 claim presence only.
+| Lineage | Controllers and services named | Status |
+|---|---|---|
+| locker-hub lineage, snapshot 2025-06-15 | NotificationTemplete controller, SendMethod controller, email and SMS send helpers, NotificationTemplate entity | Implemented for template routes and send helpers. Push, webhook, in-app rules unproven |
+| lockerrental lineage, snapshot 2024-06-29 | Notification controller in relacsys portal set | Implemented for routes, historical snapshot |
 
-## Ideals sources
+## Open decisions
 
-- Module plans: `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/notifications/prd.md`, `project-plan.md`, `implementation-plan.md`, `test-strategy.md` (Verified in the freeze manifest).
-- Functional requirements: `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-067.md` through `FR-072.md`.
-- Stories: `ideals/ReSys.AnyLock/bmad-output/stories/12.1.email-notifications.story.md` (12.1 Email Notifications via SendGrid), `12.2.sms-notifications.story.md` (12.2 SMS Notifications via Twilio), `12.3.push-notifications.story.md` (12.3 Push Notifications), `12.4.webhook-notifications.story.md` (12.4 Webhook Notifications), `12.5.in-app-notifications.story.md` (12.5 In-App Notifications via SignalR), `12.6.template-management.story.md` (12.6 Notification Template Management). Each story file states Status: backlog.
-- Epic: `ideals/ReSys.AnyLock/bmad-output/epics.md`, Epic 12 Notifications and Messaging.
-- Use cases: UC-12.1 through UC-12.6 in `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/use-cases/`.
-- FR statements, priorities, and acceptance criteria come from `.superpowers/sdd/2026-12-15-multi-role-documentation-framework/fr-statements.md`, Notification Engine section.
-
-## Contradictions and open questions
-
-- Webhook ownership split: FR-070 assigns webhook notifications to this module (story 12.4). FR-079 assigns webhook management to the integrations module. SSSS holds one `WebhookController` per rental tree. Question: does this module send webhooks, or does the integrations module own registration, signing, and retry? Status: Open. Record the decision in both module files when the owner settles it.
-- Channel scope split: the PRD solution lists Email (SendGrid), SMS (Twilio), Push (FCM/APNs), WhatsApp Business, Slack, and In-App. FR-067 through FR-071 cover email, SMS, push, webhook, and in-app only. No FR covers WhatsApp or Slack. Question: do later FRs add those channels? Status: Unknown.
-- Mobile scope split: FR-069 requires iOS and Android push. The v2 charter line recorded in the readiness review keeps native mobile a v1 non-goal, while the architecture plan draws a future mobile app with push (see C-07). Question: which release ships push delivery? Status: Contradictory.
-- Cross-module story trace: FR-002 (white-label branding) also traces to story 12.1. Question: do branded templates belong to tenants or to this module? Status: Open.
-- Implementation existence: ideals sources state that no verified implementation exists in the v2 set, while SSSS trees hold notification code (see C-01). This file claims presence only for FR-070 and FR-072. Status: Contradictory until the owner declares a baseline.
+- **Webhook ownership.** FR-070 assigns webhook notifications here (story 12.4). FR-079 assigns webhook management to integrations. Owner decision pending: notifications emit events, integrations own registration, signing, and retry. Record the decision in both module files.
+- **Channel scope.** The module plan lists WhatsApp Business and Slack channels. FR-067 to FR-071 cover email, SMS, push, webhook, and in-app. Owner decision pending: add WhatsApp and Slack requirements or defer the channels.
+- **Mobile scope.** FR-069 requires iOS and Android push. v1 charter material keeps native mobile out of scope, and the architecture plan draws a future mobile app with push. Owner decision pending: name the release for push delivery.
+- **Branding trace.** FR-002 (white-label branding, tenants module) also traces to story 12.1. Owner decision pending: tenants own brand assets, notifications own branded template rendering.
 
 ## Test hooks
 
-| Hook | FR | Test issues from module test strategy | Level | Source |
-|---|---|---|---|---|
-| TH-FR-067 | FR-067 | #T1210 email service (SendGrid) integration tests | Integration | `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/notifications/test-strategy.md` |
-| TH-FR-068 | FR-068 | #T1211 SMS service (Twilio) integration tests | Integration | Same test strategy |
-| TH-FR-069 | FR-069 | #T1220 multi-channel delivery E2E test | E2E | Same test strategy |
-| TH-FR-070 | FR-070 | #T1202 queue processing unit tests; #T1220 multi-channel delivery E2E test | Unit, E2E | Same test strategy |
-| TH-FR-071 | FR-071 | #T1220 multi-channel delivery E2E test | E2E | Same test strategy |
-| TH-FR-072 | FR-072 | #T1200 template rendering unit tests; #T1201 variable resolution unit tests; #T1221 template management E2E test | Unit, E2E | Same test strategy |
+| Test hook | Requirement | Verification idea |
+|---|---|---|
+| TH-FR-067 | FR-067 | #T1210 email service (SendGrid) integration tests. |
+| TH-FR-068 | FR-068 | #T1211 SMS service (Twilio) integration tests. |
+| TH-FR-069 | FR-069 | #T1220 multi-channel delivery E2E test. |
+| TH-FR-070 | FR-070 | #T1202 queue processing unit tests; #T1220 multi-channel delivery E2E test. |
+| TH-FR-071 | FR-071 | #T1220 multi-channel delivery E2E test. |
+| TH-FR-072 | FR-072 | #T1200 template rendering unit tests; #T1201 variable resolution unit tests; #T1221 template management E2E test. |

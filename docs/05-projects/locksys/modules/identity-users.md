@@ -1,133 +1,153 @@
-# Identity and Users (Epic 13)
+# Identity and Users module
 
-Requirements FR-073 through FR-078. Stories 13.1 through 13.6. Status: Proposed. SSSS trees hold authentication and user controllers. The manifest lists no MFA, SAML, OIDC, or LDAP controller in the scoped trees, so FR-077 and FR-078 stay Proposed.
+Epic and requirements anchor: Epic 13, FR-073, FR-074, FR-075, FR-076, FR-077, FR-078, stories 13.1 to 13.6.
+
+> Provenance: Editors froze the design sources for this module in [source-freeze-manifest.md](../10-maintenance/source-freeze-manifest.md). Open that manifest for lineage dates and controller lists.
 
 ## Purpose
 
-The identity module controls who uses LockSys and what each user may do. It registers users, authenticates them, manages profiles, assigns roles and permissions, challenges users with multi-factor authentication, and federates login through SSO providers. The module PRD also plans passkeys (FIDO2), corporate HRIS synchronisation, visitor passes, and full user lifecycle operations. No FR in FR-073 through FR-078 covers passkeys, HRIS sync, or visitor passes, so this file records them as open scope in the contradictions section.
+Platform Admin registers users with email and password, verifies email addresses, creates a profile per user, and audit-logs registration (FR-073). Login checks email and password, supports SSO, challenges with MFA where policy applies, issues a JWT on success, and audit-logs each login (FR-074). Profile management covers CRUD, avatar uploads, preferences, and privacy settings (FR-075). Roles carry permissions: predefined roles ship standard sets, custom roles add scope, and role changes take effect on the next request (FR-076). MFA enrols TOTP, issues backup codes, offers a recovery workflow, and manages trusted devices (FR-077). SSO federation supports SAML 2.0 and OpenID Connect with Google and Microsoft providers, plus just-in-time provisioning on first SSO login (FR-078).
+
 
 ## Actors
 
-| Actor | Inventory ID | Role in this module | Source |
-|---|---|---|---|
-| Platform Admin | ACT-01 | Manages users across tenants, SSO configuration, and security policies | Module PRD persona table |
-| Tenant Admin | ACT-02 | Provisions tenant users, assigns roles, and sets up SSO | Module PRD persona table |
-| Employee / Member | Related to ACT-04 End User (Customer) | Maintains a self-service profile, enrols in MFA, resets passwords | Module PRD persona table |
-| Visitor | None in inventory | Holds temporary time-limited access credentials | Module PRD persona table |
+| Actor | Role in this module |
+|---|---|
+| Platform Admin | Registers users, owns roles and federation settings |
+| Tenant Admin | Manages tenant users, profiles, and role assignments |
+| Employee / Member | Signs in, completes MFA, manages profile |
+| Visitor | Uses guest access under access-credentials rules |
 
-## Restated requirements
+## Responsibilities
 
-| ID | Statement | Priority | Story | Ideals source | Status |
-|---|---|---|---|---|---|
-| FR-073 | System must register users | Must | 13.1 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-073.md` | Implemented (presence, behaviour unverified) |
-| FR-074 | System must authenticate users | Must | 13.2 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-074.md` | Implemented (presence, behaviour unverified) |
-| FR-075 | System must manage user profiles | Must | 13.3 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-075.md` | Implemented (presence, behaviour unverified) |
-| FR-076 | System must manage roles and permissions | Must | 13.4 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-076.md` | Implemented (presence, behaviour unverified) |
-| FR-077 | System must support MFA | Must | 13.5 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-077.md` | Proposed |
-| FR-078 | System must integrate with SSO providers | Should | 13.6 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-078.md` | Proposed |
+- User registration with email verification, profile creation, audit log
+- Authentication: password login, SSO path, MFA challenge, JWT issue, login audit
+- Profile CRUD with avatar, preferences, privacy settings
+- Role and permission management: predefined roles, custom roles, at-once effect on next request
+- MFA with TOTP enrolment, backup codes, recovery workflow, trusted devices
+- SSO federation: SAML 2.0, OpenID Connect, Google and Microsoft providers, just-in-time provisioning
+
+## Requirements
+
+| ID | Requirement | Priority | Story | Status |
+|---|---|---|---|---|
+| FR-073 | System must register users | Must | 13.1 | Proposed |
+| FR-074 | System must authenticate users | Must | 13.2 | Proposed |
+| FR-075 | System must manage user profiles | Must | 13.3 | Proposed |
+| FR-076 | System must manage roles and permissions | Must | 13.4 | Proposed |
+| FR-077 | System must support MFA | Must | 13.5 | Proposed |
+| FR-078 | System must integrate with SSO providers | Should | 13.6 | Proposed |
 
 ## Use cases
 
-| Use case | Title | Story | Ideals source |
-|---|---|---|---|
-| UC-13.1 | Implement User Registration Workflow | 13.1 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/use-cases/UC-13.1.md` |
-| UC-13.2 | Build JWT Authentication | 13.2 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/use-cases/UC-13.2.md` |
-| UC-13.3 | Add User Profile Management | 13.3 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/use-cases/UC-13.3.md` |
-| UC-13.4 | Implement RBAC Role Management | 13.4 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/use-cases/UC-13.4.md` |
-| UC-13.5 | Add TOTP-Based MFA | 13.5 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/use-cases/UC-13.5.md` |
-| UC-13.6 | Integrate SAML/OIDC SSO | 13.6 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/use-cases/UC-13.6.md` |
+| ID | Title |
+|---|---|
+| UC-13.1 | Implement User Registration Workflow |
+| UC-13.2 | Build JWT Authentication |
+| UC-13.3 | Add User Profile Management |
+| UC-13.4 | Implement RBAC Role Management |
+| UC-13.5 | Add TOTP-Based MFA |
+| UC-13.6 | Integrate SAML/OIDC SSO |
+
+## Key flows
+
+1. User registers with email and password. You verify the email address, create the profile, and audit-log registration (FR-073, story 13.1).
+2. User signs in. You check password or SSO, challenge with MFA where policy applies, issue a JWT, and audit-log login (FR-074, story 13.2).
+3. User updates profile. You store avatar, preferences, and privacy settings through profile CRUD (FR-075, story 13.3).
+4. Tenant Admin assigns a role. You apply permissions from predefined or custom roles, and changes take effect on the next request (FR-076, story 13.4).
+5. User enrols in MFA. You set up TOTP, issue backup codes, record trusted devices, and offer a recovery workflow (FR-077, story 13.5).
+6. User arrives through SAML or OpenID Connect. You federate Google or Microsoft identity, provision the user on first login, and issue session credentials (FR-078, story 13.6).
+
+## Data
+
+- User record: email, username, password credential, full name, mobile, avatar, status
+- Group and external user records for operator cohorts
+- Role and permission records: predefined and custom roles, permission sets
+- Profile record: avatar, preferences, privacy settings
+- MFA enrollment: TOTP secret state, backup codes, trusted devices
+- Session and token records: JWT issue, refresh, revocation state
+
+## Interfaces
+
+- Target LockSys operations: register user, authenticate with JWT and MFA, manage profile, manage roles and permissions, enrol MFA, federate SSO.
+- Old code, relacsys surface: `api/user` accepts user create, update, reads, delete, bulk delete, status changes, and password reset. `api/group-user` accepts group user CRUD. `api/external-user` accepts external user CRUD, import, promote, status changes, and mass actions.
+- `api/auth` accepts login, refresh-token, logout, token-reset-pass, set-pass, forgot password, and password policy reads. `api/self` serves self info, permission-accept reads, profile updates, and password updates.
+- Kiosk surface: `api/auth` accepts terminal-login, admin-login, staff-login, and service-open-locker for device and staff sign-in.
+- Auth mechanics in old code: JWT services issue and decrypt tokens. JwtMiddleware reads api_token and user_token headers. The APIAuthenKey filter reads named headers on protected actions. Permission attributes gate relacsys actions.
 
 ## Acceptance criteria
 
 ### FR-073 Register users (story 13.1)
 
-- The system registers users with email and password.
-- The system verifies user email addresses.
-- The system creates a profile for each registered user.
-- The system audit-logs each registration.
+- Register users with email and password.
+- Verify user email addresses.
+- Create a profile for each registered user.
+- Audit-log each registration.
 
 ### FR-074 Authenticate users (story 13.2)
 
-- The system logs users in with email and password.
-- The system supports SSO authentication.
-- The system challenges users with MFA when MFA applies.
-- The system issues a JWT token after successful login.
-- The system audit-logs each login.
+- Log users in with email and password.
+- Support SSO authentication.
+- Challenge users with MFA when MFA applies.
+- Issue a JWT token after successful login.
+- Audit-log each login.
 
 ### FR-075 Manage user profiles (story 13.3)
 
-- The system supports profile CRUD.
-- The system accepts avatar uploads.
-- The system stores user preferences.
-- The system stores privacy settings.
+- Support profile CRUD.
+- Accept avatar uploads.
+- Store user preferences.
+- Store privacy settings.
 
 ### FR-076 Manage roles and permissions (story 13.4)
 
-- The system provides predefined roles.
-- The system supports custom roles.
-- The system assigns permissions to roles.
-- The system applies role changes immediately.
+- Provide predefined roles.
+- Support custom roles.
+- Assign permissions to roles.
+- Apply role changes at once.
 
 ### FR-077 Support MFA (story 13.5)
 
-- The system enrols users in TOTP authentication.
-- The system issues backup codes.
-- The system provides an MFA recovery workflow.
-- The system manages trusted devices.
+- Enrol users in TOTP authentication.
+- Issue backup codes.
+- Provide an MFA recovery workflow.
+- Manage trusted devices.
 
 ### FR-078 Integrate with SSO providers (story 13.6)
 
-- The system supports SAML 2.0 federation.
-- The system supports OpenID Connect federation.
-- The system integrates Google and Microsoft identity providers.
-- The system provisions users just in time on first SSO login.
+- Support SAML 2.0 federation.
+- Support OpenID Connect federation.
+- Integrate Google and Microsoft identity providers.
+- Provision users just in time on first SSO login.
 
-## SSSS evidence
+## Old-code behaviour
 
-Scoped trees hold Auth, User, ExternalUser, GroupUser, and GroupPermission controllers from 2024-06-29 through 2025-06-15. Presence proves files exist at each lineage date. Nobody verified registration, JWT issuance, RBAC enforcement, or profile behaviour.
+User records carry email, username, password field, full name, mobile number, card number fields, avatar, and status. GroupUser and ExternalUser records support operator cohorts and imported users.
+Auth services back operator login, token refresh, logout, password set and reset flows, and password policy checks. Self routes serve the signed-in user record and permission state.
+Kiosk auth services back terminal, admin, and staff logins plus service locker opening. Hub lineage, snapshot 2025-06-15, net8.0, holds full user CRUD routes on the relacsys surface.
+Lockerrental lineage, snapshot 2024-06-29, net6.0, holds User and GroupPermission controllers in the relacsys portal set. MFA enrolment, trusted devices, SAML and OpenID Connect federation, and just-in-time provisioning under FR-077 and FR-078 have no controller counterpart in either snapshot. Registration, login, profile, and role routes prove account management exists.
 
-| SSSS path | Lineage date | Status | Supports |
-|---|---|---|---|
-| `SSSS/Intern/June-15-2025/locker-hub-apis/Solution_NET_APIs_SPLL/src/APIs_Kiosk_App_Service/Controllers/AuthController.cs` | 2025-06-15 | Implemented (presence) | FR-074 |
-| `SSSS/Intern/June-15-2025/locker-hub-apis/Solution_NET_APIs_SPLL/src/APIs_Relacsys_Service/Controllers/AuthController.cs` | 2025-06-15 | Implemented (presence) | FR-073, FR-074 |
-| `SSSS/Intern/June-15-2025/locker-rental-apis/sl_APIs.Controller/Controller/AuthController.cs` | 2025-06-15 | Implemented (presence) | FR-073, FR-074 |
-| `SSSS/Intern/June-15-2025/locker-rental-apis/sl_APIs_Relacsys.Controller/Controller/AuthController.cs` | 2025-06-15 | Implemented (presence) | FR-073, FR-074 |
-| `SSSS/Intern/June-15-2025/locker-hub-apis/Solution_NET_APIs_SPLL/src/APIs_Relacsys_Service/Controllers/UserController.cs` | 2025-06-15 | Implemented (presence) | FR-073, FR-075 |
-| `SSSS/Intern/June-15-2025/locker-rental-apis/sl_APIs_Relacsys.Controller/Controller/UserController.cs` | 2025-06-15 | Implemented (presence) | FR-073, FR-075 |
-| `SSSS/Intern/June-15-2025/locker-hub-apis/Solution_NET_APIs_SPLL/src/APIs_Relacsys_Service/Controllers/ExternalUserController.cs` | 2025-06-15 | Implemented (presence) | FR-073 (adjacent) |
-| `SSSS/Intern/June-15-2025/locker-hub-apis/Solution_NET_APIs_SPLL/src/APIs_Relacsys_Service/Controllers/GroupUserController.cs` | 2025-06-15 | Implemented (presence) | FR-076 (adjacent) |
-| `SSSS/Intern/June-15-2025/locker-rental-apis/sl_APIs_Relacsys.Controller/Controller/GroupPermissionController.cs` | 2025-06-15 | Implemented (presence) | FR-076 |
-| `SSSS/Intern/June-15-2025/locker-hub-apis/Solution_NET_APIs_SPLL/library/Entity/Entities/User.cs` | 2025-06-15 | Implemented (presence) | FR-073, FR-075 |
-| `SSSS/Intern/June-15-2025/locker-hub-apis/Solution_NET_APIs_SPLL/library/Entity/Entities/GroupUser.cs` | 2025-06-15 | Implemented (presence) | FR-076 (adjacent) |
-| `SSSS/Intern/Mar-24-2025/api-server-locker-hub/Solution_NET_APIs_SPLL/src/APIs_Relacsys_Service/Controllers/UserController.cs` | 2025-03-24 | Implemented (presence, historical) | FR-073, FR-075 |
-| `SSSS/Intern/June-29th-2024/lockerrental/sl_APIs_Relacsys.Controller/Controller/GroupPermissionController.cs` | 2024-06-29 | Implemented (presence, historical) | FR-076 |
+## Evidence appendix
 
-The manifest lists no MFA, TOTP, SAML, OIDC, SSO, or LDAP controller or entity in the scoped trees. Dated folders outside the scoped list hold LDAP projects on the archive disk (`SSSS/Intern/Jan-01st-2025/Ldap.API/`, `SSSS/Intern/Jan-01st-2025/Ldap_IdentityProvider/`). The freeze manifest does not list those folders, so this file claims no frozen evidence from them. FR-077 and FR-078 stay Proposed. Status for LDAP evidence: Unknown, with the reason that the folders sit outside the manifest scope.
+| Lineage | Controllers and services named | Status |
+|---|---|---|
+| locker-hub lineage, snapshot 2025-06-15 | Auth, User, GroupUser, ExternalUser, Self controllers, JWT helpers | Implemented for account routes. MFA and SSO federation unproven |
+| lockerrental lineage, snapshot 2024-06-29 | Auth, User, GroupPermission controllers | Implemented for routes, historical snapshot |
 
-## Ideals sources
+## Open decisions
 
-- Module plans: `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/identity-users/prd.md`, `project-plan.md`, `implementation-plan.md`, `test-strategy.md` (Verified in the freeze manifest).
-- Functional requirements: `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-073.md` through `FR-078.md`.
-- Stories: `ideals/ReSys.AnyLock/bmad-output/stories/13.1.user-registration.story.md` (13.1 Implement User Registration Workflow), `13.2.user-authentication.story.md` (13.2 Build JWT Authentication), `13.3.profile-management.story.md` (13.3 Add User Profile Management), `13.4.role-management.story.md` (13.4 Implement RBAC Role Management), `13.5.mfa.story.md` (13.5 Add TOTP-Based MFA), `13.6.sso-integration.story.md` (13.6 Integrate SAML/OIDC SSO). Each story file states Status: backlog.
-- Epic: `ideals/ReSys.AnyLock/bmad-output/epics.md`, Epic 13 Identity and Access Management.
-- Use cases: UC-13.1 through UC-13.6 in `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/use-cases/`.
-- FR statements, priorities, and acceptance criteria come from `.superpowers/sdd/2026-12-15-multi-role-documentation-framework/fr-statements.md`, Identity and Users section.
-
-## Contradictions and open questions
-
-- SSO protocol scope split: FR-078 requires SAML 2.0, OpenID Connect, and Google/Microsoft providers. Story 13.6 and UC-13.6 name SAML/OIDC. The PRD solution adds Passkeys (FIDO2) and local authentication. No FR covers passkeys. Question: does launch scope include passkeys? Status: Open.
-- LDAP evidence gap: SSSS dated folders outside the scoped trees hold `Ldap.API` and `Ldap_IdentityProvider` projects (Jan-01st-2025 lineage on disk). The freeze manifest lists no LDAP path. Question: does the platform integrate LDAP directory login, or do SAML/OIDC providers replace it? Status: Unknown. A change request must add any LDAP tree to the manifest before a module file can cite it as frozen evidence.
-- Visitor scope split: the PRD plans visitor passes (US-5). FR-023 covers guest access with temporary credentials in the access credentials module. No FR in FR-073 through FR-078 covers visitors. Question: does identity own visitor lifecycle or does access credentials own guest passes? Status: Open.
-- Lifecycle scope split: the PRD plans provisioning, onboarding, suspension, and deactivation (US-4). FR-073 through FR-078 cover registration, authentication, profiles, roles, MFA, and SSO only. Question: which FRs own suspension and deactivation? Status: Unknown.
-- Implementation existence: ideals sources state that no verified implementation exists in the v2 set, while SSSS trees hold auth and user code (see C-01). This file claims presence only for FR-073 through FR-076. Status: Contradictory until the owner declares a baseline.
+- **Passkey scope.** FR-078 requires SAML 2.0, OpenID Connect, and Google and Microsoft providers. Story 13.6 and UC-13.6 name SAML and OIDC. The module plan adds passkeys (FIDO2) and local authentication, with no passkey FR. Owner decision pending: include passkeys at launch or defer.
+- **LDAP standing.** Dated trees outside the frozen set hold LDAP projects (January 2025 lineage on disk). The freeze manifest lists no LDAP tree. Owner decision pending: add LDAP to the manifest with a change request, or record SAML and OIDC as the federation path.
+- **Visitor owner.** The module plan includes visitor passes. FR-023 covers guest credentials with temporary passes in access-credentials. FR-073 to FR-078 state no visitor rule. Owner decision pending: identity owns visitor lifecycle or access-credentials owns guest passes.
+- **Lifecycle scope.** The module plan includes provisioning, onboarding, suspension, and deactivation. FR-073 to FR-078 cover registration, authentication, profiles, roles, MFA, and SSO. Owner decision pending: add lifecycle requirements or defer suspension and deactivation rules.
 
 ## Test hooks
 
-| Hook | FR | Test issues from module test strategy | Level | Source |
-|---|---|---|---|---|
-| TH-FR-073 | FR-073 | #T1310 auth API integration tests | Integration | `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/identity-users/test-strategy.md` |
-| TH-FR-074 | FR-074 | #T1301 JWT generation unit tests; #T1310 auth API integration tests | Unit, integration | Same test strategy |
-| TH-FR-075 | FR-075 | #T1310 auth API integration tests (profile endpoints) | Integration | Same test strategy |
-| TH-FR-076 | FR-076 | #T1302 RBAC validation unit tests; #T1320 auth endpoint penetration testing | Unit, security | Same test strategy |
-| TH-FR-077 | FR-077 | No dedicated MFA issue. #T1310 auth API integration tests and #T1322 session management tests cover the challenge path. Gap recorded. | Integration, security (partial) | Same test strategy |
-| TH-FR-078 | FR-078 | #T1311 SSO connector integration tests | Integration | Same test strategy |
+| Test hook | Requirement | Verification idea |
+|---|---|---|
+| TH-FR-073 | FR-073 | #T1310 auth API integration tests. |
+| TH-FR-074 | FR-074 | #T1301 JWT generation unit tests; #T1310 auth API integration tests. |
+| TH-FR-075 | FR-075 | #T1310 auth API integration tests (profile endpoints). |
+| TH-FR-076 | FR-076 | #T1302 RBAC validation unit tests; #T1320 auth endpoint penetration testing. |
+| TH-FR-077 | FR-077 | No dedicated MFA issue. #T1310 auth API integration tests and #T1322 session management tests cover the challenge path. Record the gap. |
+| TH-FR-078 | FR-078 | #T1311 SSO connector integration tests. |

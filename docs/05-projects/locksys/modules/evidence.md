@@ -1,165 +1,148 @@
 # Evidence module
 
-LockSys module file for Evidence Management. Epic 7 carries stories 7.1 to 7.6. Functional requirements FR-037 to FR-042 come from the v2 functional set. The module plan lives in `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/evidence/`. Every requirement in this file carries status `Proposed`: ideals sources state each requirement and the freeze manifest search found no evidence controller in the scoped SSSS trees. Mockup frame M12 (evidence chain of custody timeline and audit view, web, admin only) depends on the chain-of-custody and immutable audit requirements. This file restates those requirements in full.
+Epic and requirements anchor: Epic 7, FR-037, FR-038, FR-039, FR-040, FR-041, FR-042, stories 7.1 to 7.6.
+
+> Provenance: Writers froze the design sources for this module in [source-freeze-manifest.md](../10-maintenance/source-freeze-manifest.md). Open that manifest for lineage dates and controller lists.
 
 ## Purpose
 
-The evidence module protects physical evidence from deposit to court presentation. An officer registers an evidence item and starts its chain of custody. The system logs every access and transfer in an immutable audit trail. Role-based access control and clearance validation gate every access. Authorized staff export the evidence record with its custody chain. Retention policies archive evidence and run deletion workflows under compliance reporting. The module PRD states the problem in `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/evidence/prd.md` Section 3: manual handling creates documentation gaps, tampering risk, and court inadmissibility, and evidence lockers without strong authentication and tamper-proof storage fail CJIS and NIST expectations. The project plan scopes the work in `evidence/project-plan.md` Section 1: CJIS-compliant chain of custody, access control, 7-year retention, and multi-format export.
+Officer registers an evidence item with case number and description, and the chain of custody starts at registration. Every access and transfer writes a custody event with a digital signature, and records stay tamper-evident. Role and clearance gate access: denial returns HTTP 403 and sends a security alert. Authorized staff export evidence in PDF, CSV, and JSON with custody records and signatures, and the export writes an audit entry. Retention policies archive records, run deletion workflows, and produce compliance reports under a 7 year policy (FR-041). The audit trail logs all events, blocks edits, protects records with cryptographic integrity, and supports CJIS review.
+
 
 ## Actors
 
-The module PRD names four personas in Section 4 of `evidence/prd.md`. The table restates each persona and the need the PRD assigns to it.
+| Actor | Role in this module |
+|---|---|
+| Evidence Officer | Custodian for custody, legal hold questions, and court export |
+| Officer / Detective | Deposits evidence with case assignment and photo capture |
+| Site Manager | Monitors evidence lockers and access oversight |
+| Compliance Auditor | Exports audit logs and verifies tamper detection |
 
-| Actor | Role in the module | Key need stated in the PRD |
-|---|---|---|
-| Evidence Officer | Law enforcement custodian | Chain of custody, biometric access, legal hold, court export |
-| Officer / Detective | Evidence depositor | Quick deposit, photo capture, case assignment |
-| Site Manager | Facility operations | Evidence locker monitoring, maintenance, access oversight |
-| Compliance Auditor | Internal or external auditor | Audit log export, compliance verification, tamper detection |
+## Responsibilities
 
-## Restated requirements
+- Evidence registration CRUD with case number and description
+- Chain of custody: immutable access logs, transfer records, digital signatures, tamper evidence
+- Role-based access control with clearance checks, 403 denials, security alerts
+- Evidence export (PDF, CSV, JSON) with custody records, signatures, export audit
+- Retention at 7 years: archive jobs, deletion workflows, compliance reports
+- Immutable audit trail with cryptographic integrity
 
-The table restates FR-037 to FR-042 from `.superpowers/sdd/2026-12-15-multi-role-documentation-framework/fr-statements.md`. Each row names the v2 functional file that owns the statement. All rows carry status `Proposed`.
+## Requirements
 
-| ID | Statement | Priority | Story | Ideals source (v2 functional FR path) | Status |
-|---|---|---|---|---|---|
-| FR-037 | The system must register evidence with metadata. | Must | 7.1 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-037.md` | Proposed |
-| FR-038 | The system must track chain of custody. | Must | 7.2 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-038.md` | Proposed |
-| FR-039 | The system must enforce access control based on role. | Must | 7.3, 7.4 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-039.md` | Proposed |
-| FR-040 | The system must export evidence with chain of custody. | Should | 7.4 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-040.md` | Proposed |
-| FR-041 | The system must manage evidence retention (7 years). | Must | 7.5 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-041.md` | Proposed |
-| FR-042 | The system must maintain an immutable audit trail. | Must | 7.1, 7.2, 7.6 | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-042.md` | Proposed |
-
-### Chain of custody and immutable audit in full
-
-Frame M12 shows the chain of custody timeline and the audit view to admins only (design spec Section 11). The screen can only render what the requirements state. This subsection restates the custody and audit requirements in full from FR-038 and FR-042, then adds the binding detail from the module PRD Sections 5 and 6. Acceptance testing and the M12 mockup both trace to this text.
-
-FR-038 requires the system to track chain of custody with four acceptance criteria:
-
-1. The system logs every access immutably.
-2. The system records transfers.
-3. The system applies digital signatures.
-4. The system keeps the custody record tamper-evident.
-
-FR-042 requires the system to maintain an immutable audit trail with four acceptance criteria:
-
-1. The system logs all events.
-2. No user can modify a logged event.
-3. Cryptographic integrity protects every record.
-4. The audit trail complies with CJIS.
-
-FR-037 starts the chain at registration. The system records the case number and the description, and the chain of custody starts at registration (FR-037 acceptance criteria 2 to 4). No evidence item exists outside a custody chain.
-
-FR-039 gates every custody event. The system applies role-based access and clearance validation. The system denies access with HTTP 403 when clearance fails. The system sends security alerts on denied access (FR-039 acceptance criteria 1 to 4). An unauthorized access attempt therefore creates a security alert and never opens a locker or reads a record.
-
-FR-040 exports the custody chain. The system exports evidence in PDF, CSV, and JSON. The export includes custody records and digital signatures. The system logs every export (FR-040 acceptance criteria 1 to 4). The module PRD court export adds embedded photos, officer and witness signatures, and tamper detection status per event.
-
-FR-041 governs the end of the retention period. The system applies retention policies, archives records automatically, runs deletion workflows, and produces compliance reports (FR-041 acceptance criteria 1 to 4). The Contradictions section records the conflict between the 7-year policy and the module PRD indefinite retention statement.
-
-The module PRD binds the same requirements to concrete events and mechanisms:
-
-- Every evidence event enters the immutable audit trail (F-EM-010). Events include deposit, retrieval, transfer, storage condition, tamper, and release (F-EM-011).
-- Each event carries an Ed25519 digital signature for tamper verification (F-EM-012). The system verifies signatures within 100 ms (NFR-EM-004).
-- Staff query the chain by case number, evidence ID, or date range (F-EM-013). Staff export the chain as a PDF with embedded signatures (F-EM-014).
-- Deposit creates the first custody record with an Ed25519 signature (F-EM-006). Retrieval updates the custody record with an Ed25519 signature and records officer ID, witness ID, and timestamp (PRD story US-2).
-- A custody transfer records the timestamp and the digital signatures of both parties, then creates an immutable audit record (test strategy Section 2.1).
-- An unauthorized modification attempt against a custody record fails, and the system sends a tamper alert (test strategy Section 2.1).
-- Legal hold prevents release regardless of case status (F-EM-021). Authorized personnel remove a hold, and the system audits the removal (F-EM-022). Active holds appear on the dashboard (F-EM-023).
-- Evidence photos sit in WORM storage (F-EM-040). WORM storage prevents modification and deletion of evidence photos (F-EM-041). Tenants configure WORM storage with S3 Object Lock or Azure WORM (F-EM-042).
-- Tamper sensors cover vibration, door, and lock state (F-EM-050). A tamper event alerts the evidence custodian immediately (F-EM-051), locks the locker and prevents access (F-EM-052), and records sensor data with a photo (F-EM-053). The module PRD sets the tamper alert bound at 5 seconds (NFR-EM-006).
-- Custody records stay immutable and append-only (NFR-EM-003). Evidence data retention follows the CJIS statement in NFR-EM-007, subject to the retention conflict recorded below.
-
-The M12 timeline therefore shows, per event, the officer identity, timestamp, location, photo, and signature verification status (PRD story US-3). The audit view shows the tamper detection status per event. Neither view offers edit or delete actions, because FR-042 forbids modification and F-EM-041 forbids photo deletion.
+| ID | Requirement | Priority | Story | Status |
+|---|---|---|---|---|
+| FR-037 | The system must register evidence with metadata | Must | 7.1 | Proposed |
+| FR-038 | The system must track chain of custody | Must | 7.2 | Proposed |
+| FR-039 | The system must enforce access control based on role | Must | 7.3, 7.4 | Proposed |
+| FR-040 | The system must export evidence with chain of custody | Should | 7.4 | Proposed |
+| FR-041 | The system must manage evidence retention (7 years) | Must | 7.5 | Proposed |
+| FR-042 | The system must maintain an immutable audit trail | Must | 7.1, 7.2, 7.6 | Proposed |
 
 ## Use cases
 
-The v2 use case set derives one use case per BMAD story. Each file in `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/use-cases/` states planning intent only and marks the lifecycle status as backlog.
+| ID | Title |
+|---|---|
+| UC-7.1 | Evidence Registration with Metadata |
+| UC-7.2 | Immutable Chain of Custody Tracking |
+| UC-7.3 | Role-Based Access Control for Evidence |
+| UC-7.4 | Evidence Export with Chain of Custody Records |
+| UC-7.5 | Evidence Retention Management (7-Year Policy) |
+| UC-7.6 | Immutable Audit Trail with Cryptographic Integrity |
 
-| Use case | Title | Primary actor | Story |
-|---|---|---|---|
-| UC-7.1 | Evidence Registration with Metadata | Law Enforcement Officer | 7.1 |
-| UC-7.2 | Immutable Chain of Custody Tracking | Law Enforcement Officer | 7.2 |
-| UC-7.3 | Role-Based Access Control for Evidence | Security Administrator | 7.3 |
-| UC-7.4 | Evidence Export with Chain of Custody Records | Law Enforcement Officer | 7.4 |
-| UC-7.5 | Evidence Retention Management (7-Year Policy) | Compliance Officer | 7.5 |
-| UC-7.6 | Immutable Audit Trail with Cryptographic Integrity | Compliance Officer | 7.6 |
+## Key flows
+
+1. Officer creates an evidence record with case number and description. You start the custody chain at creation (FR-037, story 7.1).
+2. Officer accesses or transfers an item. You append a signed custody event, block edits to past events, and keep the record tamper-evident (FR-038, story 7.2).
+3. User with insufficient role or clearance requests access. You deny with HTTP 403, send a security alert, and log the denial (FR-039, stories 7.3 and 7.4).
+4. Authorized staff export evidence. You bundle custody records and signatures into PDF, CSV, or JSON, log the export, and hand the package to the requester (FR-040, story 7.4).
+5. Retention job reaches policy age. You archive records, run deletion workflow steps under authorization, and emit a compliance report (FR-041, story 7.5).
+6. Auditor reviews the trail. You serve event history with no edits permitted with integrity checks and CJIS-aligned reports (FR-042, stories 7.1, 7.2, 7.6).
+
+## Data
+
+- Evidence record: case number, description, status, retention class
+- Custody event: item, actor, action, timestamp, digital signature
+- Access decision record: role, clearance, grant or 403 denial, alert state
+- Export package: format, custody records, signatures, requester, log entry
+- Retention state: archive date, deletion workflow step, compliance report
+- Audit record: event type, actor, payload hash, sequence
+
+## Interfaces
+
+- Target LockSys operations: register evidence, append custody events, check role and clearance, export with custody chain, apply retention, read audit trail.
+- Old code, relacsys surface: `api/logs` serves abnormality, activity, login, locker, notification, payment, and rating log reads. Operators review those logs through log routes.
+- Log entities in old code cover activity, login, locker, notification, payment, SMS, transaction, abnormality, and command records. Generic logs record events.
+- No Evidence controller and no Custody controller appear in locker-hub lineage, snapshot 2025-06-15, net8.0, or lockerrental lineage, snapshot 2024-06-29, net6.0. Custody chains, clearance checks, signatures, export bundles, and retention jobs have no controller counterpart.
 
 ## Acceptance criteria
 
-The extract in `fr-statements.md` lists the acceptance criteria per FR. The subsections restate each list in full. The chain-of-custody and immutable audit lists also appear in full in the Restated requirements section because frame M12 depends on them.
-
 ### FR-037 Evidence registration with metadata
 
-1. The system creates, reads, updates, and deletes evidence records.
-2. The system records the case number.
-3. The system records the description.
-4. The system starts the chain of custody.
+- Creates, reads, updates, and deletes evidence records.
+- Record the case number.
+- Record the description.
+- Start the chain of custody.
 
 ### FR-038 Chain of custody tracking
 
-1. The system logs every access immutably.
-2. The system records transfers.
-3. The system applies digital signatures.
-4. The system keeps the record tamper-evident.
+- Log every access with no edits permitted.
+- Record transfers.
+- Apply digital signatures.
+- Keep the record tamper-evident.
 
 ### FR-039 Role-based access control
 
-1. The system applies role-based access.
-2. The system validates clearance.
-3. The system denies access with HTTP 403.
-4. The system sends security alerts.
+- Apply role-based access.
+- Validate clearance.
+- Deny access with HTTP 403.
+- Send security alerts.
 
 ### FR-040 Evidence export with chain of custody
 
-1. The system exports evidence in PDF, CSV, and JSON.
-2. The export includes custody records.
-3. The export includes digital signatures.
-4. The system logs the export.
+- Export evidence in PDF, CSV, and JSON.
+- The export includes custody records.
+- The export includes digital signatures.
+- Log the export.
 
 ### FR-041 Evidence retention (7 years)
 
-1. The system applies retention policies.
-2. The system archives records automatically.
-3. The system runs deletion workflows.
-4. The system produces compliance reports.
+- Apply retention policies.
+- Archive records on schedule.
+- Run deletion workflows.
+- Produce compliance reports.
 
 ### FR-042 Immutable audit trail
 
-1. The system logs all events.
-2. No user can modify a logged event.
-3. Cryptographic integrity protects every record.
-4. The audit trail complies with CJIS.
+- Log all events.
+- No user can modify a logged event.
+- Cryptographic integrity protects every record.
+- The audit trail complies with CJIS.
 
-## SSSS evidence
+## Old-code behaviour
 
-The freeze manifest search found no controller with Evidence or Custody in its name in the four scoped trees (`locker-hub-apis`, `lockerrental`, `api-server-locker-hub`, `locker-rental-apis`). General log controllers and log entities exist in those trees. This file does not map generic logs to the evidence audit trail, because no source confirms the mapping. No SSSS evidence supports any FR in this module, so every row keeps status `Proposed`.
+Log services write activity, login, locker, notification, payment, SMS, transaction, abnormality, and command records. Log routes return filtered reads for operators on the relacsys surface.
+Generic log records carry event data for review. Log records hold no case number, custody signature, clearance decision, export bundle, or retention state.
+Evidence registration and custody rules in FR-037 to FR-042 stay target behaviours. Builders create the evidence register, custody append path, clearance gate, export bundle, retention jobs, and integrity checks from the FR set.
 
-Open question: does any SSSS tree outside the scoped lineages hold evidence handling code, or does the new set build the module fresh from the ideals plan? The module carries legal weight through CJIS compliance and court export, so the owner should answer this question before implementation starts.
+## Evidence appendix
 
-## Ideals sources
+| Lineage | Controllers and services named | Status |
+|---|---|---|
+| locker-hub lineage, snapshot 2025-06-15 | Log controller with seven log read routes, log entities | Adjacent event recording. No custody chain |
+| lockerrental lineage, snapshot 2024-06-29 | Log controllers in kiosk and relacsys sets | Adjacent event recording, historical snapshot |
 
-- Module PRD: `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/evidence/prd.md` (freeze manifest status Verified, modified 2026-08-29)
-- Project plan: `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/evidence/project-plan.md`
-- Implementation plan: `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/evidence/implementation-plan.md`
-- Test strategy: `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/evidence/test-strategy.md`
-- V2 functional requirements: `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-037.md` to `FR-042.md`
-- V2 use cases: `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/use-cases/UC-7.1.md` to `UC-7.6.md`
-- BMAD stories: 7.1 Evidence Registration with Metadata (backlog, `7.1.evidence-registration.story.md`); 7.2 Immutable Chain of Custody Tracking (backlog, `7.2.chain-of-custody.story.md`); 7.3 Role-Based Access Control for Evidence (backlog, `7.3.evidence-access-control.story.md`); 7.4 Evidence Export with Chain of Custody Records (backlog, `7.4.evidence-export.story.md`); 7.5 Evidence Retention Management (7-Year Policy) (backlog, `7.5.retention-management.story.md`); 7.6 Immutable Audit Trail with Cryptographic Integrity (backlog, `7.6.immutable-audit.story.md`), all under `ideals/ReSys.AnyLock/bmad-output/stories/`
+## Open decisions
 
-## Contradictions and open questions
-
-- Retention duration conflicts. FR-041 and story 7.5 set a 7-year retention policy with deletion workflows. The module PRD non-functional requirement NFR-EM-007 states that evidence data stays retained indefinitely under a CJIS requirement. The test strategy sets a 7-year minimum for archived evidence. Open question: does the system delete evidence after 7 years, retain it indefinitely, or archive it without deletion? The deletion workflow in FR-041 needs an authorized owner under any answer.
-- Legal hold has no functional requirement. The module PRD requires legal holds with audited removal (F-EM-020 to F-EM-023) and story US-4. FR-037 to FR-042 never mention legal hold. Open question: does the new set add a legal hold requirement, and which FR owns it?
-- The module PRD binds custody events to pass-through dual-door lockers, biometric plus dual-officer retrieval, WORM photo storage, and tamper sensors (F-EM-001 to F-EM-053). FR-038 and FR-042 state immutability, signatures, and cryptographic integrity without naming those mechanisms. Open question: does the new set adopt the PRD mechanisms as requirements, or does it keep the FR level of abstraction?
-- Court export timing conflicts. The module PRD requires PDF generation within 60 seconds (F-EM-033, NFR-EM-005). The project plan success criteria allow export within 24 hours for standard requests. Open question: which bound governs acceptance testing?
-- Evidence destruction sits outside the module PRD scope (Section 8 assigns it to a separate workflow with additional authorization). FR-041 requires deletion workflows inside this module. Open question: does this module run deletion, or does it only hand records to the separate destruction workflow?
-- FR-040 allows PDF, CSV, and JSON export. The module PRD court export requires a digitally signed PDF with embedded photos and signatures (F-EM-030 to F-EM-032). Open question: do CSV and JSON exports carry the same signature and photo obligations as the court PDF?
+- **Retention duration.** FR-041 and story 7.5 set 7 years with deletion workflows. The module plan states indefinite retention under CJIS. The test strategy sets a 7 year minimum for archived evidence. Owner decision pending: delete at 7 years, retain with no deletion date, or archive with no deletion. Deletion needs an authorized owner under each answer.
+- **Legal hold.** The module plan requires legal holds with audited removal. FR-037 to FR-042 mention no legal hold. Owner decision pending: add a legal hold requirement and name the owning FR.
+- **Hardware bindings.** The module plan binds custody events to pass-through dual-door lockers, biometric plus dual-officer retrieval, WORM photo storage, and tamper sensors. FR-038 and FR-042 state outcomes (immutability, signatures, integrity) with no mechanism named. Owner decision pending: adopt plan mechanisms as requirements or keep outcome-level requirements.
+- **Export bound.** The module plan requires court PDF generation inside 60 seconds. The project plan allows export inside 24 hours for standard requests. Owner decision pending: govern the bound for acceptance tests.
+- **Destruction owner.** The module plan assigns evidence destruction to a separate workflow with added authorization. FR-041 places deletion workflows inside this module. Owner decision pending: split destruction into a governed workflow or keep deletion here.
+- **Export contents.** FR-040 allows PDF, CSV, and JSON. The module plan court export requires a signed PDF with embedded photos and signatures. Owner decision pending: state signed PDF contents in requirements.
 
 ## Test hooks
 
-Each hook traces one FR to the module test strategy in `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/evidence/test-strategy.md`.
-
-| Hook | FR | Test hook from the test strategy |
+| Test hook | Requirement | Verification idea |
 |---|---|---|
 | TH-FR-037 | FR-037 | Unit tests for evidence CRUD (#T700) cover registration; the strategy scope lists evidence registration in Section 1. |
 | TH-FR-038 | FR-038 | Section 2.1 tests a custody transfer with both signatures and an immutable record; unit tests cover custody tracking (#T701). |
