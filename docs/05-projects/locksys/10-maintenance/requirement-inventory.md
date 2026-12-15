@@ -1,23 +1,23 @@
-# Requirement Inventory — LockSys (ideals sources)
+# Requirement Inventory: LockSys (ideals sources)
 
 One row per ID found by script extraction. FR detail and story text come from BMAD output; v2 FR pages restate them and supply the FR-to-story planning trace used in the `story ID if any` column. Module boundaries follow the ways-of-work catalog per design spec Section 10 precedence; BMAD epic titles name the same 15 modules in the epic and story tables.
 
-Counts: 90 FRs (FR-001–FR-090), 38 unique NFR IDs (NFR-001–NFR-038; the PRD table carries 39 rows because NFR-016 appears twice — see `contradiction-log.md` C-04), 15 epics, 91 stories (90 `backlog`, story 1.1 `ready-for-dev` in its story file), 91 use cases (UC-1.1–UC-15.6), 12 actors (ACT-01–ACT-12, v2-added identifiers).
+Counts: 90 FRs (FR-001-FR-090), 38 unique NFR IDs (NFR-001-NFR-038; the PRD table carries 39 rows because NFR-016 appears twice: see `contradiction-log.md` C-04), 15 epics, 91 stories (90 `backlog`, story 1.1 `ready-for-dev` in its story file), 91 use cases (UC-1.1-UC-15.6), 12 actors (ACT-01-ACT-12, v2-added identifiers).
 
 ## Functional requirements (FR)
 
 | requirement ID | module | ideals source path | story ID if any |
 |---|---|---|---|
-| FR-001 | Multi-Tenant Provisioning & Management | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-001.md` | — |
+| FR-001 | Multi-Tenant Provisioning & Management | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-001.md` | - |
 | FR-002 | Multi-Tenant Provisioning & Management | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-002.md` | 1.2, 12.1 |
 | FR-003 | Multi-Tenant Provisioning & Management | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-003.md` | 1.3 |
 | FR-004 | Multi-Tenant Provisioning & Management | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-004.md` | 1.4 |
 | FR-005 | Multi-Tenant Provisioning & Management | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-005.md` | 1.5 |
 | FR-006 | Multi-Tenant Provisioning & Management | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-006.md` | 1.6 |
 | FR-007 | Multi-Tenant Provisioning & Management | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-007.md` | 1.7 |
-| FR-008 | Facility Management | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-008.md` | — |
+| FR-008 | Facility Management | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-008.md` | - |
 | FR-009 | Facility Management | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-009.md` | 2.5 |
-| FR-010 | Facility Management | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-010.md` | — |
+| FR-010 | Facility Management | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-010.md` | - |
 | FR-011 | Facility Management | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-011.md` | 2.4 |
 | FR-012 | Assignment Engine | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-012.md` | 3.1, 5.2 |
 | FR-013 | Assignment Engine | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-013.md` | 3.2, 6.2 |
@@ -32,7 +32,7 @@ Counts: 90 FRs (FR-001–FR-090), 38 unique NFR IDs (NFR-001–NFR-038; the PRD 
 | FR-022 | Access & Credentials | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-022.md` | 4.5, 5.3 |
 | FR-023 | Access & Credentials | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-023.md` | 4.6 |
 | FR-024 | Access & Credentials | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-024.md` | 4.6, 4.7 |
-| FR-025 | Parcel Delivery & Pickup | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-025.md` | — |
+| FR-025 | Parcel Delivery & Pickup | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-025.md` | - |
 | FR-026 | Parcel Delivery & Pickup | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-026.md` | 5.2 |
 | FR-027 | Parcel Delivery & Pickup | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-027.md` | 5.3 |
 | FR-028 | Parcel Delivery & Pickup | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-028.md` | 5.1, 5.2, 5.4, 5.5 |
@@ -50,7 +50,7 @@ Counts: 90 FRs (FR-001–FR-090), 38 unique NFR IDs (NFR-001–NFR-038; the PRD 
 | FR-040 | Evidence Management | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-040.md` | 7.4 |
 | FR-041 | Evidence Management | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-041.md` | 7.5 |
 | FR-042 | Evidence Management | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-042.md` | 7.1, 7.2, 7.6 |
-| FR-043 | Key Management | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-043.md` | — |
+| FR-043 | Key Management | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-043.md` | - |
 | FR-044 | Key Management | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-044.md` | 8.2 |
 | FR-045 | Key Management | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-045.md` | 8.3 |
 | FR-046 | Key Management | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-046.md` | 8.4 |
@@ -86,12 +86,12 @@ Counts: 90 FRs (FR-001–FR-090), 38 unique NFR IDs (NFR-001–NFR-038; the PRD 
 | FR-076 | Identity & Users | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-076.md` | 13.4 |
 | FR-077 | Identity & Users | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-077.md` | 13.5 |
 | FR-078 | Identity & Users | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-078.md` | 13.6 |
-| FR-079 | Integrations Hub | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-079.md` | — |
-| FR-080 | Integrations Hub | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-080.md` | — |
-| FR-081 | Integrations Hub | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-081.md` | — |
-| FR-082 | Integrations Hub | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-082.md` | — |
-| FR-083 | Integrations Hub | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-083.md` | — |
-| FR-084 | Integrations Hub | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-084.md` | — |
+| FR-079 | Integrations Hub | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-079.md` | - |
+| FR-080 | Integrations Hub | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-080.md` | - |
+| FR-081 | Integrations Hub | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-081.md` | - |
+| FR-082 | Integrations Hub | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-082.md` | - |
+| FR-083 | Integrations Hub | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-083.md` | - |
+| FR-084 | Integrations Hub | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-084.md` | - |
 | FR-085 | Pricing & Plans | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-085.md` | 15.1 |
 | FR-086 | Pricing & Plans | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-086.md` | 15.2 |
 | FR-087 | Pricing & Plans | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/functional/FR-087.md` | 15.3 |
@@ -107,64 +107,64 @@ Source path names the PRD, which owns NFR text. The story column lists epics who
 
 | requirement ID | module | ideals source path | story ID if any |
 |---|---|---|---|
-| NFR-001 | Performance — Dashboard load time | `ideals/ReSys.AnyLock/bmad-output/prd.md` | Epic 2 |
-| NFR-002 | Performance — MQTT ingestion throughput | `ideals/ReSys.AnyLock/bmad-output/prd.md` | Epic 2 |
-| NFR-003 | Performance — Credential validation | `ideals/ReSys.AnyLock/bmad-output/prd.md` | Epic 4 |
-| NFR-004 | Performance — Biometric validation | `ideals/ReSys.AnyLock/bmad-output/prd.md` | Epic 4 |
-| NFR-005 | Performance — Assignment engine response | `ideals/ReSys.AnyLock/bmad-output/prd.md` | Epic 3 |
-| NFR-006 | Performance — Telemetry query latency | `ideals/ReSys.AnyLock/bmad-output/prd.md` | Epic 2 |
-| NFR-007 | Performance — WebSocket concurrent users | `ideals/ReSys.AnyLock/bmad-output/prd.md` | — |
-| NFR-008 | Performance — RLS overhead | `ideals/ReSys.AnyLock/bmad-output/prd.md` | — |
-| NFR-009 | Security — Data encryption at rest | `ideals/ReSys.AnyLock/bmad-output/prd.md` | — |
-| NFR-010 | Security — Data encryption in transit | `ideals/ReSys.AnyLock/bmad-output/prd.md` | — |
-| NFR-011 | Security — Authentication | `ideals/ReSys.AnyLock/bmad-output/prd.md` | Epic 4, Epic 13 |
-| NFR-012 | Security — Authorization | `ideals/ReSys.AnyLock/bmad-output/prd.md` | Epic 4, Epic 13 |
-| NFR-013 | Security — Audit logging | `ideals/ReSys.AnyLock/bmad-output/prd.md` | — |
-| NFR-014 | Security — Penetration testing | `ideals/ReSys.AnyLock/bmad-output/prd.md` | — |
-| NFR-015 | Security — Vulnerability scanning | `ideals/ReSys.AnyLock/bmad-output/prd.md` | — |
+| NFR-001 | Performance: Dashboard load time | `ideals/ReSys.AnyLock/bmad-output/prd.md` | Epic 2 |
+| NFR-002 | Performance: MQTT ingestion throughput | `ideals/ReSys.AnyLock/bmad-output/prd.md` | Epic 2 |
+| NFR-003 | Performance: Credential validation | `ideals/ReSys.AnyLock/bmad-output/prd.md` | Epic 4 |
+| NFR-004 | Performance: Biometric validation | `ideals/ReSys.AnyLock/bmad-output/prd.md` | Epic 4 |
+| NFR-005 | Performance: Assignment engine response | `ideals/ReSys.AnyLock/bmad-output/prd.md` | Epic 3 |
+| NFR-006 | Performance: Telemetry query latency | `ideals/ReSys.AnyLock/bmad-output/prd.md` | Epic 2 |
+| NFR-007 | Performance: WebSocket concurrent users | `ideals/ReSys.AnyLock/bmad-output/prd.md` | - |
+| NFR-008 | Performance: RLS overhead | `ideals/ReSys.AnyLock/bmad-output/prd.md` | - |
+| NFR-009 | Security: Data encryption at rest | `ideals/ReSys.AnyLock/bmad-output/prd.md` | - |
+| NFR-010 | Security: Data encryption in transit | `ideals/ReSys.AnyLock/bmad-output/prd.md` | - |
+| NFR-011 | Security: Authentication | `ideals/ReSys.AnyLock/bmad-output/prd.md` | Epic 4, Epic 13 |
+| NFR-012 | Security: Authorization | `ideals/ReSys.AnyLock/bmad-output/prd.md` | Epic 4, Epic 13 |
+| NFR-013 | Security: Audit logging | `ideals/ReSys.AnyLock/bmad-output/prd.md` | - |
+| NFR-014 | Security: Penetration testing | `ideals/ReSys.AnyLock/bmad-output/prd.md` | - |
+| NFR-015 | Security: Vulnerability scanning | `ideals/ReSys.AnyLock/bmad-output/prd.md` | - |
 | NFR-016 | Tenant capacity; device capacity (second PRD row under same ID) | `ideals/ReSys.AnyLock/bmad-output/prd.md` | Epic 1 |
-| NFR-017 | Scalability — Storage scalability | `ideals/ReSys.AnyLock/bmad-output/prd.md` | — |
-| NFR-018 | Scalability — Horizontal scaling | `ideals/ReSys.AnyLock/bmad-output/prd.md` | — |
-| NFR-019 | Reliability — Platform uptime | `ideals/ReSys.AnyLock/bmad-output/prd.md` | — |
-| NFR-020 | Reliability — Data durability | `ideals/ReSys.AnyLock/bmad-output/prd.md` | — |
-| NFR-021 | Reliability — Backup frequency | `ideals/ReSys.AnyLock/bmad-output/prd.md` | — |
-| NFR-022 | Reliability — Disaster recovery | `ideals/ReSys.AnyLock/bmad-output/prd.md` | — |
-| NFR-023 | Reliability — Failover | `ideals/ReSys.AnyLock/bmad-output/prd.md` | — |
-| NFR-024 | Usability — WCAG compliance | `ideals/ReSys.AnyLock/bmad-output/prd.md` | — |
-| NFR-025 | Usability — Mobile responsiveness | `ideals/ReSys.AnyLock/bmad-output/prd.md` | — |
-| NFR-026 | Usability — Browser support | `ideals/ReSys.AnyLock/bmad-output/prd.md` | — |
-| NFR-027 | Usability — Keyboard navigation | `ideals/ReSys.AnyLock/bmad-output/prd.md` | — |
-| NFR-028 | Maintainability — Code coverage | `ideals/ReSys.AnyLock/bmad-output/prd.md` | — |
-| NFR-029 | Maintainability — Code review | `ideals/ReSys.AnyLock/bmad-output/prd.md` | — |
-| NFR-030 | Maintainability — Documentation | `ideals/ReSys.AnyLock/bmad-output/prd.md` | — |
-| NFR-031 | Maintainability — Monitoring | `ideals/ReSys.AnyLock/bmad-output/prd.md` | — |
-| NFR-032 | Compliance — GDPR compliance | `ideals/ReSys.AnyLock/bmad-output/prd.md` | Epic 1 |
-| NFR-033 | Compliance — HIPAA compliance | `ideals/ReSys.AnyLock/bmad-output/prd.md` | — |
-| NFR-034 | Compliance — PCI-DSS compliance | `ideals/ReSys.AnyLock/bmad-output/prd.md` | Epic 7 |
-| NFR-035 | Compliance — FedRAMP compliance | `ideals/ReSys.AnyLock/bmad-output/prd.md` | Epic 10 |
-| NFR-036 | Compliance — CJIS compliance | `ideals/ReSys.AnyLock/bmad-output/prd.md` | — |
-| NFR-037 | Compliance — SOC 2 Type II | `ideals/ReSys.AnyLock/bmad-output/prd.md` | Epic 7 |
-| NFR-038 | Compliance — ISO 27001 | `ideals/ReSys.AnyLock/bmad-output/prd.md` | — |
+| NFR-017 | Scalability: Storage scalability | `ideals/ReSys.AnyLock/bmad-output/prd.md` | - |
+| NFR-018 | Scalability: Horizontal scaling | `ideals/ReSys.AnyLock/bmad-output/prd.md` | - |
+| NFR-019 | Reliability: Platform uptime | `ideals/ReSys.AnyLock/bmad-output/prd.md` | - |
+| NFR-020 | Reliability: Data durability | `ideals/ReSys.AnyLock/bmad-output/prd.md` | - |
+| NFR-021 | Reliability: Backup frequency | `ideals/ReSys.AnyLock/bmad-output/prd.md` | - |
+| NFR-022 | Reliability: Disaster recovery | `ideals/ReSys.AnyLock/bmad-output/prd.md` | - |
+| NFR-023 | Reliability: Failover | `ideals/ReSys.AnyLock/bmad-output/prd.md` | - |
+| NFR-024 | Usability: WCAG compliance | `ideals/ReSys.AnyLock/bmad-output/prd.md` | - |
+| NFR-025 | Usability: Mobile responsiveness | `ideals/ReSys.AnyLock/bmad-output/prd.md` | - |
+| NFR-026 | Usability: Browser support | `ideals/ReSys.AnyLock/bmad-output/prd.md` | - |
+| NFR-027 | Usability: Keyboard navigation | `ideals/ReSys.AnyLock/bmad-output/prd.md` | - |
+| NFR-028 | Maintainability: Code coverage | `ideals/ReSys.AnyLock/bmad-output/prd.md` | - |
+| NFR-029 | Maintainability: Code review | `ideals/ReSys.AnyLock/bmad-output/prd.md` | - |
+| NFR-030 | Maintainability: Documentation | `ideals/ReSys.AnyLock/bmad-output/prd.md` | - |
+| NFR-031 | Maintainability: Monitoring | `ideals/ReSys.AnyLock/bmad-output/prd.md` | - |
+| NFR-032 | Compliance: GDPR compliance | `ideals/ReSys.AnyLock/bmad-output/prd.md` | Epic 1 |
+| NFR-033 | Compliance: HIPAA compliance | `ideals/ReSys.AnyLock/bmad-output/prd.md` | - |
+| NFR-034 | Compliance: PCI-DSS compliance | `ideals/ReSys.AnyLock/bmad-output/prd.md` | Epic 7 |
+| NFR-035 | Compliance: FedRAMP compliance | `ideals/ReSys.AnyLock/bmad-output/prd.md` | Epic 10 |
+| NFR-036 | Compliance: CJIS compliance | `ideals/ReSys.AnyLock/bmad-output/prd.md` | - |
+| NFR-037 | Compliance: SOC 2 Type II | `ideals/ReSys.AnyLock/bmad-output/prd.md` | Epic 7 |
+| NFR-038 | Compliance: ISO 27001 | `ideals/ReSys.AnyLock/bmad-output/prd.md` | - |
 
 ## Epics
 
 | requirement ID | module | ideals source path | story ID if any |
 |---|---|---|---|
-| Epic 1 | Tenant Management & Onboarding | `ideals/ReSys.AnyLock/bmad-output/epics.md` | 1.1–1.7 (7 stories) |
-| Epic 2 | Facility & Locker Management | `ideals/ReSys.AnyLock/bmad-output/epics.md` | 2.1–2.5 (5 stories) |
-| Epic 3 | Locker Assignment Engine | `ideals/ReSys.AnyLock/bmad-output/epics.md` | 3.1–3.6 (6 stories) |
-| Epic 4 | Access Control & Authentication | `ideals/ReSys.AnyLock/bmad-output/epics.md` | 4.1–4.7 (7 stories) |
-| Epic 5 | Parcel Delivery & Pickup | `ideals/ReSys.AnyLock/bmad-output/epics.md` | 5.1–5.6 (6 stories) |
-| Epic 6 | IT Asset Management | `ideals/ReSys.AnyLock/bmad-output/epics.md` | 6.1–6.6 (6 stories) |
-| Epic 7 | Evidence Management | `ideals/ReSys.AnyLock/bmad-output/epics.md` | 7.1–7.6 (6 stories) |
-| Epic 8 | Key Management | `ideals/ReSys.AnyLock/bmad-output/epics.md` | 8.1–8.6 (6 stories) |
-| Epic 9 | Rentals & Subscriptions | `ideals/ReSys.AnyLock/bmad-output/epics.md` | 9.1–9.6 (6 stories) |
-| Epic 10 | Billing & Payments | `ideals/ReSys.AnyLock/bmad-output/epics.md` | 10.1–10.6 (6 stories) |
-| Epic 11 | Maintenance & Work Orders | `ideals/ReSys.AnyLock/bmad-output/epics.md` | 11.1–11.6 (6 stories) |
-| Epic 12 | Notifications & Messaging | `ideals/ReSys.AnyLock/bmad-output/epics.md` | 12.1–12.6 (6 stories) |
-| Epic 13 | Identity & Access Management | `ideals/ReSys.AnyLock/bmad-output/epics.md` | 13.1–13.6 (6 stories) |
-| Epic 14 | Integrations & Webhooks | `ideals/ReSys.AnyLock/bmad-output/epics.md` | 14.1–14.6 (6 stories) |
-| Epic 15 | Pricing & Plans | `ideals/ReSys.AnyLock/bmad-output/epics.md` | 15.1–15.6 (6 stories) |
+| Epic 1 | Tenant Management & Onboarding | `ideals/ReSys.AnyLock/bmad-output/epics.md` | 1.1-1.7 (7 stories) |
+| Epic 2 | Facility & Locker Management | `ideals/ReSys.AnyLock/bmad-output/epics.md` | 2.1-2.5 (5 stories) |
+| Epic 3 | Locker Assignment Engine | `ideals/ReSys.AnyLock/bmad-output/epics.md` | 3.1-3.6 (6 stories) |
+| Epic 4 | Access Control & Authentication | `ideals/ReSys.AnyLock/bmad-output/epics.md` | 4.1-4.7 (7 stories) |
+| Epic 5 | Parcel Delivery & Pickup | `ideals/ReSys.AnyLock/bmad-output/epics.md` | 5.1-5.6 (6 stories) |
+| Epic 6 | IT Asset Management | `ideals/ReSys.AnyLock/bmad-output/epics.md` | 6.1-6.6 (6 stories) |
+| Epic 7 | Evidence Management | `ideals/ReSys.AnyLock/bmad-output/epics.md` | 7.1-7.6 (6 stories) |
+| Epic 8 | Key Management | `ideals/ReSys.AnyLock/bmad-output/epics.md` | 8.1-8.6 (6 stories) |
+| Epic 9 | Rentals & Subscriptions | `ideals/ReSys.AnyLock/bmad-output/epics.md` | 9.1-9.6 (6 stories) |
+| Epic 10 | Billing & Payments | `ideals/ReSys.AnyLock/bmad-output/epics.md` | 10.1-10.6 (6 stories) |
+| Epic 11 | Maintenance & Work Orders | `ideals/ReSys.AnyLock/bmad-output/epics.md` | 11.1-11.6 (6 stories) |
+| Epic 12 | Notifications & Messaging | `ideals/ReSys.AnyLock/bmad-output/epics.md` | 12.1-12.6 (6 stories) |
+| Epic 13 | Identity & Access Management | `ideals/ReSys.AnyLock/bmad-output/epics.md` | 13.1-13.6 (6 stories) |
+| Epic 14 | Integrations & Webhooks | `ideals/ReSys.AnyLock/bmad-output/epics.md` | 14.1-14.6 (6 stories) |
+| Epic 15 | Pricing & Plans | `ideals/ReSys.AnyLock/bmad-output/epics.md` | 15.1-15.6 (6 stories) |
 
 ## Stories
 
@@ -364,20 +364,20 @@ Source path names the PRD, which owns NFR text. The story column lists epics who
 
 | requirement ID | module | ideals source path | story ID if any |
 |---|---|---|---|
-| ACT-01 | Platform Admin (Primary) | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/srs.md` | — |
-| ACT-02 | Tenant Admin (Primary) | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/srs.md` | — |
-| ACT-03 | Site Manager (Primary) | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/srs.md` | — |
-| ACT-04 | End User (Customer) (Primary) | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/srs.md` | — |
-| ACT-05 | Courier (Primary) | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/srs.md` | — |
-| ACT-06 | IT Admin (Primary) | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/srs.md` | — |
-| ACT-07 | Law Enforcement Officer (Primary) | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/srs.md` | — |
-| ACT-08 | Maintenance Technician (Primary) | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/srs.md` | — |
-| ACT-09 | Finance Manager (Primary) | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/srs.md` | — |
-| ACT-10 | Hardware Integrator (Secondary) | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/srs.md` | — |
-| ACT-11 | Security Auditor (Secondary) | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/srs.md` | — |
-| ACT-12 | Support Agent (Secondary) | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/srs.md` | — |
+| ACT-01 | Platform Admin (Primary) | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/srs.md` | - |
+| ACT-02 | Tenant Admin (Primary) | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/srs.md` | - |
+| ACT-03 | Site Manager (Primary) | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/srs.md` | - |
+| ACT-04 | End User (Customer) (Primary) | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/srs.md` | - |
+| ACT-05 | Courier (Primary) | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/srs.md` | - |
+| ACT-06 | IT Admin (Primary) | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/srs.md` | - |
+| ACT-07 | Law Enforcement Officer (Primary) | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/srs.md` | - |
+| ACT-08 | Maintenance Technician (Primary) | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/srs.md` | - |
+| ACT-09 | Finance Manager (Primary) | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/srs.md` | - |
+| ACT-10 | Hardware Integrator (Secondary) | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/srs.md` | - |
+| ACT-11 | Security Auditor (Secondary) | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/srs.md` | - |
+| ACT-12 | Support Agent (Secondary) | `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/01-requirements/srs.md` | - |
 
 ## Module catalog mapping (ways-of-work folder → FR module → epic)
 
-Ways-of-work folders: access-credentials, assignment-engine, billing, evidence, facilities, identity-users, integrations, it-assets, keys, maintenance, notifications, parcels, pricing-plans, rentals, tenants. Each folder's `prd.md` opens with its feature title; FR module names and epic titles differ in wording for the same capabilities — facilities holds 4 FRs (FR-008–FR-011) against 5 epic-2 stories. See C-08 in `contradiction-log.md`.
+Ways-of-work folders: access-credentials, assignment-engine, billing, evidence, facilities, identity-users, integrations, it-assets, keys, maintenance, notifications, parcels, pricing-plans, rentals, tenants. Each folder's `prd.md` opens with its feature title; FR module names and epic titles differ in wording for the same capabilities: facilities holds 4 FRs (FR-008-FR-011) against 5 epic-2 stories. See C-08 in `contradiction-log.md`.
 

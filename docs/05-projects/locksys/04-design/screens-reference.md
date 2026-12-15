@@ -1,0 +1,33 @@
+# LockSys Screens Reference
+
+Status: Proposed. Writers list the 12 mandatory mockup frames M1 to M12 fixed in design spec Section 11. Writers cite the source requirements each frame must show. Writers verify each citation against the module files in `docs/05-projects/locksys/modules/` and the SRS in [../01-requirements/srs.md](../01-requirements/srs.md). Writers claim no rendered image yet. The OpenPencil task renders these frames and records the exports in `docs/mockup/README.md`.
+
+Owner role: UI Designer (`docs/01-roles/ui-designer.md`).
+Reviewers: UX Researcher, Frontend Engineer, Mobile Engineer, QA Engineer, Compliance and Privacy roles.
+
+## Frame inventory
+
+| frame ID | screen | user role | source requirements |
+|---|---|---|---|
+| M1 | Tenant admin dashboard: facilities, locker banks, alarms (web) | Tenant Admin (ACT-02), Site Manager (ACT-03) | FR-008 facility hierarchy Site to Zone to LockerBank to LockerUnit; FR-009 real-time dashboard with WebSocket updates, occupancy per zone, device health, active alerts. Modules: `facilities.md` FR-008, FR-009. |
+| M2 | Facility locker map with locker detail and out-of-service state (web) | Tenant Admin (ACT-02), Site Manager (ACT-03) | FR-008 hierarchy and parent-child links; FR-010 MQTT telemetry from hardware controllers feeding locker status; FR-011 ADA compliance parameters per facility. Out-of-service state follows the facilities module telemetry status and the maintenance module locker state in `maintenance.md`. Modules: `facilities.md` FR-008, FR-010, FR-011. |
+| M3 | Rental flow: size, duration, payment, credential issued (web) | End User (Customer) (ACT-04) | FR-049 to FR-054 subscription plans, activation, usage, upgrade and downgrade, cancellation, renewal; FR-012 to FR-017 assignment by size, charging, security level, subscription, day use, and manual override. Modules: `rentals.md` FR-049 to FR-054; `assignment-engine.md` FR-012 to FR-017. |
+| M4 | Rental flow: choose locker and pay (kiosk) | End User (Customer) (ACT-04) | FR-049 to FR-054; FR-012 to FR-017. The kiosk pattern shows the same rental steps on a touch surface with 44x44px targets from `design-tokens.md`. Modules: `rentals.md`; `assignment-engine.md`. |
+| M5 | Rental confirmation, credential, and pickup prompt (mobile) | End User (Customer) (ACT-04) | FR-049 to FR-054; FR-012 to FR-017; credential issue at confirmation follows FR-018 to FR-020 validation in `access-credentials.md`. Mobile scope stays Contradictory under C-07 in `../10-maintenance/contradiction-log.md`. Modules: `rentals.md`; `assignment-engine.md`; `access-credentials.md`. |
+| M6 | Credential entry with PIN (kiosk and web pattern) | End User (Customer) (ACT-04), Courier (ACT-05), Maintenance Technician (ACT-08) | FR-018 PIN validation within 200ms with access logging; FR-022 brute-force protection, lockout after 5 failures for 30 minutes and permanent revocation at 10 failures. Module: `access-credentials.md` FR-018, FR-022. |
+| M7 | Credential methods: QR scan and RFID tap, guest access grant shown as a panel (mobile and kiosk pattern) | End User (Customer) (ACT-04), Courier (ACT-05), guest holding a temporary credential | FR-019 QR code validation with JWT; FR-020 RFID validation; FR-023 guest access with temporary time-limited credentials and host notification. Module: `access-credentials.md` FR-019, FR-020, FR-023. |
+| M8 | Parcel courier deposit (staff app pattern) | Courier (ACT-05), Staff Operator | FR-025 parcel pre-registration; FR-026 courier deposit workflow with auto-assignment and recipient notification; FR-012 size-based auto-assignment within 500ms. Modules: `parcels.md` FR-025, FR-026; `assignment-engine.md` FR-012. |
+| M9 | Parcel customer pickup, with overdue return shown as a status banner (mobile and kiosk pattern) | End User (Customer) (ACT-04) | FR-027 customer pickup with QR or PIN; FR-028 overdue management with notifications at thresholds and auto-return after 7 days shown as the banner state. Module: `parcels.md` FR-027, FR-028. |
+| M10 | Billing: plans, invoices, usage charges (web) | Tenant Admin (ACT-02), Finance Manager (ACT-09) | FR-055 to FR-060 payment methods, invoices, Stripe payments, subscription billing, usage-based billing, revenue reporting; FR-085 to FR-090 plan definition, pricing models, discounts, plan comparison, plan templates, pricing analytics. Modules: `billing.md` FR-055 to FR-060; `pricing-plans.md` FR-085 to FR-090. |
+| M11 | Maintenance: work orders and technician assignment (web) | Maintenance Technician (ACT-08), Site Manager (ACT-03), Tenant Admin (ACT-02) | FR-061 work order creation; FR-062 technician assignment; FR-063 scheduling; FR-064 parts inventory; FR-065 history; FR-066 preventive maintenance. Module: `maintenance.md` FR-061 to FR-066. |
+| M12 | Evidence: chain of custody timeline and audit view (web, admin only) | Law Enforcement Officer (ACT-07), Security Auditor (ACT-11) | FR-037 evidence registration; FR-038 chain of custody; FR-039 role-based access control; FR-040 export with custody chain; FR-041 retention; FR-042 immutable audit trail. Module: `evidence.md` FR-037 to FR-042. |
+
+## Reading rules for the mockup task
+
+Writers direct the mockup task to render one frame per row and to keep the frame IDs M1 to M12 unchanged. Writers direct the task to show the M9 overdue state as a banner on the pickup screen, to show the M7 guest grant as a panel beside the QR and RFID methods, and to mark M12 as admin only in the frame itself. Writers direct the task to apply the tokens in [design-tokens.md](design-tokens.md) and to record any screen element with no source requirement as an Assumption in the mockup README.
+
+Writers flag two scope tensions on the frames. M5 draws a mobile rental confirmation while contradiction C-07 keeps native mobile a v1 non-goal in one source position. Writers render M5 as a mobile pattern frame and record the tension in the mockup README instead of dropping the mandated frame. M3 to M5 draw a customer locker rental while the rentals module records a conflict between customer locker booking and tenant subscription management. Writers follow the FR-049 to FR-054 subscription steps for the frames and log the booking scope conflict under the contradiction log entry for rentals booking scope.
+
+## Traceability and status note
+
+Writers trace frame definitions to design spec Section 11 in `docs/superpowers/specs/2026-12-15-multi-role-documentation-framework-design.md`. Writers trace each requirement citation to the module file named in the row and to the SRS section for that FR range. Writers mark every frame Proposed until the OpenPencil exports exist and a reviewer checks each frame against its source requirements.

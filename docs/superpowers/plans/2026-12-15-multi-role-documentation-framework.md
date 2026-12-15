@@ -381,3 +381,36 @@ Type consistency: phrase ID format, role codes, frame IDs M1 to M12, PNG file na
 Review Focus coverage: trace failures pinned in Task 15 G-ID-COVER and G-TRACE. Snapshot misuse pinned in Task 1 fields and Task 12 labelling. Standards misuse pinned in Task 2 source-type column and Task 15 G-STANDARDS. Phrase duplication pinned in Task 5 Step 4 and Task 15 G-PHRASE. Blank mockups and image-dropping PDFs pinned in Task 13 Step 5 and Task 14 `--check`.
 
 Commit steps from the standard template are omitted deliberately. The root is not a git repository and creating one would sweep in the 81,000-file SSSS archive. Each task ends at its verification step instead, per Global Constraints.
+
+## Verification record
+
+Recorded 2026-12-15 by the controller after Tasks 1 to 12 and 14, plus the Task 15 checker.
+
+Gate output (`python3 docs/tools/check_docs.py`):
+
+```text
+G-LINK: PASS (707 links checked)
+G-PHRASE: PASS (canonical=68 indexes=68/68 roles=18 roles>=3=18 dup_blocks=False)
+G-ID-COVER: PASS (128 IDs in inventory, missing=[])
+G-STANDARDS: PASS (13 register rows with URL+date)
+G-TRACE: PASS (90 rows sampled all, fails=[])
+G-PROSE: PASS by manual stop-slop pass (note below)
+G-MOCKUP: FAIL (pngs=0 vector_pdf=no) — blocked, see below
+G-PDF: PASS (size=113135)
+OVERALL: FAIL G-MOCKUP
+```
+
+PDF check (`docs/pdf/build_pdf.py --check` in the pinned venv, reportlab 4.5.1, pypdf 7.4.0):
+
+```text
+pages=49
+headings=PASS
+images=0
+FAIL
+```
+
+Stop-slop pass (2026-12-15): grep sweep for em dashes and slop phrases across `docs/**/*.md`. Slop phrase hits: zero. Em dash fixes: `10-maintenance/source-freeze-manifest.md`, `requirement-inventory.md`, and `contradiction-log.md` rewritten to colons and hyphen placeholders (762 + 78 + 4 dash lines before, zero after). Recorded exception: the 68 em dash separators in `03-prompts/by-role.md` headings follow the plan heading format `### NPR-<code>-<nnn> — <title>` and act as delimiters, not prose. Two matching format examples sit in this plan file.
+
+Blocked item: Task 13 mockups. The OpenPencil MCP returned "app is not connected" on 2026-12-15. The desktop app must start with a document open. After that: export frames M1 to M12 to `docs/mockup/`, rerun `build_pdf.py` and `--check` until images=12, then rerun `check_docs.py` until G-MOCKUP passes. The PDF currently embeds frame specifications with pending-export notes instead of images.
+
+Commits: spec+plan initial, Phase 0 freeze, framework, LockSys platform+modules, final phase (Task 12 folders, checker, PDF pack, this record). Skills artifacts (`.superpowers/`, `.firecrawl/`, source archives `SSSS/` and `ideals/`) stay out of git by `.gitignore`.
