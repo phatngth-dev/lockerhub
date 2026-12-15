@@ -1,0 +1,99 @@
+# Documentation Framework Entry Point
+
+Status: Proposed. Owner: Technical Writer role coordinates the set; the sponsor approves.
+
+Readers start with the framework files, then follow the role group order, then open the linked folders. Teams label every factual claim with one evidence status. See the vocabulary summary at the end of this file and the full rules in [evidence-and-traceability.md](00-framework/evidence-and-traceability.md).
+
+## Framework files
+
+- [Standards register](00-framework/standards-register.md): publisher URL, retrieval date, source type, claims used, and governing templates per standard.
+- [Lifecycle and roles](00-framework/lifecycle-and-roles.md): 12207 process groups mapped to roles and gates.
+- [Evidence and traceability](00-framework/evidence-and-traceability.md): status vocabulary, trace chain, snapshot rule, freeze rule, contradiction handling.
+- [Document control](00-framework/document-control.md): naming, versioning, review, approval, and change log rules.
+
+## Framework folders
+
+- [01-roles/](01-roles/): role guides and the RACI summary. Entry file: `01-roles/README.md`.
+- [02-templates/](02-templates/): fill-in templates for SRS, SAD and related deliverables.
+- [03-prompts/](03-prompts/): prompt phrase library, indexed by role, document, and MCP or skill. Entry files: `03-prompts/README.md`, `03-prompts/by-role.md`, `03-prompts/by-document.md`, `03-prompts/by-mcp-skill.md`.
+- [04-agents-mcp-skills/](04-agents-mcp-skills/): agent orchestration, MCP map, skill map, and verification gates. Entry files: `04-agents-mcp-skills/orchestration.md`, `04-agents-mcp-skills/mcp-map.md`, `04-agents-mcp-skills/skill-map.md`, `04-agents-mcp-skills/verification-gates.md`.
+- [05-projects/locksys/](05-projects/locksys/): the LockSys example project built with this framework. Entry file: `05-projects/locksys/README.md`.
+- [mockup/](mockup/): OpenPencil screen exports and the mockup PDF. Entry file: `mockup/README.md`.
+- [pdf/](pdf/): the team PDF pack and the build script. Entry file: `pdf/README.md`.
+
+## Reading order per role group
+
+### Sponsor and Product Owner
+
+1. [Lifecycle and roles](00-framework/lifecycle-and-roles.md): gates and approval duties.
+2. [Document control](00-framework/document-control.md): approval records and change log rules.
+3. [Standards register](00-framework/standards-register.md): governing standard per document type.
+4. `01-roles/sponsor-product-owner.md` and `01-roles/product-manager.md`: charter, PRD, roadmap, and release scope duties.
+5. [05-projects/locksys/](05-projects/locksys/): LockSys governance, requirements, and release documents.
+
+### Business Analyst
+
+1. [Evidence and traceability](00-framework/evidence-and-traceability.md): status vocabulary and the trace chain `SSSS path -> module file -> requirement ID -> story ID -> test hook`.
+2. [Standards register](00-framework/standards-register.md): 29148 governs requirements; 25010 supplies quality characteristics.
+3. `01-roles/business-analyst.md` and `01-roles/product-manager.md`: SRS, use cases, and priorities.
+4. `02-templates/srs.md`, `02-templates/prd.md`, and `02-templates/traceability-matrix.md`: templates teams fill first.
+5. `03-prompts/by-role.md`: draft, review, and revise phrases for the role.
+
+### System Architect
+
+1. [Standards register](00-framework/standards-register.md): 42010 governs architecture description; 1016-2009 governs formal SDD structure where teams need one.
+2. [Lifecycle and roles](00-framework/lifecycle-and-roles.md): architecture baseline gate and the verification and validation split.
+3. `01-roles/system-architect.md`: SAD, ADR, and data model duties.
+4. `02-templates/sad.md`, `02-templates/adr.md`, and `02-templates/data-model.md`: structure templates.
+5. [05-projects/locksys/](05-projects/locksys/): LockSys architecture and module documents.
+
+### Engineer (frontend, backend, mobile, embedded / IoT, data)
+
+1. [Evidence and traceability](00-framework/evidence-and-traceability.md): snapshot rule, freeze rule, and claim statuses for code facts.
+2. `01-roles/frontend-engineer.md`, `01-roles/backend-engineer.md`, `01-roles/mobile-engineer.md`, `01-roles/embedded-iot-engineer.md`, and `01-roles/data-engineer.md`: pick the guide for the stack in hand.
+3. `02-templates/api-contract.md` and `02-templates/data-model.md`: contract and model shapes.
+4. `03-prompts/by-role.md` and `04-agents-mcp-skills/mcp-map.md`: phrases and MCP triggers for drafting implementation guides.
+5. [05-projects/locksys/](05-projects/locksys/): module implementation guides and SSSS evidence paths.
+
+### QA Engineer
+
+1. [Standards register](00-framework/standards-register.md): the 29119 series governs test documents; 25010 supplies quality characteristics.
+2. [Lifecycle and roles](00-framework/lifecycle-and-roles.md): verification entry and exit gates.
+3. `01-roles/qa-engineer.md`: test strategy, test plans, and defect duties.
+4. `02-templates/test-strategy.md`, `02-templates/test-plan.md`, and `02-templates/problem-report.md`: verification templates.
+5. [Evidence and traceability](00-framework/evidence-and-traceability.md): the test hook segment closes each trace chain.
+
+### Operations (DevOps / SRE, Support / Operations, Delivery Manager)
+
+1. [Lifecycle and roles](00-framework/lifecycle-and-roles.md): transition, operation, and maintenance duties.
+2. `01-roles/devops-sre.md`, `01-roles/support-operations.md`, and `01-roles/delivery-manager.md`: runbook, support, and plan duties.
+3. `02-templates/devops-runbook.md`, `02-templates/release-notes.md`, and `02-templates/handover.md`: operating templates.
+4. [Document control](00-framework/document-control.md): release and handover approval records.
+5. [05-projects/locksys/](05-projects/locksys/): LockSys release, operations, and maintenance documents.
+
+### Technical Writer
+
+1. [Document control](00-framework/document-control.md): naming, versioning, review, approval, and change log rules for the whole set.
+2. [Standards register](00-framework/standards-register.md): 15289 governs document management; 26514 governs user and admin guides.
+3. `01-roles/technical-writer.md`: documentation quality duties.
+4. `02-templates/user-guide.md` and `02-templates/admin-guide.md`: guide templates.
+5. `03-prompts/README.md` and `04-agents-mcp-skills/verification-gates.md`: phrase anatomy and the checks a document passes before teams count the document as done.
+
+## Evidence vocabulary summary
+
+Teams assign one status per factual claim. Full definitions live in [evidence-and-traceability.md](00-framework/evidence-and-traceability.md).
+
+| Status | Short meaning |
+|---|---|
+| Implemented | Teams locate the claim in code or infrastructure artifacts; SSSS source supports this status |
+| Verified | Identifiable evidence supports the claim, such as a source symbol, configuration, or reproducible observation |
+| Tested | A verification result exists and teams cite command, test, report, and result |
+| Approved | An authorized stakeholder accepts the claim with a record |
+| Proposed | Teams design or recommend the claim; ideals specs support this status |
+| Assumption | Teams use the claim provisionally pending confirmation |
+| Unknown | Evidence does not establish the claim |
+| Contradictory | Sources disagree and teams keep both positions until evidence resolves the conflict |
+
+## Trace chain in one line
+
+Teams trace each requirement as `SSSS path -> module file -> requirement ID -> story ID -> test hook`. Teams record the newest SSSS snapshot for current behaviour claims and quote the frozen baseline from `docs/05-projects/locksys/10-maintenance/source-freeze-manifest.md`.
