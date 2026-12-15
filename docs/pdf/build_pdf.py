@@ -30,9 +30,17 @@ SECTIONS = [
     ("Requirements summary (SRS)", "05-projects/locksys/01-requirements/srs.md"),
     ("Delivery roadmap", "05-projects/locksys/02-planning/roadmap.md"),
     ("Known gaps and evidence notes", "05-projects/locksys/10-maintenance/known-gaps.md"),
+    ("End-to-end system design", "05-projects/locksys/11-end-to-end-system-design/README.md"),
+    ("API and device design", "05-projects/locksys/11-end-to-end-system-design/08-api-device-design.md"),
 ]
 
 MOCKUP_DIR = DOCS / "mockup"
+SURFACE_PNGS = [
+    "s1-system-connected.png", "s1-system-offline.png", "s1-system-overdue.png",
+    "w1-office-dashboard.png", "w2-office-lockers.png",
+    "a1-home.png", "a2-rental.png", "a3-wallet.png", "a4-courier-deposit.png",
+    "c1-cli-terminal.png",
+]
 FRAME_PNGS = [
     "m01-dashboard.png", "m02-locker-map.png", "m03-rental-web.png",
     "m04-rental-kiosk.png", "m05-rental-mobile.png", "m06-credential-pin.png",
@@ -123,6 +131,7 @@ def build() -> Path:
     story.append(PageBreak())
 
     specs = frame_specs()
+    all_frames = FRAME_PNGS + SURFACE_PNGS
     for title, src in SECTIONS:
         story.append(Paragraph(title, h1))
         for line in md_lines(DOCS / src):
@@ -132,7 +141,7 @@ def build() -> Path:
         story.append(PageBreak())
 
     story.append(Paragraph("Mockup frames", h1))
-    for i, name in enumerate(FRAME_PNGS, start=1):
+    for i, name in enumerate(all_frames, start=1):
         story.append(Paragraph(f"M{i} — {name}", h1))
         spec = specs.get(i, "")
         if spec:
@@ -162,11 +171,11 @@ def check() -> int:
     pages = len(reader.pages)
     text = "\n".join((p.extract_text() or "") for p in reader.pages)
     headings_ok = "LockSys" in text and "Mockup frames" in text and "Contents" in text
-    found = sum(1 for n in FRAME_PNGS if (MOCKUP_DIR / n).exists())
+    found = sum(1 for n in FRAME_PNGS + SURFACE_PNGS if (MOCKUP_DIR / n).exists())
     print(f"pages={pages}")
     print(f"headings={'PASS' if headings_ok else 'FAIL'}")
     print(f"images={found}")
-    ok = pages > 0 and headings_ok and found == 12
+    ok = pages > 0 and headings_ok and found == len(FRAME_PNGS + SURFACE_PNGS)
     print("PASS" if ok else "FAIL")
     return 0 if ok else 1
 

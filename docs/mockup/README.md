@@ -55,3 +55,28 @@ Merged vector pack: `locksys-mockup.pdf` (12 pages, one per frame). Per-frame PD
 - 2026-12-15: `get_page_tree` (MCP toolset, headless) on all 12 `.fig` files returned one root frame each with the exact name and pixel size in the inventory table.
 - 2026-12-15: PNG exports measured at the mandated sizes (file headers checked per frame).
 - Visual spot checks: M1, M5, M9, M10 inspected as rendered images after the build. M9 and M10 layout overflow found in the first native pass and fixed in the builder (fill widths, grid rows), then re-exported at exact size.
+
+## Surface frames (end-to-end design, 2026-12-15)
+
+The end-to-end system design in `docs/05-projects/locksys/11-end-to-end-system-design/` adds ten native OpenPencil frames through `source/build_surface_mockups.py` (same CLI pipeline: eval clear, `tool call render` JSX, export by node, pypdf merge into `locksys-system-design.pdf`, 10 pages). Design inputs: Fluent 2 for the web office, Material Design 3 for both mobile apps, terminal conventions for the CLI. Theme stand-in: the LockSys seed blue #1E40AF from design-tokens.md plays the Fluent brand background and the M3 primary role in exports; generated theme files do not exist yet (02-design-systems.md OD-02/OD-03), so generated-theme values stay Assumptions.
+
+| Frame | Document (source/) | PNG | Size | Spec source |
+|---|---|---|---|---|
+| S1 connected | s1-system-connected.fig | s1-system-connected.png | 1440 x 900 | 09 Section 7 (boxes, arrows, callouts N1 to N4) |
+| S1 offline | s1-system-offline.fig | s1-system-offline.png | 1440 x 900 | 09 Section 7.4 state 2 |
+| S1 overdue | s1-system-overdue.fig | s1-system-overdue.png | 1440 x 900 | 09 Section 7.4 state 3 |
+| W1 Fluent dashboard | w1-office-dashboard.fig | w1-office-dashboard.png | 1440 x 900 | 03-web-office-design.md |
+| W2 Fluent lockers | w2-office-lockers.fig | w2-office-lockers.png | 1440 x 900 | 03-web-office-design.md |
+| A1 App home | a1-home.fig | a1-home.png | 390 x 844 | 04-mobile-customer-app-design.md |
+| A2 App rental | a2-rental.fig | a2-rental.png | 390 x 844 | 04-mobile-customer-app-design.md |
+| A3 App wallet | a3-wallet.fig | a3-wallet.png | 390 x 844 | 04-mobile-customer-app-design.md |
+| A4 Courier deposit | a4-courier-deposit.fig | a4-courier-deposit.png | 430 x 900 | 05-mobile-courier-app-design.md |
+| C1 CLI terminal | c1-cli-terminal.fig | c1-cli-terminal.png | 1200 x 760 | 07-cli-design.md Section 9 |
+
+Verification 2026-12-15: `get_page_tree` (MCP toolset, headless) on all 10 surface `.fig` files returned one root frame each at the exact size above. Visual checks: S1 connected (module chips fixed after grid collapse in the first pass), M9/M10-class overflow checks on W1 (bar widths reduced), A1, and C1 inspected as rendered images.
+
+Rebuild surface frames:
+
+```bash
+/tmp/opencode/pdfvenv/bin/python docs/mockup/source/build_surface_mockups.py
+```

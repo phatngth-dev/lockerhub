@@ -22,10 +22,10 @@ python3 -m venv /tmp/opencode/pdfvenv
 /tmp/opencode/pdfvenv/bin/python docs/pdf/build_pdf.py --check
 ```
 
-Expected output ends with PASS when all conditions hold: page count above zero, headings LockSys / Contents / Mockup frames present in extracted text, and `images=12` (one PNG per mandatory mockup frame M1 to M12).
+Expected output ends with PASS when all conditions hold: page count above zero, headings LockSys / Contents / Mockup frames present in extracted text, and `images=22` (12 generic M frames plus 10 surface frames).
 
 ## Current state note
 
-The 2026-12-15 build produced 49 pages with headings PASS and images=12. Mockup frames M1 to M12 render natively in OpenPencil through the headless CLI (`docs/mockup/source/build_mockups.py`); each mockup page in this pack embeds the exported PNG and its frame specification from `05-projects/locksys/04-design/screens-reference.md`.
+The 2026-12-15 build produced 71 pages with headings PASS and images=22. Mockup frames M1 to M12 (generic set) and S1/W/A/C surface frames (end-to-end set) render natively in OpenPencil through the headless CLI (`docs/mockup/source/build_mockups.py` and `build_surface_mockups.py`); each mockup page embeds the exported PNG.
 
 Sources are fixed in the `SECTIONS` list inside `build_pdf.py`. A missing source file fails the build on purpose.
