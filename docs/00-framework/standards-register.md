@@ -37,6 +37,6 @@ Teams apply one governing standard per document type:
 
 Teams record the governing standard and register row in each framework document.
 
-## Reconciliation with ideals `references.md`
+## Reconciliation with frozen archive `references.md`
 
-The ideals v2 `references.md` file already names 15289 for documentation and information items, the 29119 series for test documentation, and 26514:2022 for user guide structure. The register keeps all three entries, confirms each entry against the publisher page listed in the table, and applies the overlap rules in this file where the scope of two standards touches one template.
+The frozen archive v2 `references.md` file already names 15289 for documentation and information items, the 29119 series for test documentation, and 26514:2022 for user guide structure. The register keeps all three entries, confirms each entry against the publisher page listed in the table, and applies the overlap rules in this file where the scope of two standards touches one template.

@@ -63,7 +63,7 @@ Statuses describe distinct evidence dimensions. A plan may count as Verified to 
 
 - Writers preserve FR, NFR, ADR, epic, story, module, and sprint status identifiers. Writers do not renumber or regenerate BMAD records.
 - Writers keep three separate catalogs: business verticals, platform modules, and vertical slices.
-- Writers use LockSys for the product name and ReSys.AnyLockv2 only for the frozen v2 documentation home.
+- Writers use LockSys for the product name and frozen locker archivev2 only for the frozen v2 documentation home.
 - Writers use ready-for-dev only as a planning handoff status. The status means neither implemented, tested, nor released.
 - Writers use DOC-GAP numbers only for local documentation gaps. DOC-GAP IDs never replace product requirement, story, or decision IDs.
 - Writers define terms once in the [glossary](glossary.md) and reuse the same names in module files.

@@ -7,7 +7,7 @@ reviewers:
   - A0-documentation-architect
 source_baseline:
   repository_commit: 1204dff61e24c121c58a6cc7d8806a7cbd0a57be
-  constitution: ideals/ReSys.AnyLock/bmad-output/project-context.md
+  constitution: BMAD project context (frozen archive)
   decision_log: docs/05-projects/locksys/00-governance/decision-log.md
 evidence_status: verified
 standards:
@@ -29,9 +29,9 @@ The analyst assigns two meanings in one cell where the sources require both mean
 
 ## Claimed product stack
 
-| Layer | Claimed in PROJECT_CONTEXT or ideals | Tracked-repo evidence | Host toolchain | Status |
+| Layer | Claimed in PROJECT_CONTEXT or frozen archive | Tracked-repo evidence | Host toolchain | Status |
 |---|---|---|---|---|
-| Runtime | .NET 8 and C# 12 in PROJECT_CONTEXT Section 2 and in the [constitution](../../ideals/ReSys.AnyLock/bmad-output/project-context.md) Core Constraints | None in the tracked set. Old archive trees target net8.0 (hub lineage) and net6.0 (rental lineage); paths live in the freeze manifest | dotnet 11.0.100 | Proposed historical target, baseline expired 2026-11-10 (MCP-verified), Unknown implementation |
+| Runtime | .NET 8 and C# 12 in PROJECT_CONTEXT Section 2 and in the constitution Core Constraints | None in the tracked set. Old archive trees target net8.0 (hub lineage) and net6.0 (rental lineage); paths live in the freeze manifest | dotnet 11.0.100 | Proposed historical target, baseline expired 2026-11-10 (MCP-verified), Unknown implementation |
 | Backend | Modular monolith with vertical slices and CQRS in PROJECT_CONTEXT Section 2 and in the constitution | None as code. Writers record architecture intent in Markdown under `docs/05-projects/locksys/03-architecture/` and `modules/` | dotnet 11.0.100 | Proposed target and Unknown implementation |
 | Database | PostgreSQL 16 with Row-Level Security in PROJECT_CONTEXT Section 2 and in the constitution. TimescaleDB appears in the same stack lists | None. No migration, schema file, database config, or connection string appears in the tracked set | None recorded | Proposed target and Unknown implementation |
 | Messaging | MQTT 5, MQTT 5.0, and RabbitMQ in PROJECT_CONTEXT Section 2 and in the constitution | None. No broker config, topic definition, client code, or message contract file appears in the tracked set | None recorded | Proposed target and Unknown implementation |

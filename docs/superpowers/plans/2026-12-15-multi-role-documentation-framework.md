@@ -4,7 +4,7 @@
 
 **Goal:** Build a reusable multi-role project documentation framework in `docs/`, instantiate it as a full-replacement LockSys documentation set, then produce OpenPencil mockups and a team PDF pack.
 
-**Architecture:** Phase 0 freezes and inventories the SSSS and ideals sources. Phases 1 to 2 build the framework (standards, roles, templates, prompt phrases, orchestration). Phase 3 restates LockSys content per module with source traces. Phase 4 renders 12 mockup frames in OpenPencil. Phase 5 builds the PDF from markdown plus mockup images through one committed script. Phase 6 runs automated gates for links, phrase counts, requirement ID coverage, and prose quality.
+**Architecture:** Phase 0 freezes and inventories the legacy code archive and frozen archive sources. Phases 1 to 2 build the framework (standards, roles, templates, prompt phrases, orchestration). Phase 3 restates LockSys content per module with source traces. Phase 4 renders 12 mockup frames in OpenPencil. Phase 5 builds the PDF from markdown plus mockup images through one committed script. Phase 6 runs automated gates for links, phrase counts, requirement ID coverage, and prose quality.
 
 **Tech Stack:** Markdown, Python 3 with an isolated venv for the PDF script, OpenPencil MCP (`render`, `export_image`, `export_pdf`), Context7 MCP for library facts, Firecrawl CLI and developer search for standards and upstream facts, subagents `explore` and `general`.
 
@@ -12,10 +12,10 @@
 
 ## Global Constraints
 
-- Evidence statuses only: Implemented, Verified, Tested, Approved, Proposed, Assumption, Unknown, Contradictory. SSSS code supports Implemented. Ideals specs support Proposed.
-- `ideals/` and `SSSS/` stay read-only. All new work lands in `docs/`.
+- Evidence statuses only: Implemented, Verified, Tested, Approved, Proposed, Assumption, Unknown, Contradictory. legacy code archive code supports Implemented. Frozen archive specs support Proposed.
+- the frozen archives stay read-only. All new work lands in `docs/`.
 - Exclude `Leave/`, `.vs/`, `bin/`, `obj/`, and `.git/` from every recon and evidence pass.
-- SSSS snapshot rule: each dated snapshot counts as Implemented at its date with its path recorded. Current-behaviour claims need the newest snapshot per lineage, else Unknown.
+- legacy code archive snapshot rule: each dated snapshot counts as Implemented at its date with its path recorded. Current-behaviour claims need the newest snapshot per lineage, else Unknown.
 - Standards rule: clause numbers only from a cited official publisher page. Official scope pages, tables of contents, and previews are permitted sources. Secondary summaries get flagged secondary in the register.
 - Library and framework facts go through Context7 in the same session before writing. Standard and market facts go through Firecrawl.
 - Prompt canonical rule: `docs/03-prompts/by-role.md` holds the one full copy of each phrase. Index files link by ID and never duplicate block text. Unique phrase count target: 60 to 75. Minimums hold at the same time: 3 or more per role, 1 or more draft phrase per template.
@@ -28,8 +28,8 @@
 
 ## Review Focus
 
-- A restated requirement with no source trace, or an invented requirement ID, looks complete and misleads builders. Expect: every restated item names an ideals path, an SSSS path, or Assumption. Pinned by Task 15 ID coverage and trace checks.
-- An old SSSS snapshot presented as current behaviour. Expect: dated snapshot labels, newest-per-lineage rule for current claims. Pinned by Task 1 manifest fields and Task 12 spot checks.
+- A restated requirement with no source trace, or an invented requirement ID, looks complete and misleads builders. Expect: every restated item names a frozen archive path, a legacy code archive path, or Assumption. Pinned by Task 15 ID coverage and trace checks.
+- An old legacy code archive snapshot presented as current behaviour. Expect: dated snapshot labels, newest-per-lineage rule for current claims. Pinned by Task 1 manifest fields and Task 12 spot checks.
 - A standards clause number sourced from memory or a secondary summary presented as official. Expect: official cited page or no clause number. Pinned by Task 2 register source-type column and Task 15 citation check.
 - Prompt blocks copied into index files and drifting apart. Expect: one canonical copy, indexes carry IDs only. Pinned by Task 6 duplicate check.
 - A PDF that builds but drops mockup images or headings, or a mockup frame exported blank. Expect: page, heading, and image-count checks print PASS lines. Pinned by Task 14 `--check` output and Task 13 non-blank PNG checks.
@@ -44,17 +44,17 @@
 - Create: `docs/05-projects/locksys/10-maintenance/contradiction-log.md`
 
 **Interfaces:**
-- Consumes: SSSS trees `June-15-2025/locker-hub-apis/`, `June-29th-2024/lockerrental/`, `Mar-24-2025/api-server-locker-hub/`, `June-15-2025/locker-rental-apis/`; ideals `docs/ways-of-work/plan/locksys-platform/`, `projects/ReSys.AnyLockv2/docs/`, `bmad-output/`, `spe.md`, `specv2.md`.
-- Produces: manifest tables with columns `path | size | modified | sha256 (key specs only) | lineage/date | status`. Requirement inventory table columns: `requirement ID | module | ideals source path | story ID if any`. Contradiction log with columns `ID | topic | position A + path | position B + path | resolution evidence needed`. Later tasks read these three files and never re-derive scope.
+- Consumes: legacy code archive trees `June-15-2025/locker-hub-apis/`, `June-29th-2024/lockerrental/`, `Mar-24-2025/api-server-locker-hub/`, `June-15-2025/locker-rental-apis/`; frozen archive `docs/ways-of-work/plan/locksys-platform/`, `projects/frozen locker archivev2/docs/`, `bmad-output/`, `spe.md`, `specv2.md`.
+- Produces: manifest tables with columns `path | size | modified | sha256 (key specs only) | lineage/date | status`. Requirement inventory table columns: `requirement ID | module | frozen archive source path | story ID if any`. Contradiction log with columns `ID | topic | position A + path | position B + path | resolution evidence needed`. Later tasks read these three files and never re-derive scope.
 
-- [ ] **Step 1: Inventory SSSS locker trees with explore subagents**
+- [ ] **Step 1: Inventory legacy code archive locker trees with explore subagents**
 Run one explore agent per primary tree. Prompt per agent: list controllers, entities, and data classes with paths; exclude `.git`, `bin`, `obj`, `.vs`. Record lineage date from the folder name.
 
-- [ ] **Step 2: Inventory ideals sources per module**
+- [ ] **Step 2: Inventory frozen archive sources per module**
 Run explore agents per module group (tenants/facilities/assignment/credentials/rentals; parcels/assets/evidence/keys; billing/maintenance/notifications/identity/integrations/pricing). Collect requirement IDs (FR numbers, story numbers like 1.1, epic numbers) with source paths.
 
 - [ ] **Step 3: Write the three files**
-Freeze manifest first with hashes: `sha256sum ideals/ReSys.AnyLock/specv2.md ideals/ReSys.AnyLock/bmad-output/prd.md ideals/ReSys.AnyLock/bmad-output/architecture.md` and record output. Requirement inventory lists every ID found. Contradiction log seeds entries where generations disagree under the spec Section 10 precedence table.
+Freeze manifest first with hashes: `sha256sum specv2 (frozen archive) BMAD prd (frozen archive) BMAD architecture (frozen archive)` and record output. Requirement inventory lists every ID found. Contradiction log seeds entries where generations disagree under the spec Section 10 precedence table.
 
 - [ ] **Step 4: Verify**
 Run: `wc -l docs/05-projects/locksys/10-maintenance/*.md && grep -c sha256 docs/05-projects/locksys/10-maintenance/source-freeze-manifest.md`
@@ -71,13 +71,13 @@ Expected: three files exist, manifest lists at least the three hashed key specs,
 
 **Interfaces:**
 - Consumes: Task 1 manifest for trace examples; Firecrawl CLI for publisher pages; Context7 not needed here.
-- Produces: standards register columns `standard | publisher URL | retrieved YYYY-MM-DD | source type | claims used | governing templates`. Evidence vocabulary table reused by every later document. Trace chain format: `SSSS path -> module file -> requirement ID -> story ID -> test hook`.
+- Produces: standards register columns `standard | publisher URL | retrieved YYYY-MM-DD | source type | claims used | governing templates`. Evidence vocabulary table reused by every later document. Trace chain format: `legacy code archive path -> module file -> requirement ID -> story ID -> test hook`.
 
 - [ ] **Step 1: Research the 13 standards**
 For each standard in spec Section 5, run `firecrawl scrape <publisher page>` or `firecrawl search "<standard> official scope"`. Record URL, date, and source type (official scope, official contents/preview, secondary flagged). No clause numbers from memory.
 
 - [ ] **Step 2: Write `standards-register.md`**
-One row per standard, claims column limited to what the retrieved page states. Note the 29119/26514/15289 reconciliation with ideals `references.md`.
+One row per standard, claims column limited to what the retrieved page states. Note the 29119/26514/15289 reconciliation with frozen archive `references.md`.
 
 - [ ] **Step 3: Write the other three framework files plus `docs/README.md`**
 `lifecycle-and-roles.md`: 12207 process groups mapped to roles and gates. `evidence-and-traceability.md`: status vocabulary, snapshot rule, trace chain, contradiction handling. `document-control.md`: naming, versioning, review, approval, change log rules from 15289. `docs/README.md`: reading order per role group, links into every folder, evidence vocabulary summary.
@@ -112,7 +112,7 @@ Expected: 19 files total, each sampled guide has all six headings.
 
 **Interfaces:**
 - Consumes: Task 2 register (governing standard per template) and Task 3 RACI (owner role per template).
-- Produces: each template starts with front matter lines `Governing standard:`, `Owner role:`, `Reviewers:` and a status vocabulary reminder. `traceability-matrix.md` defines columns `requirement ID | module | SSSS evidence | ideals source | story | test hook | status`.
+- Produces: each template starts with front matter lines `Governing standard:`, `Owner role:`, `Reviewers:` and a status vocabulary reminder. `traceability-matrix.md` defines columns `requirement ID | module | legacy code archive evidence | frozen archive source | story | test hook | status`.
 
 - [ ] **Step 1: Write templates in batches of 5**
 General subagents per batch. Test-plan and test-strategy follow 29119 structures from the register claims. User-guide and admin-guide follow 26514. SRS follows 29148. SAD references 42010 views and ADR links.
@@ -174,11 +174,11 @@ Expected: 8 gate rows present.
 - Create: `docs/05-projects/locksys/02-planning/` (roadmap.md, epics.md, release-plan.md, risk-register.md)
 
 **Interfaces:**
-- Consumes: Task 1 requirement inventory and contradiction log, Task 4 templates (srs, prd, risk-register, traceability-matrix), ideals v2 governance and BMAD product-brief/prd/epics as restatement sources.
-- Produces: SRS with every inventory FR and NFR ID restated in tables grouped by module, columns `ID | statement | source ideals path | SSSS evidence | status`. Traceability matrix rows link SSSS path to module file to requirement ID to story ID to test hook. Glossary terms feed Task 9 module files unchanged.
+- Consumes: Task 1 requirement inventory and contradiction log, Task 4 templates (srs, prd, risk-register, traceability-matrix), frozen archive v2 governance and BMAD product-brief/prd/epics as restatement sources.
+- Produces: SRS with every inventory FR and NFR ID restated in tables grouped by module, columns `ID | statement | source frozen archive path | legacy code archive evidence | status`. Traceability matrix rows link legacy code archive path to module file to requirement ID to story ID to test hook. Glossary terms feed Task 9 module files unchanged.
 
 - [ ] **Step 1: Restate governance documents**
-Charter and glossary from ideals v2 `00-governance/` plus BMAD context, restated in full with source traces. Decision log carries spec Section 16 decisions.
+Charter and glossary from frozen archive v2 `00-governance/` plus BMAD context, restated in full with source traces. Decision log carries spec Section 16 decisions.
 
 - [ ] **Step 2: Restate SRS, PRD, and use cases**
 Work from the Task 1 inventory. No ID dropped: anything not restated goes to the contradiction log with a reason in the same task.
@@ -197,18 +197,18 @@ Expected: restated FR count printed for Task 15 comparison, traceability rows pr
 - Create: `docs/05-projects/locksys/05-development/` (api-contracts.md, module-guides.md)
 
 **Interfaces:**
-- Consumes: Task 7 SRS, ideals BMAD `architecture.md`, v2 `03-architecture/architecture-description.md` and `adr-index.md`, SSSS controllers from Task 1 manifest for API surface evidence.
-- Produces: SAD sections per 42010 from register claims (context, container, component views as tables and lists), ADR files linked from `adr-index.md`, data model tables with retention rules, API contract tables with endpoint, method, auth, and SSSS controller path where code exists.
+- Consumes: Task 7 SRS, frozen archive BMAD `architecture.md`, v2 `03-architecture/architecture-description.md` and `adr-index.md`, legacy code archive controllers from Task 1 manifest for API surface evidence.
+- Produces: SAD sections per 42010 from register claims (context, container, component views as tables and lists), ADR files linked from `adr-index.md`, data model tables with retention rules, API contract tables with endpoint, method, auth, and legacy code archive controller path where code exists.
 
 - [ ] **Step 1: Restate SAD and ADRs**
-Use the v2 architecture description as the spine, restated in full. ADRs restated with source traces; new ADR slots created where SSSS code contradicts BMAD architecture, marked Contradictory.
+Use the v2 architecture description as the spine, restated in full. ADRs restated with source traces; new ADR slots created where legacy code archive code contradicts BMAD architecture, marked Contradictory.
 
 - [ ] **Step 2: Write data model and API contracts**
-Data model from SSSS entities where present, labelled Implemented with paths; planned tables from ideals labelled Proposed. API contracts list every controller route found in Task 1 trees.
+Data model from legacy code archive entities where present, labelled Implemented with paths; planned tables from frozen archive labelled Proposed. API contracts list every controller route found in Task 1 trees.
 
 - [ ] **Step 3: Verify**
 Run: `grep -c "ADR-" docs/05-projects/locksys/03-architecture/adr-index.md; grep -c "controller" docs/05-projects/locksys/03-architecture/sad.md docs/05-projects/locksys/05-development/api-contracts.md`
-Expected: ADR index non-empty, SAD and API files reference SSSS controllers by path.
+Expected: ADR index non-empty, SAD and API files reference legacy code archive controllers by path.
 
 ### Task 9: LockSys module files, batch A (spec Phase 3, part 3)
 
@@ -221,10 +221,10 @@ Expected: ADR index non-empty, SAD and API files reference SSSS controllers by p
 
 **Interfaces:**
 - Consumes: Task 1 inventory rows for these modules, Task 7 glossary and SRS IDs, locksys-platform module plans for these five.
-- Produces: each module file with fixed headings: `Purpose`, `Actors`, `Restated requirements`, `Use cases`, `Acceptance criteria`, `SSSS evidence`, `Ideals sources`, `Contradictions and open questions`, `Test hooks`. Requirement IDs match Task 7 SRS exactly.
+- Produces: each module file with fixed headings: `Purpose`, `Actors`, `Restated requirements`, `Use cases`, `Acceptance criteria`, `legacy code archive evidence`, `Frozen archive sources`, `Contradictions and open questions`, `Test hooks`. Requirement IDs match Task 7 SRS exactly.
 
 - [ ] **Step 1: Restate the five module files**
-One general subagent per module, in parallel. Restatement from module plans, BMAD stories for the module epic, and v2 FRs. SSSS evidence from Task 1 per snapshot rule.
+One general subagent per module, in parallel. Restatement from module plans, BMAD stories for the module epic, and v2 FRs. legacy code archive evidence from Task 1 per snapshot rule.
 
 - [ ] **Step 2: Verify**
 Run: `ls docs/05-projects/locksys/modules/ | wc -l; grep -l "Test hooks" docs/05-projects/locksys/modules/*.md | wc -l`
@@ -288,7 +288,7 @@ Expected: 15 module files, README status table has a row per module.
 UX flows from BMAD experience material. Test strategy restated from locksys-platform test strategies, consolidated per module group.
 
 - [ ] **Step 2: Restate release, operations, user, and maintenance documents**
-Runbook includes SSSS-known operational paths where code evidences them, labelled by snapshot.
+Runbook includes legacy code archive-known operational paths where code evidences them, labelled by snapshot.
 
 - [ ] **Step 3: Verify**
 Run: `grep -c "M1[0-2]\|M[1-9]" docs/05-projects/locksys/04-design/screens-reference.md; ls docs/05-projects/locksys/10-maintenance/`
@@ -303,7 +303,7 @@ Expected: screens-reference covers M1 to M12, maintenance folder holds manifest,
 - Create: `docs/mockup/source/` exports where the tool supports file export
 
 **Interfaces:**
-- Consumes: Task 12 screens-reference and design-tokens, spec Section 11 frame definitions, ideals `bmad-output/DESIGN.md` tokens.
+- Consumes: Task 12 screens-reference and design-tokens, spec Section 11 frame definitions, frozen archive `bmad-output/DESIGN.md` tokens.
 - Produces: 12 top-level frames in the OpenPencil document, one PNG export per frame at the Global Constraints paths, one frames-mode vector PDF, README recording document name and ID, page names, export dates, and the canonical-export note when source file export is unavailable.
 
 - [ ] **Step 1: Locate or create the document**
@@ -357,7 +357,7 @@ Exact venv, install, build, and check commands with the pinned reportlab version
 - Produces: `check_docs.py` CLI `python3 docs/tools/check_docs.py` printing one PASS or FAIL line per gate (G-LINK, G-PHRASE, G-ID-COVER, G-STANDARDS, G-TRACE sample) and exiting non-zero on any FAIL. G-PROSE and G-MOCKUP and G-PDF close through their recorded outputs (stop-slop pass note appended to this plan file, Task 13 PNG check, Task 14 `--check`).
 
 - [ ] **Step 1: Implement `check_docs.py`**
-G-LINK: every relative markdown link under `docs/` resolves to an existing file. G-PHRASE: canonical count 60 to 75, index counts equal canonical count, no phrase block text in index files. G-ID-COVER: every ID in Task 1 requirement inventory appears in SRS or module files, or in the contradiction log. G-STANDARDS: register has 13 rows with URL and date, no standard cited without a register row. G-TRACE: sample 10 traceability rows end to end (SSSS path exists, requirement ID exists, test hook exists).
+G-LINK: every relative markdown link under `docs/` resolves to an existing file. G-PHRASE: canonical count 60 to 75, index counts equal canonical count, no phrase block text in index files. G-ID-COVER: every ID in Task 1 requirement inventory appears in SRS or module files, or in the contradiction log. G-STANDARDS: register has 13 rows with URL and date, no standard cited without a register row. G-TRACE: sample 10 traceability rows end to end (legacy code archive path exists, requirement ID exists, test hook exists).
 
 - [ ] **Step 2: Run the gates and fix every FAIL**
 Run: `python3 docs/tools/check_docs.py`
@@ -380,7 +380,7 @@ Type consistency: phrase ID format, role codes, frame IDs M1 to M12, PNG file na
 
 Review Focus coverage: trace failures pinned in Task 15 G-ID-COVER and G-TRACE. Snapshot misuse pinned in Task 1 fields and Task 12 labelling. Standards misuse pinned in Task 2 source-type column and Task 15 G-STANDARDS. Phrase duplication pinned in Task 5 Step 4 and Task 15 G-PHRASE. Blank mockups and image-dropping PDFs pinned in Task 13 Step 5 and Task 14 `--check`.
 
-Commit steps from the standard template are omitted deliberately. The root is not a git repository and creating one would sweep in the 81,000-file SSSS archive. Each task ends at its verification step instead, per Global Constraints.
+Commit steps from the standard template are omitted deliberately. The root is not a git repository and creating one would sweep in the 81,000-file legacy code archive archive. Each task ends at its verification step instead, per Global Constraints.
 
 ## Verification record
 
@@ -413,12 +413,12 @@ Stop-slop pass (2026-12-15): grep sweep for em dashes and slop phrases across `d
 
 Blocked item: Task 13 mockups. The OpenPencil MCP returned "app is not connected" on 2026-12-15. The desktop app must start with a document open. After that: export frames M1 to M12 to `docs/mockup/`, rerun `build_pdf.py` and `--check` until images=12, then rerun `check_docs.py` until G-MOCKUP passes. The PDF currently embeds frame specifications with pending-export notes instead of images.
 
-Commits: spec+plan initial, Phase 0 freeze, framework, LockSys platform+modules, final phase (Task 12 folders, checker, PDF pack, this record). Skills artifacts (`.superpowers/`, `.firecrawl/`, source archives `SSSS/` and `ideals/`) stay out of git by `.gitignore`.
+Commits: spec+plan initial, Phase 0 freeze, framework, LockSys platform+modules, final phase (Task 12 folders, checker, PDF pack, this record). Skills artifacts (`.superpowers/`, `.firecrawl/`, source archives `legacy code trees` and `frozen archive`) stay out of git by `.gitignore`.
 
 Correction (2026-12-15, final review): the checker G-PDF gate originally passed on PDF file size alone while mockup images were missing. The gate now also requires all 12 mockup PNGs, so G-PDF reads FAIL until Task 13 exports land. The earlier "G-PDF: PASS (size=113135)" line in the record above is superseded by this correction. Same review round: `docs/README.md` gained reading-order sections for UX Researcher, UI Designer, Security Engineer, and Compliance/Privacy, backticked file paths in the reading order became links, two present-tense mockup claims were reworded to pending status, and the 15288/15289 register rows now carry "(edition mismatch disclosed)" source labels.
 
-Correction 2 (2026-12-15, owner direction: CLI instead of desktop, MCP tools for verify and create): Task 13 completed headlessly. Frames M1 to M12 render as native OpenPencil JSX through `openpencil tool call render` on per-screen `.fig` files (seed cleared via `openpencil eval`), exported by node to PNG and PDF, merged into a 12-page `locksys-mockup.pdf`. The earlier HTML-import scaffold was discarded and removed. Verification ran through the MCP toolset headlessly (`get_page_tree` depth 1 on all 12 files: one root frame each at exact mandated size) plus visual spot checks of M1, M5, M9, and M10; M9/M10 overflow found and fixed. Design inputs are the in-set design-tokens.md and screens-reference.md; ideals stays frozen provenance in trace tables. Standards audit in the same round added the missing LockSys security plan (ISO/IEC 27001 structure), SRS section 8A data summary (29148 template), test-plan sections 6 to 12 (29119 template), and runbook sections 1A to 1C (quick map, build/deployment, monitoring). G-MOCKUP and G-PDF now pass on the rebuilt pack; see the rerun output recorded at commit time in the session log.
+Correction 2 (2026-12-15, owner direction: CLI instead of desktop, MCP tools for verify and create): Task 13 completed headlessly. Frames M1 to M12 render as native OpenPencil JSX through `openpencil tool call render` on per-screen `.fig` files (seed cleared via `openpencil eval`), exported by node to PNG and PDF, merged into a 12-page `locksys-mockup.pdf`. The earlier HTML-import scaffold was discarded and removed. Verification ran through the MCP toolset headlessly (`get_page_tree` depth 1 on all 12 files: one root frame each at exact mandated size) plus visual spot checks of M1, M5, M9, and M10; M9/M10 overflow found and fixed. Design inputs are the in-set design-tokens.md and screens-reference.md; frozen archive stays frozen provenance in trace tables. Standards audit in the same round added the missing LockSys security plan (ISO/IEC 27001 structure), SRS section 8A data summary (29148 template), test-plan sections 6 to 12 (29119 template), and runbook sections 1A to 1C (quick map, build/deployment, monitoring). G-MOCKUP and G-PDF now pass on the rebuilt pack; see the rerun output recorded at commit time in the session log.
 
 Correction 3 (2026-12-15, goal 2 complete): end-to-end system design landed in docs/05-projects/locksys/11-end-to-end-system-design/ (01 discovery by BA+Domain Expert, 02 Fluent/M3 design systems, 03 web office, 04 customer app, 05 courier app, 06 kiosk, 07 CLI, 08 API+device, 09 e2e architecture with Frame S1 spec, 10 surface security, 11 verification design, README index). Ten new native OpenPencil frames (S1 connected/offline/overdue, W1/W2 Fluent, A1-A4 Material 3, C1 terminal) built via build_surface_mockups.py and verified with get_page_tree on all 10 files. Communication PDF rebuilt: 71 pages, images=22, --check PASS. Gate checker: all PASS (G-PROSE manual pass recorded earlier).
 
-Correction 4 (2026-12-15, goal 2 anchor addendum): owner directed ideals/ReSys.AnyLock as sample anchor for the end-to-end design. 12-ideals-anchor-map.md anchors every ideals source forward (91/91 story IDs inside the 11- folder by script extraction, EXPERIENCE journeys/screens, DESIGN components, specv2 agents/gates, epic personas). Reconciliations AG-01 (Navigation token row), AG-02 (Journey E IT asset checkout), AG-05 (persona alias table), AG-06 (specv2 A0-A19 alias appendix in skill-map), AG-07 (Security/Operations gate mapping notes), AG-08 (WCAG 2.1 vs 2.2 contradiction C-71 plus verification reconciliation) patched and marked pending reviewer rerun. AG-03 closed by the map itself. AG-04 planning-only disposition stands.
+Correction 4 (2026-12-15, goal 2 anchor addendum): owner directed frozen archive: frozen locker archive as sample anchor for the end-to-end design. 12-ideals-anchor-map.md anchors every frozen archive source forward (91/91 story IDs inside the 11- folder by script extraction, EXPERIENCE journeys/screens, DESIGN components, specv2 agents/gates, epic personas). Reconciliations AG-01 (Navigation token row), AG-02 (Journey E IT asset checkout), AG-05 (persona alias table), AG-06 (specv2 A0-A19 alias appendix in skill-map), AG-07 (Security/Operations gate mapping notes), AG-08 (WCAG 2.1 vs 2.2 contradiction C-71 plus verification reconciliation) patched and marked pending reviewer rerun. AG-03 closed by the map itself. AG-04 planning-only disposition stands.

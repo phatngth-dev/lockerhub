@@ -22,7 +22,7 @@ Writers append entries here and never rewrite or delete past entries. Writers su
 
 ### 2026-12-15: LockSys full platform as the example project
 - Decision: Writers instantiate the framework as the full LockSys smart-locker platform with all 15 modules. Writers rejected a LockerHub-core-only scope and a framework-only scope.
-- Rationale: The owner picked the full platform so the example set covers the complete ideals catalog. Design spec Sections 1, 2, and 10 state the scope.
+- Rationale: The owner picked the full platform so the example set covers the complete frozen archive catalog. Design spec Sections 1, 2, and 10 state the scope.
 - Made by: project owner, recorded in design spec Section 16.
 - Supersedes: none.
 - Status: Approved (recorded in the design spec).
@@ -35,14 +35,14 @@ Writers append entries here and never rewrite or delete past entries. Writers su
 - Status: Approved (recorded in the design spec).
 
 ### 2026-12-15: Full replacement LockSys documents
-- Decision: Writers restate complete requirement, design, and test content in `docs/05-projects/locksys/` and freeze `ideals/` as the archive source. Writers rejected synthesis plus citations and link-and-index only.
-- Rationale: The owner picked full replacement so readers get the substance without opening `ideals/`, with drift controlled by the freeze manifest, per-item source traces, and the contradiction log. Design spec Sections 2, 3, 10, 13, and 14 record the decision and the drift risk.
+- Decision: Writers restate complete requirement, design, and test content in `docs/05-projects/locksys/` and freeze `frozen archive` as the archive source. Writers rejected synthesis plus citations and link-and-index only.
+- Rationale: The owner picked full replacement so readers get the substance without opening `frozen archive`, with drift controlled by the freeze manifest, per-item source traces, and the contradiction log. Design spec Sections 2, 3, 10, 13, and 14 record the decision and the drift risk.
 - Made by: project owner, recorded in design spec Section 16.
 - Supersedes: none.
 - Status: Approved (recorded in the design spec).
 
 ### 2026-12-15: Builder check settlements
-- Decision: The builder check settled seven calls and wrote them into design spec Sections 3, 5, 8, 10, and 11: the SSSS snapshot rule, the ideals precedence table, the standards source rules, canonical prompt copy and counting, the 12-frame mockup inventory, reconciliation of the standards list with the ideals references file, and OpenPencil source handling.
+- Decision: The builder check settled seven calls and wrote them into design spec Sections 3, 5, 8, 10, and 11: the legacy code archive snapshot rule, the frozen archive precedence table, the standards source rules, canonical prompt copy and counting, the 12-frame mockup inventory, reconciliation of the standards list with the frozen archive references file, and OpenPencil source handling.
 - Rationale: The builder recorded each call in the design so later tasks apply one rule set. Design spec Section 16 lists the seven settlements.
 - Made by: builder check, recorded in design spec Section 16.
 - Supersedes: none.
@@ -64,7 +64,7 @@ Writers append entries here and never rewrite or delete past entries. Writers su
 
 ## Restated BMAD decisions (historical context)
 
-Writers restate the entries below from `ideals/ReSys.AnyLock/bmad-output/decision-log.md` so readers trace the earlier planning choices. Writers mark each entry Proposed as a planning record. The entries approve no implementation.
+Writers restate the entries below from `BMAD decision log (frozen archive)` so readers trace the earlier planning choices. Writers mark each entry Proposed as a planning record. The entries approve no implementation.
 
 ### 2026-08-29: Track selected, enterprise
 - Decision: The project initialized on the enterprise track.
@@ -82,4 +82,4 @@ Writers restate the entries below from `ideals/ReSys.AnyLock/bmad-output/decisio
 
 ## Traceability and status note
 
-Writers trace the 2026-12-15 entries to design spec Section 16 and the BMAD entries to `ideals/ReSys.AnyLock/bmad-output/decision-log.md`. Writers append new entries at the top of the dated list in each change.
+Writers trace the 2026-12-15 entries to design spec Section 16 and the BMAD entries to `BMAD decision log (frozen archive)`. Writers append new entries at the top of the dated list in each change.

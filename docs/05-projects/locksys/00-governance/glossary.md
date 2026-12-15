@@ -7,7 +7,7 @@ Status: Verified to the cited source for each term. Terms come from the BMAD pro
 | Term | Definition | Source |
 |---|---|---|
 | LockSys | Product name used by the project sources | project context |
-| ReSys.AnyLockv2 | The v2 documentation home in the frozen source archive; not a product release | v2 plan |
+| frozen locker archivev2 | The v2 documentation home in the frozen source archive; not a product release | v2 plan |
 | BMAD | Planning workflow that produced the BMAD planning set in the frozen source archive | project context |
 | Vertical slice | End-to-end feature slice from API to data access to UI | project context |
 | Module | A capability boundary. Writers plan 15 modules | project context |

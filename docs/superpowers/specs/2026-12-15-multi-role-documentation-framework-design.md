@@ -8,8 +8,8 @@ Owner decisions: Approach A, LockSys full platform as the example project, full 
 ## 1. Intent and why
 
 The owner keeps restarting project documentation from scattered material. Real locker
-system code sits in `SSSS/Intern/`. A large planned platform specification sits in
-`ideals/ReSys.AnyLock/`. Neither source gives a new team a complete, standards-based
+system code sits in `legacy code archive/Intern/`. A large planned platform specification sits in
+` (frozen archive)`. Neither source gives a new team a complete, standards-based
 documentation set it can build from.
 
 This build creates two things:
@@ -18,15 +18,15 @@ This build creates two things:
    every common software role, names the international standards each role works under,
    and ships templates plus a prompt phrase library that agents use to draft each document.
 2. One complete instantiated project, LockSys, built with that framework. LockSys is the
-   full smart-locker platform from the ideals material, corrected with evidence from the
-   SSSS locker code. The new LockSys documents restate the full requirement and design
-   content in `docs/`. The ideals set becomes a frozen archive source. OpenPencil mockups
+   full smart-locker platform from the frozen archive material, corrected with evidence from the
+   legacy code archive locker code. The new LockSys documents restate the full requirement and design
+   content in `docs/`. The frozen archive set becomes a frozen archive source. OpenPencil mockups
    and a PDF pack communicate the result to others.
 
 Success looks like this: a new contributor opens `docs/`, finds their role, follows the
 linked prompts, and produces a standards-shaped document whose claims trace back to code,
 an approved decision, or a cited standard. A reader of the LockSys set never needs to open
-`ideals/` to get the substance, and can still trace any requirement back to its origin.
+`frozen archive` to get the substance, and can still trace any requirement back to its origin.
 
 ## 2. Goals, non-goals, anti-goals
 
@@ -37,13 +37,13 @@ Goals:
 - Ship fill-in templates for each major deliverable.
 - Ship a prompt phrase library. Each phrase names the role, the agent, the MCP tool, the skill, the inputs, the output document, and the verification step.
 - Define how multi agents, MCP tools, and skills cooperate, with rules for when each one runs.
-- Instantiate the framework as a complete LockSys documentation set covering all 15 modules, with full replacement documents restated in `docs/05-projects/locksys/`, SSSS code as evidence, and ideals specs as the frozen source baseline.
+- Instantiate the framework as a complete LockSys documentation set covering all 15 modules, with full replacement documents restated in `docs/05-projects/locksys/`, legacy code archive code as evidence, and frozen archive specs as the frozen source baseline.
 - Produce OpenPencil mockups in `docs/mockup/` and a team communication PDF in `docs/pdf/`. The PDF builds from the markdown and mockup images through a committed script.
 
 Non-goals:
 
 - Writing application code. This build produces documentation, mockups, and a PDF only.
-- Copying ideals files verbatim, file for file. Replacement documents restate the content in the new structure. Requirement and story IDs stay unchanged so traces survive.
+- Copying frozen archive files verbatim, file for file. Replacement documents restate the content in the new structure. Requirement and story IDs stay unchanged so traces survive.
 - Translating the 239-file v2 set into 239 new files. Consolidation is allowed: functional requirements restated in SRS tables and module files, with IDs preserved, count as full replacement.
 - Certifying compliance with any standard. The docs align structure and vocabulary to the standards. An accredited assessment stays out of scope.
 - Publishing externally. The PDF pack targets the project team.
@@ -52,17 +52,17 @@ Anti-goals (failure even if files exist):
 
 - Claims presented as implemented when only a plan exists.
 - Standards clause numbers stated from memory without a cited source.
-- Replacement text that drifts from its source without a trace. Every restated requirement names its ideals origin path, its SSSS evidence path, or states Assumption.
-- Silent edits to the frozen ideals baseline after Phase 0. Changes go through the change-request template and the contradiction log.
-- Treating personal files in `SSSS/Intern/Leave/` or credentials found in old projects as project evidence. Those files stay out.
+- Replacement text that drifts from its source without a trace. Every restated requirement names its frozen archive origin path, its legacy code archive evidence path, or states Assumption.
+- Silent edits to the frozen frozen archive baseline after Phase 0. Changes go through the change-request template and the contradiction log.
+- Treating personal files in `legacy code archive/Intern/Leave/` or credentials found in old projects as project evidence. Those files stay out.
 
 ## 3. Constraints
 
-- Evidence rule. Every factual claim carries one status from the ideals v2 vocabulary: Implemented, Verified, Tested, Approved, Proposed, Assumption, Unknown, Contradictory. SSSS source code supports Implemented. Ideals specs support Proposed. Conflicts stay Contradictory until evidence resolves them.
-- Source material stays untouched. `ideals/` and `SSSS/` are read-only inputs. New work lands in `docs/`.
-- Source freeze. Phase 0 records an inventory of the ideals and SSSS sources used: path, size, modified date, and a SHA-256 hash for the key specification files. The inventory lives in `docs/05-projects/locksys/10-maintenance/source-freeze-manifest.md`. Later edits quote the frozen baseline. New source material enters through a change request that updates the manifest.
-- SSSS is a noisy archive. `find ideals SSSS -type f` returns about 81,000 files, mostly `.git`, `bin`, and `obj` folders. Recon restricts itself to locker-relevant source trees and excludes `Leave/`, `.vs/`, `bin/`, `obj/`, and `.git/`.
-- SSSS snapshot rule. Each dated snapshot counts as Implemented at its own date, with its path recorded. A claim about current behaviour needs the newest snapshot for that lineage. Older snapshots support historical statements only, and module files label them dated. Trees outside the locker lineages named in Section 10 stay out of scope and get marked Unknown with a reason where a module needs them.
+- Evidence rule. Every factual claim carries one status from the frozen archive v2 vocabulary: Implemented, Verified, Tested, Approved, Proposed, Assumption, Unknown, Contradictory. legacy code archive source code supports Implemented. Frozen archive specs support Proposed. Conflicts stay Contradictory until evidence resolves them.
+- Source material stays untouched. `frozen archive` and `legacy code trees` are read-only inputs. New work lands in `docs/`.
+- Source freeze. Phase 0 records an inventory of the frozen archive and legacy code archive sources used: path, size, modified date, and a SHA-256 hash for the key specification files. The inventory lives in `docs/05-projects/locksys/10-maintenance/source-freeze-manifest.md`. Later edits quote the frozen baseline. New source material enters through a change request that updates the manifest.
+- legacy code archive is a noisy archive. `find frozen archive legacy code archive -type f` returns about 81,000 files, mostly `.git`, `bin`, and `obj` folders. Recon restricts itself to locker-relevant source trees and excludes `Leave/`, `.vs/`, `bin/`, `obj/`, and `.git/`.
+- legacy code archive snapshot rule. Each dated snapshot counts as Implemented at its own date, with its path recorded. A claim about current behaviour needs the newest snapshot for that lineage. Older snapshots support historical statements only, and module files label them dated. Trees outside the locker lineages named in Section 10 stay out of scope and get marked Unknown with a reason where a module needs them.
 - Standards texts are paywalled. The framework cites official publisher pages, official tables of contents, and official previews retrieved live. Reputable secondary summaries may shape templates and get flagged as secondary in the register. Clause numbers appear only when retrieved from a cited official page. The framework never invents clause numbers.
 - Toolchain gaps. No `pandoc`, `weasyprint`, `wkhtmltopdf`, or `reportlab` exists on this machine. The PDF step installs a pinned tool inside an isolated environment and commits the build script.
 - OpenPencil needs a live document. The mockup step calls `list_documents` first and `get_authoring_reference` before any `render` call. Exports use `export_image` for PNG proof and `export_pdf` for the vector pack.
@@ -73,7 +73,7 @@ Anti-goals (failure even if files exist):
 | Approach | What it builds | Trade-off | Verdict |
 |---|---|---|---|
 | A. Framework first, example project second | Reusable `docs/` framework (standards, roles, templates, prompts, orchestration), then LockSys instantiated with it, then mockups and PDF | The framework lands before the example project is finished | Picked by the owner |
-| B. One project first | Clean LockSys doc set from SSSS + ideals now, extract the framework later | Faster usable project docs, extraction later repeats work | Rejected |
+| B. One project first | Clean LockSys doc set from legacy code archive + frozen archive now, extract the framework later | Faster usable project docs, extraction later repeats work | Rejected |
 | C. Generation system only | Agents, MCP wiring, skills, and prompt phrases that generate docs on demand | Automates future doc work, ships nothing concrete to hand to others | Rejected |
 
 Approach A fits the stated purpose: the owner wants a repeatable way to create complete
@@ -83,14 +83,14 @@ LockSys depth options, decided after the builder check:
 
 | Depth | What it builds | Trade-off | Verdict |
 |---|---|---|---|
-| Synthesis plus citations | New platform docs written fresh, module files summarize and cite ideals and SSSS, full text linked | Smaller, depends on ideals staying readable | Offered, not picked |
-| Link and index only | New set mostly indexes into ideals v2 and BMAD | Fastest, thinnest for outside readers | Offered, not picked |
-| Full replacement | Complete SRS, SAD, test, and module documents restated in `docs/`, ideals frozen as archive | Largest build, self-contained for readers, drift controlled by freeze plus traces | Picked by the owner |
+| Synthesis plus citations | New platform docs written fresh, module files summarize and cite frozen archive and legacy code archive, full text linked | Smaller, depends on frozen archive staying readable | Offered, not picked |
+| Link and index only | New set mostly indexes into frozen archive v2 and BMAD | Fastest, thinnest for outside readers | Offered, not picked |
+| Full replacement | Complete SRS, SAD, test, and module documents restated in `docs/`, frozen archive frozen as archive | Largest build, self-contained for readers, drift controlled by freeze plus traces | Picked by the owner |
 
 ## 5. Standards map
 
 Each framework document names the standard that governs it. The list reconciles this
-design with the standards the ideals v2 set already names in its `references.md`
+design with the standards the frozen archive v2 set already names in its `references.md`
 (15289 for documentation, the 29119 series for test documentation, 26514 for user
 guides). The register in Phase 1 confirms each entry against a live official source.
 
@@ -125,7 +125,7 @@ docs/
   00-framework/
     standards-register.md         Section 5 table with sources and retrieval dates
     lifecycle-and-roles.md        12207 processes mapped to roles and gates
-    evidence-and-traceability.md  Status vocabulary, trace rules SSSS path -> module -> requirement -> story -> test
+    evidence-and-traceability.md  Status vocabulary, trace rules legacy code archive path -> module -> requirement -> story -> test
     document-control.md           Naming, versioning, review, approval, change log
   01-roles/
     README.md                     Role index and RACI summary
@@ -247,7 +247,7 @@ Coverage:
 - Each role gets at least 3 phrases: draft, review, revise.
 - Each template gets at least 1 draft phrase.
 - MCP-specific phrases: Context7 library lookup, Firecrawl standards and market lookup, OpenPencil screen build and export, Firecrawl developer search for upstream issues.
-- Multi-phrase sets for the LockSys instantiation: one recon phrase per source area (ideals specs, SSSS locker code), one restatement phrase per module, one contradiction hunt phrase per phase.
+- Multi-phrase sets for the LockSys instantiation: one recon phrase per source area (frozen archive specs, legacy code archive locker code), one restatement phrase per module, one contradiction hunt phrase per phase.
 
 Phrases live as markdown tables plus copy-ready fenced blocks. A reader can paste a block into a session and get the named document.
 
@@ -257,7 +257,7 @@ Location: `docs/04-agents-mcp-skills/`.
 
 Agents:
 
-- `explore` subagent: fast recon over SSSS and ideals. Returns path and line citations, keeps bulk reads out of the main context. Used in Phase 0 and for module evidence checks.
+- `explore` subagent: fast recon over legacy code archive and frozen archive. Returns path and line citations, keeps bulk reads out of the main context. Used in Phase 0 and for module evidence checks.
 - `general` subagent: parallel drafting. One subagent per role guide batch, per module file batch, and per prompt group. The main session integrates and verifies.
 - Main session: owns standards claims, evidence status calls, and final gates.
 
@@ -282,23 +282,23 @@ Skills that fire during the build:
 
 ## 10. LockSys example project
 
-Location: `docs/05-projects/locksys/`. LockSys is the full platform from ideals: a
+Location: `docs/05-projects/locksys/`. LockSys is the full platform from frozen archive: a
 multi-tenant smart-locker system. The 15 modules come from
-`ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/`:
+`platform plan: `:
 
 tenants, facilities, assignment-engine, access-credentials, parcels, it-assets,
 evidence, keys, rentals, billing, maintenance, notifications, identity-users,
 integrations, pricing-plans.
 
 Depth: full replacement. The new set restates complete requirement, design, and test
-content in `docs/`. Readers get the substance without opening `ideals/`. Each restated
+content in `docs/`. Readers get the substance without opening `frozen archive`. Each restated
 item keeps its original ID (FR numbers, story numbers, module names) and a source trace.
 
-Ideals precedence, per topic:
+Frozen archive precedence, per topic:
 
 - Module boundaries and the 15-module catalog: `locksys-platform/` module plans win.
 - Lifecycle structure and document status vocabulary: the v2 set
-  (`projects/ReSys.AnyLockv2/docs/`) wins.
+  (`projects/frozen locker archivev2/docs/`) wins.
 - Requirement detail and story text: BMAD output (`prd.md`, `stories/`, `epics.md`) fills gaps and supplies IDs. v2 functional requirements FR-001 onward carry their IDs into the SRS.
 - `spe.md` and `specv2.md`: oldest generation, subordinate. Used only where newer sources stay silent, and labelled as such.
 - `DESIGN.md` and `EXPERIENCE.md` in BMAD output: baseline for mockup tokens and flows.
@@ -312,14 +312,14 @@ SSS evidence scope, Phase 0 recon:
 
 Merge method per module:
 
-1. Recon ideals sources under the precedence table: module PRD, project plan, implementation plan, test strategy, BMAD stories, v2 functional requirements for that module.
-2. Recon SSSS evidence: controllers, entities, and data code for that module. Record paths, lineage dates, and status per claim.
-3. Write one module file in `05-projects/locksys/modules/` with full restated content: purpose, actors, restated requirements with IDs and source traces, use cases, acceptance criteria, SSSS evidence, contradictions, open questions, test hooks.
+1. Recon frozen archive sources under the precedence table: module PRD, project plan, implementation plan, test strategy, BMAD stories, v2 functional requirements for that module.
+2. Recon legacy code archive evidence: controllers, entities, and data code for that module. Record paths, lineage dates, and status per claim.
+3. Write one module file in `05-projects/locksys/modules/` with full restated content: purpose, actors, restated requirements with IDs and source traces, use cases, acceptance criteria, legacy code archive evidence, contradictions, open questions, test hooks.
 4. Write platform documents in the 00 to 10 folders with full restated content: charter and glossary, SRS carrying every restated FR and NFR ID in tables, PRD restated, SAD and ADRs, API contracts, test strategy and plans, security plan, runbook, user and tenant admin guides, maintenance plan.
-5. Record the source freeze manifest and contradiction log in `10-maintenance/`. The traceability matrix links SSSS path to module file to requirement ID to story ID to test hook.
+5. Record the source freeze manifest and contradiction log in `10-maintenance/`. The traceability matrix links legacy code archive path to module file to requirement ID to story ID to test hook.
 
 The v2 README states the planning baseline truth for that folder: no verified application
-implementation there. SSSS supplies implementation evidence from real trees. The new set
+implementation there. legacy code archive supplies implementation evidence from real trees. The new set
 states both facts with statuses instead of blending them.
 
 ## 11. Mockups and PDF pack
@@ -349,7 +349,7 @@ with `export_image`, export the vector pack with `export_pdf` in frames mode. Th
 stays in the OpenPencil document. `docs/mockup/README.md` records the document name and ID,
 page names, and export dates. Where the tool supports file export, JSX or code exports land in
 `docs/mockup/source/`. Where file export is unavailable, the committed PNG and PDF exports are
-the canonical copy and the README says so. Design tokens follow ideals `bmad-output/DESIGN.md`
+the canonical copy and the README says so. Design tokens follow frozen archive `bmad-output/DESIGN.md`
 where it exists. The UI designer role guide owns token decisions.
 
 PDF pack (`docs/pdf/LockSys-Communication-Pack.pdf`):
@@ -362,13 +362,13 @@ PDF pack (`docs/pdf/LockSys-Communication-Pack.pdf`):
 
 The writing-plans step turns this section into a task plan. Expected phases:
 
-- Phase 0: Recon inventory and source freeze. Explore agents catalog SSSS locker trees and ideals sources per module under the Section 10 scope and precedence rules. Output: evidence inventory and freeze manifest with hashes for key spec files.
+- Phase 0: Recon inventory and source freeze. Explore agents catalog legacy code archive locker trees and frozen archive sources per module under the Section 10 scope and precedence rules. Output: evidence inventory and freeze manifest with hashes for key spec files.
 - Phase 1: Framework core. `docs/README.md`, `00-framework/` (4 files), `01-roles/` (19 files), `02-templates/` (20 files).
 - Phase 2: Prompts and orchestration. `03-prompts/` (4 files, 60 to 75 unique phrases under the Section 8 counting rule), `04-agents-mcp-skills/` (4 files).
 - Phase 3: LockSys full replacement. Platform documents in the 00 to 10 folders with restated content, 15 module files with restated requirements, traceability matrix, contradiction log. This is the largest phase. The plan splits it per module batch.
 - Phase 4: Mockups. OpenPencil 12 frames M1 to M12, PNG exports, vector PDF.
 - Phase 5: PDF pack. Build script, generated PDF, checks.
-- Phase 6: Verification. Link check over `docs/`, standards citations present, evidence status on claims, requirement ID coverage against the freeze inventory, stop-slop pass, traceability spot checks SSSS path to module file to requirement.
+- Phase 6: Verification. Link check over `docs/`, standards citations present, evidence status on claims, requirement ID coverage against the freeze inventory, stop-slop pass, traceability spot checks legacy code archive path to module file to requirement.
 
 Phases 1 and 2 can run in parallel batches through general subagents. Phase 3 depends on
 Phase 0. Phase 4 needs the architecture and UX decisions from Phase 3. Phase 5 needs Phase 4 images.
@@ -386,8 +386,8 @@ Phase 0. Phase 4 needs the architecture and UX decisions from Phase 3. Phase 5 n
 
 ## 14. Risks
 
-- SSSS volume: 81,000 files with vendored and generated content. Mitigation: Phase 0 scope rules in Sections 3 and 10, explore agents with path restrictions, per-lineage snapshot labelling.
-- Ideals contradictions: multiple spec generations (`spe.md`, `specv2.md`, v2 set, BMAD output) disagree. Mitigation: precedence table in Section 10, Contradictory status, dedicated log. Replacement documents preserve both positions where unresolved.
+- legacy code archive volume: 81,000 files with vendored and generated content. Mitigation: Phase 0 scope rules in Sections 3 and 10, explore agents with path restrictions, per-lineage snapshot labelling.
+- Frozen archive contradictions: multiple spec generations (`spe.md`, `specv2.md`, v2 set, BMAD output) disagree. Mitigation: precedence table in Section 10, Contradictory status, dedicated log. Replacement documents preserve both positions where unresolved.
 - Replacement drift: restated text diverges from frozen sources over time. Mitigation: freeze manifest with hashes, source trace per item, change requests as the only edit path into restated content, Phase 6 ID coverage check.
 - Paywalled standards: full texts unavailable. Mitigation: official scope, contents, and preview pages only, secondary sources flagged, limits stated in the register.
 - Missing PDF toolchain: no markdown-to-PDF tool installed. Mitigation: isolated environment install in Phase 5, pinned, with the OpenPencil vector export as the visual fallback.
@@ -396,7 +396,7 @@ Phase 0. Phase 4 needs the architecture and UX decisions from Phase 3. Phase 5 n
 ## 15. Left to the builder
 
 - Exact PDF toolchain and versions, inside the Section 11 constraints.
-- Visual token values for mockups, taken from ideals `DESIGN.md` and recorded in `docs/mockup/README.md`.
+- Visual token values for mockups, taken from frozen archive `DESIGN.md` and recorded in `docs/mockup/README.md`.
 - Phrase counts inside the 60 to 75 target and the split of `by-role.md` if it grows large.
 - Diagram tooling for architecture views, if the builder adds diagrams beyond tables and mockup frames.
 - Vietnamese glosses for prompt phrases, only if the owner asks. English is canonical.
@@ -406,6 +406,6 @@ Phase 0. Phase 4 needs the architecture and UX decisions from Phase 3. Phase 5 n
 - 2026-12-15: Owner picked Approach A over B and C.
 - 2026-12-15: Owner picked the LockSys full platform as the example project over LockerHub core only and framework-only.
 - 2026-12-15: Owner picked full standards alignment with one team PDF over lightweight standards and a two-PDF split.
-- 2026-12-15: Builder check ran on this design. Seven questions settled as builder calls and written into Sections 3, 5, 8, 10, and 11: SSSS snapshot rule, ideals precedence table, standards source rules, canonical prompt copy and counting, the 12-frame mockup inventory, reconciliation of the standards list with ideals `references.md`, and OpenPencil source handling.
+- 2026-12-15: Builder check ran on this design. Seven questions settled as builder calls and written into Sections 3, 5, 8, 10, and 11: legacy code archive snapshot rule, frozen archive precedence table, standards source rules, canonical prompt copy and counting, the 12-frame mockup inventory, reconciliation of the standards list with frozen archive `references.md`, and OpenPencil source handling.
 - 2026-12-15: Owner picked full replacement LockSys documents over synthesis plus citations and link/index only. The design records the drift risk and its mitigations in Sections 2, 3, 10, 13, and 14.
 - 2026-12-15: Firecrawl CLI 1.30.0 and the stop-slop skill were installed and verified in the same session. Both take part in the build: Firecrawl for standards research, stop-slop for the final prose pass.

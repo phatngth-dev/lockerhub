@@ -49,7 +49,7 @@ Disposition vocabulary:
 
 ### 2.2 LockSys project area: `docs/05-projects/locksys/` (65 files)
 
-Entry file: [docs/05-projects/locksys/README.md](../05-projects/locksys/README.md). The README states that every module claim stays Proposed until SSSS evidence or an approved decision raises it, and it restates 15 modules covering FR-001 to FR-090.
+Entry file: [docs/05-projects/locksys/README.md](../05-projects/locksys/README.md). The README states that every module claim stays Proposed until legacy code archive evidence or an approved decision raises it, and it restates 15 modules covering FR-001 to FR-090.
 
 | Subarea | Count | Purpose | Status and evidence | Pack disposition |
 |---|---:|---|---|---|
@@ -65,7 +65,7 @@ Entry file: [docs/05-projects/locksys/README.md](../05-projects/locksys/README.m
 | `09-user/` | 2 | Tenant admin guide and user guide | Guides cover two audiences only | Adapt: Phase 14 extends role guides and labels proposed features clearly |
 | `10-maintenance/` | 5 | Contradiction log C-01 to C-71, known gaps, maintenance plan, requirement inventory, source freeze manifest | Contradiction log holds 71 rows; G-ID-COVER passes with 128 inventory IDs covered | Adopt: keep C-01 to C-71 as the contradiction source. Later phases append resolutions with evidence and never delete losing positions |
 | `11-end-to-end-system-design/` | 13 | Numbered design set 01 to 12 plus README, covering discovery, web, mobile customer, mobile courier, kiosk, CLI, API and device, end-to-end architecture, security, and verification | Mobile customer and courier design files exist as design substance, while the SRS excludes native mobile v1 (see GAP-01) | Adapt: Phase 05 and Phase 07 reconcile each surface file against the approved v1 channel decision |
-| `modules/` | 15 | One file per module, FR-001 to FR-090, each Proposed with dated SSSS evidence paths | Module table in the LockSys README lists all 15 modules and their FR ranges | Adapt: Phase 00 module inventory (owned outside this audit) and Phase 03 domain work reuse these files; keep the 15 module names distinct from business verticals and slices |
+| `modules/` | 15 | One file per module, FR-001 to FR-090, each Proposed with dated legacy code archive evidence paths | Module table in the LockSys README lists all 15 modules and their FR ranges | Adapt: Phase 00 module inventory (owned outside this audit) and Phase 03 domain work reuse these files; keep the 15 module names distinct from business verticals and slices |
 | `README.md` | 1 | Project reading order and module status table | Proposed module claims throughout | Adopt: keep as the project entry point; add pack phase links only after Phase 01 assigns them |
 
 ### 2.3 Visual, PDF, planning, and pack areas
@@ -79,7 +79,7 @@ Entry file: [docs/05-projects/locksys/README.md](../05-projects/locksys/README.m
 | `docs/_discovery/` | Absent before Phase 00 | Phase 00 evidence outputs land here | This audit creates the directory with this file | Adopt: Phase 00 owns these files; later phases cite them and never overwrite their evidence inline |
 | `docs/00-governance/` and `_handoffs/` | Absent before Phase 00 | Pack governance registers and phase handoffs land here | Phase 00 prompt assigns assumptions and risks registers here and the handoff under `_handoffs/` | Supersede-propose: Phase 01 proposes the canonical mapping to existing LockSys governance files so the program keeps one source per register |
 
-Untracked evidence trees `ideals/` and `SSSS/` exist in the working tree and carry zero tracked files. The existing framework treats `ideals/` as the frozen source baseline and SSSS snapshots as dated implementation evidence. This audit records their presence only; the Phase 00 repository and implementation evidence inventories (owned outside this audit) must classify every SSSS claim before any later phase raises a status.
+Untracked evidence trees `frozen archive` and `legacy code trees` exist in the working tree and carry zero tracked files. The existing framework treats `frozen archive` as the frozen source baseline and legacy code archive snapshots as dated implementation evidence. This audit records their presence only; the Phase 00 repository and implementation evidence inventories (owned outside this audit) must classify every legacy code archive claim before any later phase raises a status.
 
 ## 3. Registers the program must not duplicate
 

@@ -32,7 +32,7 @@ SECTIONS = [
     ("Known gaps and evidence notes", "05-projects/locksys/10-maintenance/known-gaps.md"),
     ("End-to-end system design", "05-projects/locksys/11-end-to-end-system-design/README.md"),
     ("API and device design", "05-projects/locksys/11-end-to-end-system-design/08-api-device-design.md"),
-    ("Ideals anchor map", "05-projects/locksys/11-end-to-end-system-design/12-ideals-anchor-map.md"),
+    ("Frozen archive anchor map", "05-projects/locksys/11-end-to-end-system-design/12-ideals-anchor-map.md"),
 ]
 
 MOCKUP_DIR = DOCS / "mockup"
@@ -122,7 +122,7 @@ def build() -> Path:
     story.append(Paragraph("Enterprise Smart Locker Platform", h1))
     story.append(Spacer(1, 8 * mm))
     story.append(Paragraph("Communication pack built from the multi-role documentation framework in docs/.", center))
-    story.append(Paragraph("Sources: SSSS locker code (dated evidence) and the frozen ideals specification set.", center))
+    story.append(Paragraph("Sources: legacy locker code (dated evidence) and the frozen specification set.", center))
     story.append(PageBreak())
 
     story.append(Paragraph("Contents", h1))

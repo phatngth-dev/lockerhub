@@ -12,7 +12,7 @@ The owner directed the CLI path instead of the desktop app on 2026-12-15. The bu
 4. `openpencil export --node <frame id>` writes one PNG per frame plus one PDF per frame. `build_mockups.py` merges the 12 PDFs into `locksys-mockup.pdf` (12 pages).
 5. Verification runs through the MCP toolset: `openpencil tool call get_page_tree` (depth 1) confirms each file holds one root frame with the mandated name and size. All 12 frames verified 2026-12-15.
 
-Design inputs come from inside this documentation set: [design-tokens.md](../05-projects/locksys/04-design/design-tokens.md) for palette, type, spacing, and radius values, and [screens-reference.md](../05-projects/locksys/04-design/screens-reference.md) for frame content and requirement citations. The frozen ideals archive stays provenance only, traced in the LockSys documents; it is not an input to this build.
+Design inputs come from inside this documentation set: [design-tokens.md](../05-projects/locksys/04-design/design-tokens.md) for palette, type, spacing, and radius values, and [screens-reference.md](../05-projects/locksys/04-design/screens-reference.md) for frame content and requirement citations. The frozen frozen archive archive stays provenance only, traced in the LockSys documents; it is not an input to this build.
 
 ## Rebuild
 

@@ -7,7 +7,7 @@ Writers map documented dependencies between the 15 modules, across cross-cutting
 
 == How to read the direction
 
-Writers write each adjacency row as "module depends on target". Appendix A of ideals arch.md draws arrows in the opposite reading: an arrow runs from a provider module to a consuming module. For example, the arch.md boundary map draws Tenants toward Facilities, and Appendix A of ideals epic.md lists Tenants as the dependency of Facilities. Both statements describe one edge. Writers normalize every edge to the depends-on reading in the tables and cite both sources where both sources state the edge. The Mermaid source block near the end of this file uses the same depends-on reading.
+Writers write each adjacency row as "module depends on target". Appendix A of platform plan arch draws arrows in the opposite reading: an arrow runs from a provider module to a consuming module. For example, the arch.md boundary map draws Tenants toward Facilities, and Appendix A of platform plan epic lists Tenants as the dependency of Facilities. Both statements describe one edge. Writers normalize every edge to the depends-on reading in the tables and cite both sources where both sources state the edge. The Mermaid source block near the end of this file uses the same depends-on reading.
 
 == Module adjacency table
 
@@ -54,4 +54,4 @@ Writers carry four open points forward without resolving them in Phase 00:
 
 == Traceability and status note
 
-Writers trace module edges to Appendix A of ideals epic.md and Appendix A of ideals arch.md, component rows and flows to sad.md Sections 3 to 6 and Section 8, decisions to adr-index.md, module identities to module-inventory.md, and open splits to contradiction-log.md. Writers trace tooling edges to the tracked builder scripts under `docs/mockup/source/` and `docs/pdf/`. Writers apply the evidence vocabulary in evidence-and-traceability.md. Writers mark every product dependency Proposed-documented with implementation Unknown, every external dependency Unknown (named only), and the two builder tooling dependencies Implemented. Approval record: none.
+Writers trace module edges to Appendix A of platform plan epic and Appendix A of platform plan arch, component rows and flows to sad.md Sections 3 to 6 and Section 8, decisions to adr-index.md, module identities to module-inventory.md, and open splits to contradiction-log.md. Writers trace tooling edges to the tracked builder scripts under `docs/mockup/source/` and `docs/pdf/`. Writers apply the evidence vocabulary in evidence-and-traceability.md. Writers mark every product dependency Proposed-documented with implementation Unknown, every external dependency Unknown (named only), and the two builder tooling dependencies Implemented. Approval record: none.
