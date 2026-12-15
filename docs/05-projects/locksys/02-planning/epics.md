@@ -1,6 +1,6 @@
 # Epics: LockSys
 
-Status: Proposed planning intent. Writers restate the 15 epics, goals, requirement coverage, ordered stories, and cross-epic dependencies from `ideals/ReSys.AnyLock/bmad-output/epics.md`, with epic priority from the PRD outline in `ideals/ReSys.AnyLock/bmad-output/prd.md` Section 3 and story status from `ideals/ReSys.AnyLock/bmad-output/sprint-status.yaml`.
+Status: Proposed planning intent. Writers restate the 15 epics, goals, requirement coverage, ordered stories, and cross-epic dependencies from the BMAD epics document in the frozen source archive, with epic priority from Section 3 of the BMAD PRD outline in the frozen source archive and story status from the BMAD sprint status document in the frozen source archive. Readers find full source paths in the [source freeze manifest](../10-maintenance/source-freeze-manifest.md).
 
 Writers count 91 stories across the 15 epics from the story files and sprint-status records. The epic map delivery tracking states 87 stories. Writers preserve that claim as a claim and log the totals conflict under contradiction C-02 in `10-maintenance/contradiction-log.md`. Epic 1 carries in-progress status in sprint status while its stories carry backlog or ready-for-dev status. Writers log that tension under contradiction C-11.
 
@@ -27,7 +27,7 @@ Writers count 91 stories across the 15 epics from the story files and sprint-sta
 
 ## Stories by epic
 
-Writers list each story with the slug the epic map states. Story detail lives in the frozen story files under `ideals/ReSys.AnyLock/bmad-output/stories/`.
+Writers list each story with the slug the epic map states. Story detail lives in the frozen BMAD story files in the frozen source archive.
 
 
 ### Epic 1: Tenant Management & Onboarding (7 stories)
@@ -198,4 +198,4 @@ Writers list each story with the slug the epic map states. Story detail lives in
 
 ## Traceability and status note
 
-Writers trace each epic to FR coverage in the [SRS](../01-requirements/srs.md), to stories in the frozen story files, to use cases in [use-cases.md](../01-requirements/use-cases.md), and to waves in [roadmap.md](roadmap.md). Writers mark stories Implemented or Tested only with SSSS evidence and test records in module files. Writers mark every epic Proposed in this restatement because the sources state planning intent only.
+Writers trace each epic to FR coverage in the [SRS](../01-requirements/srs.md), to stories in the frozen story files, to use cases in [use-cases.md](../01-requirements/use-cases.md), and to waves in [roadmap.md](roadmap.md). Writers mark stories Implemented or Tested only with legacy code evidence and test records in module files. Writers mark every epic Proposed in this restatement because the sources state planning intent only.

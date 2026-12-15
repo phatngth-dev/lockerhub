@@ -14,7 +14,7 @@ Instructions: Writer replaces every [bracketed placeholder] before review. Write
 
 ## 2. References and related decisions
 
-- Writer links the standards register entry in [register path], the SRS in [SRS path], and the source evidence in [SSSS evidence paths with snapshot dates].
+- Writer links the standards register entry in [register path], the SRS in [SRS path], and the source evidence in [legacy code evidence labels with lineage and snapshot dates in words; full paths live in the source freeze manifest].
 - Writer lists each ADR in [ADR path] and states which view each ADR governs.
 
 ## 3. Architecture drivers

@@ -2,11 +2,11 @@
 
 Governing standard: ISO/IEC/IEEE 29148:2018 Requirements engineering. See the standards register entry in `docs/00-framework/standards-register.md`.
 Owner role: `docs/01-roles/business-analyst.md`.
-Baseline: [SRS](srs.md), restated 2026-12-15 from the frozen ideals sources. Coverage goal: one row per functional requirement, 90 rows total.
+Baseline: [SRS](srs.md), restated 2026-12-15 from the frozen sources. Readers find full source paths in the [source freeze manifest](../10-maintenance/source-freeze-manifest.md). Coverage goal: one row per functional requirement, 90 rows total.
 
 ## 1. Purpose and scope
 
-Writers maintain one row per requirement. Writers update this matrix in the same change that adds or alters a requirement, a story, or a test. The matrix links requirement ID to module file to story ID to test hook. The SRS carries the ideals source path for each requirement. Module files under `modules/` carry SSSS evidence paths with snapshot dates.
+Writers maintain one row per requirement. Writers update this matrix in the same change that adds or alters a requirement, a story, or a test. The matrix links requirement ID to module file to story ID to test hook. The SRS carries a frozen source label in words for each requirement. Module files under `modules/` carry legacy code labels in words with snapshot dates. Writers keep full paths in the source freeze manifest.
 
 ## 2. Traceability matrix
 
@@ -114,7 +114,7 @@ Writers count 79 requirements with at least one cited story and 11 requirements 
 
 ## 4. Rules for status assignment
 
-- Writers mark Implemented only with SSSS code evidence at a dated snapshot in the module file.
+- Writers mark Implemented only with legacy code evidence at a dated snapshot in the module file.
 - Writers mark Proposed for approved plans without built evidence.
 - Writers mark Tested only with executed test evidence in a test run record.
 - Writers mark Contradictory where sources disagree and link both positions in `10-maintenance/contradiction-log.md`.

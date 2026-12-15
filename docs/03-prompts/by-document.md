@@ -144,9 +144,9 @@
 
 | ID | Title | Anchor | Output document |
 |---|---|---|---|
-| NPR-BA-004 | Recon the ideals source area for LockSys restatement | [NPR-BA-004](by-role.md#npr-ba-004--recon-the-ideals-source-area-for-locksys-restatement) | `docs/05-projects/locksys/10-maintenance/source-freeze-manifest.md` |
+| NPR-BA-004 | Recon the frozen source archives for LockSys restatement | [NPR-BA-004](by-role.md#npr-ba-004--recon-the-frozen-source-archives-for-locksys-restatement) | `docs/05-projects/locksys/10-maintenance/source-freeze-manifest.md` |
 | NPR-BA-005 | Draft the LockSys traceability matrix and module-group restatement | [NPR-BA-005](by-role.md#npr-ba-005--draft-the-locksys-traceability-matrix-and-module-group-restatement) | `docs/05-projects/locksys/01-requirements/traceability-matrix.md` |
-| NPR-BE-006 | Recon the SSSS locker source area for LockSys evidence | [NPR-BE-006](by-role.md#npr-be-006--recon-the-ssss-locker-source-area-for-locksys-evidence) | `docs/05-projects/locksys/10-maintenance/source-freeze-manifest.md` |
+| NPR-BE-006 | Recon the frozen locker code archives for LockSys evidence | [NPR-BE-006](by-role.md#npr-be-006--recon-the-frozen-locker-code-archives-for-locksys-evidence) | `docs/05-projects/locksys/10-maintenance/source-freeze-manifest.md` |
 
 ## user-guide
 

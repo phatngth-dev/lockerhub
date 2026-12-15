@@ -52,7 +52,7 @@ Writers mark ASTAKE-INT-01 Assumption. The integrator acts through the platform 
 
 Writers record ACT-09 Finance Manager once. Rentals module text also names a Finance Admin label in `docs/05-projects/locksys/modules/rentals.md` Actors. Writers treat that label as the same ACT-09 actor until an owner records a separate finance role.
 
-Writers map each source persona label in Section 3 of `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/epic.md` to the register in this section. Writers mark each judgment mapping Assumption.
+Writers map each source persona label in Section 3 of the epic document in the ways-of-work catalog in the frozen source archive to the register in this section. Readers find the full source path in the [source freeze manifest](../10-maintenance/source-freeze-manifest.md). Writers mark each judgment mapping Assumption.
 
 | Source persona label (epic.md Section 3) | ACT ID or grouped entry | Rationale | Basis |
 |---|---|---|---|
@@ -144,7 +144,7 @@ Writers write each step in execution order. Writers mark each surface change as 
 
 ### 5.5 Journey E: IT asset checkout and check-in
 
-Writers trace this journey to Journey 3 in `ideals/ReSys.AnyLock/bmad-output/EXPERIENCE.md` and to FR-031 to FR-036 in `docs/05-projects/locksys/modules/it-assets.md`. Writers state the frame posture plainly: frames today reuse M2 locker detail and A4-style staff patterns, and writers land no new frame in this patch.
+Writers trace this journey to Journey 3 in EXPERIENCE.md in the BMAD planning set and to FR-031 to FR-036 in `docs/05-projects/locksys/modules/it-assets.md`. Writers state the frame posture plainly: frames today reuse M2 locker detail and A4-style staff patterns, and writers land no new frame in this patch.
 
 1. The employee presents a badge and enters a PIN at the kiosk. Handoff: kiosk to platform API.
 2. The platform checks authorization for the checkout under FR-032 in `docs/05-projects/locksys/modules/it-assets.md`. The platform denies the checkout on an authorization failure and records the denial. Handoff: platform API to kiosk.
@@ -235,10 +235,10 @@ C-07 Mobile scope. Status for this design effort: resolved-by-direction.
 - Position B: owner direction on 2026-12-15 mandates mobile customer app and mobile courier app design in this end-to-end effort.
 - Writers record the source tension in full and design both mobile surfaces under documents 04 and 05. Writers change no v1 requirement status from this direction alone.
 
-C-09 Canonical SSSS tree. Status: Unknown.
+C-09 Canonical legacy code tree. Status: Unknown.
 - Position A: `locker-rental-apis` at lineage 2025-06-15 shares 446 relative paths with `lockerrental` at lineage 2024-06-29.
 - Position B: `locker-hub-apis` at lineage 2025-06-15 shares 480 relative paths with `api-server-locker-hub` at lineage 2025-03-24.
-- Writers cite both positions from C-09 in `docs/05-projects/locksys/10-maintenance/contradiction-log.md`. No source declares supersession. Writers map no SSSS controller to a surface behaviour until an owner declares the canonical tree and date per codebase.
+- Writers cite both positions from C-09 in `docs/05-projects/locksys/10-maintenance/contradiction-log.md`. No source declares supersession. Writers map no legacy code controller to a surface behaviour until an owner declares the canonical tree and date per codebase.
 
 ## 8. Open questions for surface design phases
 
@@ -256,10 +256,10 @@ Writers number each question and name the owner role that must answer it before 
 10. Does evidence retention delete after 7 years, retain indefinitely, or archive without deletion, and who owns legal hold? Owner: Compliance/Privacy, with the Domain Expert. Trace: FR-038 to FR-042 in `docs/05-projects/locksys/modules/evidence.md`; C-26 and C-27 in `docs/05-projects/locksys/10-maintenance/contradiction-log.md`.
 11. Which deployment mode governs, cloud Kubernetes, self-hosted, or both under one operator model? Owner: System Architect, with the Sponsor/Product Owner. Trace: C-06 in `docs/05-projects/locksys/10-maintenance/contradiction-log.md`; SAD Section 7 in `docs/05-projects/locksys/03-architecture/sad.md`.
 12. What authority does the CLI hold beyond the web office, and how does the platform audit CLI provisioning to the same standard as web provisioning? Owner: System Architect, with the Security Engineer. Trace: FR-001 to FR-007 in `docs/05-projects/locksys/01-requirements/srs.md` Section 6.1; ASTAKE-INT-01 in Section 2 here.
-13. Which canonical SSSS tree and date govern predecessor mapping for each surface? Owner: System Architect. Trace: C-09 in `docs/05-projects/locksys/10-maintenance/contradiction-log.md`.
+13. Which canonical legacy code tree and date govern predecessor mapping for each surface? Owner: System Architect. Trace: C-09 in `docs/05-projects/locksys/10-maintenance/contradiction-log.md`.
 
 ## Traceability and status note
 
 Writers trace ACT-01 to ACT-12 to `docs/05-projects/locksys/01-requirements/srs.md` Section 3. Writers trace context, containers, and runtime flows Journey A to D inputs to Sections 4 to 6 of `docs/05-projects/locksys/03-architecture/sad.md`. Writers trace assignment rules to FR-012 to FR-017 in `docs/05-projects/locksys/modules/assignment-engine.md`, credential and guest rules to FR-018 to FR-024 in `docs/05-projects/locksys/modules/access-credentials.md`, parcel and overdue rules to FR-025 to FR-030 in `docs/05-projects/locksys/modules/parcels.md`, custody rules to FR-037 to FR-042 in `docs/05-projects/locksys/modules/evidence.md`, and rental and billing rules to FR-049 to FR-060 in `docs/05-projects/locksys/modules/rentals.md` and `docs/05-projects/locksys/01-requirements/srs.md` Sections 6.9 and 6.10. Writers trace carried contradictions to C-06, C-07, and C-09 in `docs/05-projects/locksys/10-maintenance/contradiction-log.md`. Writers trace the ADA locker rule to https://www.access-board.gov/ada/, retrieved 2026-12-15.
 
-Writers mark every requirement and journey in this document Proposed. Writers mark ASTAKE-INT-01 Assumption. Writers mark C-06 deployment selection Unknown, C-07 mobile app design resolved-by-direction for this design effort with the source tension preserved, and C-09 canonical SSSS tree Unknown. Writers verified the ADA locker provision text against the Access Board page on 2026-12-15 and claim no other external fact in this document. Approval record: none. Approver: Unknown. Date: 2026-12-15.
+Writers mark every requirement and journey in this document Proposed. Writers mark ASTAKE-INT-01 Assumption. Writers mark C-06 deployment selection Unknown, C-07 mobile app design resolved-by-direction for this design effort with the source tension preserved, and C-09 canonical legacy code tree Unknown. Writers verified the ADA locker provision text against the Access Board page on 2026-12-15 and claim no other external fact in this document. Approval record: none. Approver: Unknown. Date: 2026-12-15.

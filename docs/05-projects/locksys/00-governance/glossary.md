@@ -1,19 +1,19 @@
 # Glossary: LockSys
 
-Status: Verified to the cited source for each term. Terms come from `ideals/ReSys.AnyLock/bmad-output/project-context.md` unless another source is named. Writers of regulated or domain terms treat these definitions as working definitions, not legal advice. Restatement source: `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/00-governance/glossary.md`. Module files reuse these terms unchanged.
+Status: Verified to the cited source for each term. Terms come from the BMAD project context document in the frozen source archive unless another source is named. Writers of regulated or domain terms treat these definitions as working definitions, not legal advice. Restatement source: the v2 glossary in the frozen source archive. Readers find full source paths in the [source freeze manifest](../10-maintenance/source-freeze-manifest.md). Module files reuse these terms unchanged.
 
 ## Project and process terms
 
 | Term | Definition | Source |
 |---|---|---|
 | LockSys | Product name used by the project sources | project context |
-| ReSys.AnyLockv2 | The v2 documentation home in the frozen ideals set; not a product release | v2 plan |
-| BMAD | Planning workflow that produced ideals `bmad-output/` | project context |
+| ReSys.AnyLockv2 | The v2 documentation home in the frozen source archive; not a product release | v2 plan |
+| BMAD | Planning workflow that produced the BMAD planning set in the frozen source archive | project context |
 | Vertical slice | End-to-end feature slice from API to data access to UI | project context |
 | Module | A capability boundary. Writers plan 15 modules | project context |
 | Business vertical | A market, such as parcels or evidence. Writers count verticals separately from modules and slices | v2 plan |
-| Epic and story | Epic map entry and its ordered story files | `ideals/ReSys.AnyLock/bmad-output/epics.md` |
-| ready-for-dev | Sprint status meaning a planning handoff. The status does not mean implemented or tested | `ideals/ReSys.AnyLock/bmad-output/sprint-status.yaml` |
+| Epic and story | Epic map entry and its ordered story files | BMAD epics document in the frozen source archive |
+| ready-for-dev | Sprint status meaning a planning handoff. The status does not mean implemented or tested | BMAD sprint status document in the frozen source archive |
 | Wave | A group of stories planned to run in a sequence step | parallelization plan |
 | Evidence status | One of Implemented, Verified, Tested, Approved, Proposed, Assumption, Unknown, Contradictory | `docs/00-framework/evidence-and-traceability.md` |
 
@@ -46,7 +46,7 @@ Status: Verified to the cited source for each term. Terms come from `ideals/ReSy
 
 ## Module folder names
 
-Writers name the 15 module folders tenants, facilities, assignment-engine, access-credentials, parcels, it-assets, evidence, keys, rentals, billing, maintenance, notifications, identity-users, integrations, and pricing-plans. The ways-of-work catalog in `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/` governs module boundaries. BMAD epic titles name the same capabilities with different wording. Writers log the naming tension under contradiction C-08 and keep both names in the [traceability matrix](../01-requirements/traceability-matrix.md) mapping.
+Writers name the 15 module folders tenants, facilities, assignment-engine, access-credentials, parcels, it-assets, evidence, keys, rentals, billing, maintenance, notifications, identity-users, integrations, and pricing-plans. The ways-of-work catalog in the frozen source archive governs module boundaries. BMAD epic titles name the same capabilities with different wording. Writers log the naming tension under contradiction C-08 and keep both names in the [traceability matrix](../01-requirements/traceability-matrix.md) mapping.
 
 ## Identifier scheme
 

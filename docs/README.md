@@ -33,7 +33,7 @@ Readers start with the framework files, then follow the role group order, then o
 
 ### Business Analyst
 
-1. [Evidence and traceability](00-framework/evidence-and-traceability.md): status vocabulary and the trace chain `SSSS path -> module file -> requirement ID -> story ID -> test hook`.
+1. [Evidence and traceability](00-framework/evidence-and-traceability.md): status vocabulary and the trace chain `Legacy code path (lineage and date in words) -> module file -> requirement ID -> story ID -> test hook`.
 2. [Standards register](00-framework/standards-register.md): 29148 governs requirements; 25010 supplies quality characteristics.
 3. [business-analyst.md](01-roles/business-analyst.md) and [product-manager.md](01-roles/product-manager.md): SRS, use cases, and priorities.
 4. [srs.md](02-templates/srs.md), [prd.md](02-templates/prd.md), and [traceability-matrix.md](02-templates/traceability-matrix.md): templates teams fill first.
@@ -53,7 +53,7 @@ Readers start with the framework files, then follow the role group order, then o
 2. [frontend-engineer.md](01-roles/frontend-engineer.md), [backend-engineer.md](01-roles/backend-engineer.md), [mobile-engineer.md](01-roles/mobile-engineer.md), [embedded-iot-engineer.md](01-roles/embedded-iot-engineer.md), and [data-engineer.md](01-roles/data-engineer.md): pick the guide for the stack in hand.
 3. [api-contract.md](02-templates/api-contract.md) and [data-model.md](02-templates/data-model.md): contract and model shapes.
 4. [by-role.md](03-prompts/by-role.md) and [mcp-map.md](04-agents-mcp-skills/mcp-map.md): phrases and MCP triggers for drafting implementation guides.
-5. [05-projects/locksys/](05-projects/locksys/): module implementation guides and SSSS evidence paths.
+5. [05-projects/locksys/](05-projects/locksys/): module implementation guides and legacy code labels in words.
 
 ### QA Engineer
 
@@ -106,15 +106,15 @@ Teams assign one status per factual claim. Full definitions live in [evidence-an
 
 | Status | Short meaning |
 |---|---|
-| Implemented | Teams locate the claim in code or infrastructure artifacts; SSSS source supports this status |
+| Implemented | Teams locate the claim in code or infrastructure artifacts; legacy source supports this status |
 | Verified | Identifiable evidence supports the claim, such as a source symbol, configuration, or reproducible observation |
 | Tested | A verification result exists and teams cite command, test, report, and result |
 | Approved | An authorized stakeholder accepts the claim with a record |
-| Proposed | Teams design or recommend the claim; ideals specs support this status |
+| Proposed | Teams design or recommend the claim; Frozen source specs support this status |
 | Assumption | Teams use the claim provisionally pending confirmation |
 | Unknown | Evidence does not establish the claim |
 | Contradictory | Sources disagree and teams keep both positions until evidence resolves the conflict |
 
 ## Trace chain in one line
 
-Teams trace each requirement as `SSSS path -> module file -> requirement ID -> story ID -> test hook`. Teams record the newest SSSS snapshot for current behaviour claims and quote the frozen baseline from `docs/05-projects/locksys/10-maintenance/source-freeze-manifest.md`.
+Teams trace each requirement as `Legacy code path (lineage and date in words) -> module file -> requirement ID -> story ID -> test hook`. Teams record the newest legacy code snapshot for current behaviour claims and quote the frozen baseline from `docs/05-projects/locksys/10-maintenance/source-freeze-manifest.md`.

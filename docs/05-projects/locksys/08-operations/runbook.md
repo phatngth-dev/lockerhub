@@ -4,7 +4,7 @@ Governing standard: ISO/IEC/IEEE 12207:2017 for life cycle operations context an
 Owner role: DevOps and SRE (`docs/01-roles/devops-sre.md`).
 Reviewers: Backend Engineer, Security Engineer, QA Engineer, Support and Operations roles.
 
-Status rule: Writers mark planned procedures Draft and Not exercised. Writers restated the five v2 draft runbooks from `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/08-operations/runbooks/`. No source records a drill, a deployment, or a live environment for the planned platform. Writers list SSSS-evidenced operational paths separately in Section 8 with snapshot dates. Writers claim those paths only as dated code evidence from [../03-architecture/sad.md](../03-architecture/sad.md) Section 11 and [../05-development/api-contracts.md](../05-development/api-contracts.md).
+Status rule: Writers mark planned procedures Draft and Not exercised. Writers restated the five v2 draft runbooks from the frozen source archive. Readers find the full source path in the [source freeze manifest](../10-maintenance/source-freeze-manifest.md). No source records a drill, a deployment, or a live environment for the planned platform. Writers list legacy-code-evidenced operational paths separately in Section 8 with snapshot dates. Writers claim those paths only as dated code evidence from [../03-architecture/sad.md](../03-architecture/sad.md) Section 11 and [../05-development/api-contracts.md](../05-development/api-contracts.md).
 
 ## 1. Purpose and scope
 
@@ -108,17 +108,17 @@ Writers restate the observability stack from ADR-015 in the SAD: OpenTelemetry t
 | Run a backup restore drill | Before the first production release, then on a cadence an owner sets. Exact cadence: Assumption | DevOps and SRE | Drill log with five-part record |
 | Review integration health signals | No source states a cadence. Status: Unknown | Support and Operations | Health check record, once FR-083 has a dedicated hook |
 
-## 8. SSSS-evidenced operational paths (dated snapshots)
+## 8. Legacy-code-evidenced operational paths (dated snapshots)
 
-Writers list only paths that [../05-development/api-contracts.md](../05-development/api-contracts.md) evidences in SSSS controller code and that [../03-architecture/sad.md](../03-architecture/sad.md) Section 11 maps to a dated snapshot. Writers state each path as Implemented at its snapshot date for controller and route existence only. Writers state service behaviour behind each controller as Unknown until module reviews inspect the services. Operators verify every path against the running build before acting, because contradiction C-09 leaves the canonical SSSS tree undecided.
+Writers list only paths that [../05-development/api-contracts.md](../05-development/api-contracts.md) evidences in legacy controller code and that [../03-architecture/sad.md](../03-architecture/sad.md) Section 11 maps to a dated snapshot. Writers state each path as Implemented at its snapshot date for controller and route existence only. Writers state service behaviour behind each controller as Unknown until module reviews inspect the services. Operators verify every path against the running build before acting, because contradiction C-09 leaves the canonical legacy tree undecided.
 
 | Operational path | Method | Snapshot | Evidence |
 |---|---|---|---|
-| `/api/terminal/disable-locker` | PUT | 2025-06-15 locker hub APIs | DisableLocker action, TerminalController, `SSSS/Intern/June-15-2025/locker-hub-apis/Solution_NET_APIs_SPLL/src/APIs_Kiosk_App_Service/Controllers/TerminalController.cs` |
+| `/api/terminal/disable-locker` | PUT | 2025-06-15 locker hub APIs | DisableLocker action, TerminalController in legacy code lineage 2025-06-15 locker hub APIs |
 | `/api/terminal/get-sync` | POST | 2025-06-15 locker hub APIs | GetDataSync action, TerminalController in the same file |
 | `/api/auth/terminal-login` | POST | 2025-06-15 locker hub APIs and 2024-06-29 lockerrental | TerminalLogin action, AuthController in each tree per api-contracts.md Table 1 |
-| `/api/auth/admin-login` | POST | 2025-06-15 locker hub APIs | AdminLogin action, `SSSS/Intern/June-15-2025/locker-hub-apis/Solution_NET_APIs_SPLL/src/APIs_Kiosk_App_Service/Controllers/AuthController.cs` |
-| `/api/dashboard/recents` | GET | 2025-06-15 locker hub APIs | GetTransactions action, `SSSS/Intern/June-15-2025/locker-hub-apis/Solution_NET_APIs_SPLL/src/APIs_Relacsys_Service/Controllers/DashboardController.cs` |
+| `/api/auth/admin-login` | POST | 2025-06-15 locker hub APIs | AdminLogin action, AuthController in legacy code lineage 2025-06-15 locker hub APIs |
+| `/api/dashboard/recents` | GET | 2025-06-15 locker hub APIs | GetTransactions action, DashboardController in legacy code lineage 2025-06-15 locker hub APIs |
 | `/api/transaction/{transaction_id}/payment-log` | GET | 2025-06-15 locker hub APIs | GetPaymentLog action, TransactionController in the kiosk app service |
 
 Writers state authentication for these paths exactly as api-contracts.md records the attributes in code, including `[APIAuthenKey]` header attributes. Writers state token format and permission semantics as Unknown, matching api-contracts.md and SAD Section 11. Writers invent no command, host, credential, or port for any path in this section.

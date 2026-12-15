@@ -16,7 +16,7 @@ Instructions: Writer replaces every [bracketed placeholder] before review. Write
 ## 2. References and sources
 
 - Writer links the standards register entry in [../00-framework/standards-register.md entry] and cites the governing standard above.
-- Writer lists each source document in [source path], each source code tree in [SSSS evidence path with snapshot date], and each frozen ideals source in [ideals source path].
+- Writer lists each source document in [source path], each source code tree in [legacy code label with lineage and snapshot date in words], and each frozen source in [frozen source label in words]. Writer cites lineage and date in words and keeps full paths in the source freeze manifest.
 - Writer records the source freeze manifest path in [manifest path] for every restated requirement.
 
 ## 3. Stakeholders, actors, and user classes
@@ -39,7 +39,7 @@ Writer writes one capability per requirement. Writer uses active voice and names
 
 | Requirement ID | Requirement statement | Source trace | Priority | Verification | Status |
 |---|---|---|---|---|---|
-| [FR-001] | [actor] shall [observable action and result] | [ideals path or SSSS path] | [must, should, could] | [test, inspection, demonstration, analysis] | [status] |
+| [FR-001] | [actor] shall [observable action and result] | [frozen source label or legacy code label with lineage and date in words] | [must, should, could] | [test, inspection, demonstration, analysis] | [status] |
 
 - Writer explains business rules under each requirement in [business rule text].
 - Writer states preconditions in [precondition] and postconditions in [postcondition].
@@ -71,7 +71,7 @@ Writer writes acceptance criteria for each requirement in [criterion text] and l
 
 ## 10. Traceability
 
-Writer links each requirement ID to its module in [module file], its story ID in [story ID], its SSSS evidence in [evidence path], its ideals source in [source path], and its test hook in [test path]. Writer maintains the matrix in [traceability-matrix path].
+Writer links each requirement ID to its module in [module file], its story ID in [story ID], its legacy code evidence in [evidence label in words], its frozen source in [source label in words], and its test hook in [test path]. Writer maintains the matrix in [traceability-matrix path].
 
 ## 11. Open issues and contradictions
 
@@ -88,4 +88,4 @@ Writer logs unresolved points in [contradiction log path], preserves both positi
 
 ## Traceability and status note
 
-Writer closes the document by confirming that every requirement traces to a stakeholder need, an ideals source, or SSSS evidence. Writer marks unsupported claims Assumption or Unknown and marks conflicts Contradictory until evidence resolves them. Writer records the approval date, approver name in [approver], and version in [version] here.
+Writer closes the document by confirming that every requirement traces to a stakeholder need, a frozen source, or legacy code evidence. Writer marks unsupported claims Assumption or Unknown and marks conflicts Contradictory until evidence resolves them. Writer records the approval date, approver name in [approver], and version in [version] here.

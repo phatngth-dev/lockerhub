@@ -1,6 +1,6 @@
 # Release Plan: LockSys
 
-Status: Proposed. Writers state release scope, gates, and evidence needs from the frozen sources. Writers record no release date because no source states a calendar date with a start point. Restatement sources: `ideals/ReSys.AnyLock/bmad-output/SPEC.md`, `ideals/ReSys.AnyLock/bmad-output/project-context.md`, `ideals/ReSys.AnyLock/bmad-output/epics.md`, and the v2 delivery roadmap exit evidence.
+Status: Proposed. Writers state release scope, gates, and evidence needs from the frozen sources. Writers record no release date because no source states a calendar date with a start point. Restatement sources: the BMAD SPEC, BMAD project context, and BMAD epics documents in the frozen source archive, and the v2 delivery roadmap exit evidence in the frozen source archive. Readers find full source paths in the [source freeze manifest](../10-maintenance/source-freeze-manifest.md).
 
 ## 1. Purpose and scope
 

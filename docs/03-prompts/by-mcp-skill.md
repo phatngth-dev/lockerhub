@@ -29,8 +29,8 @@
 
 | ID | Title | Anchor | MCP / skill |
 |---|---|---|---|
-| NPR-BA-004 | Recon the ideals source area for LockSys restatement | [NPR-BA-004](by-role.md#npr-ba-004--recon-the-ideals-source-area-for-locksys-restatement) | explore subagent |
-| NPR-BE-006 | Recon the SSSS locker source area for LockSys evidence | [NPR-BE-006](by-role.md#npr-be-006--recon-the-ssss-locker-source-area-for-locksys-evidence) | explore subagent |
+| NPR-BA-004 | Recon the frozen source archives for LockSys restatement | [NPR-BA-004](by-role.md#npr-ba-004--recon-the-frozen-source-archives-for-locksys-restatement) | explore subagent |
+| NPR-BE-006 | Recon the frozen locker code archives for LockSys evidence | [NPR-BE-006](by-role.md#npr-be-006--recon-the-frozen-locker-code-archives-for-locksys-evidence) | explore subagent |
 
 ## codebase-design
 

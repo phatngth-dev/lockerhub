@@ -1,10 +1,10 @@
 # Roadmap: LockSys Delivery Sequence
 
-Status: Proposed sequencing. Writers drew waves from `ideals/ReSys.AnyLock/bmad-output/parallelization-plan.md` through the v2 delivery roadmap in `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/02-planning/delivery-roadmap.md`, and story status from `ideals/ReSys.AnyLock/bmad-output/sprint-status.yaml`. Waves state a build order only. Waves commit to no date, claim no implementation, and approve nothing.
+Status: Proposed sequencing. Writers drew waves from the BMAD parallelization plan in the frozen source archive through the v2 delivery roadmap in the frozen source archive, and story status from the BMAD sprint status document in the frozen source archive. Readers find full source paths in the [source freeze manifest](../10-maintenance/source-freeze-manifest.md). Waves state a build order only. Waves commit to no date, claim no implementation, and approve nothing.
 
 ## Phases
 
-Source: `ideals/ReSys.AnyLock/bmad-output/project-context.md`.
+Source: the BMAD project context document in the frozen source archive.
 
 | Phase | Modules | Intent in source |
 |---|---|---|
@@ -51,7 +51,7 @@ Writers list 26 waves and 91 story rows, each story once. The parallelization pl
 
 ## Sequencing rationale
 
-Source: `ideals/ReSys.AnyLock/bmad-output/epics.md` Notes and dependency lines. Epic 1 (Tenants) forms the foundation because all other epics depend on tenant isolation. Epic 2 (Facilities) and Epic 13 (Identity) follow. Epic 3 (Assignment) depends on Epic 2. Epic 4 (Access) depends on Epic 13. Epics 5 to 8 depend on Epic 3 and Epic 4 and can run in parallel after those foundations. Epic 13 and Epic 15 can run in parallel after Epic 1. Epic 12 (Notifications) and Epic 14 (Integrations) act as leaf epics and can run late.
+Source: the Notes and dependency lines in the BMAD epics document in the frozen source archive. Epic 1 (Tenants) forms the foundation because all other epics depend on tenant isolation. Epic 2 (Facilities) and Epic 13 (Identity) follow. Epic 3 (Assignment) depends on Epic 2. Epic 4 (Access) depends on Epic 13. Epics 5 to 8 depend on Epic 3 and Epic 4 and can run in parallel after those foundations. Epic 13 and Epic 15 can run in parallel after Epic 1. Epic 12 (Notifications) and Epic 14 (Integrations) act as leaf epics and can run late.
 
 ## Current position
 

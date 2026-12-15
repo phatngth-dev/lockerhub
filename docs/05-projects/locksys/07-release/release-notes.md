@@ -17,7 +17,7 @@ Reviewers: DevOps and SRE, QA Engineer, Support and Operations, Technical Writer
 
 ## 2. Summary
 
-Writers record no shipped release. The v2 sources state a planning baseline with no verified application implementation in that set, and SSSS trees hold dated predecessor code. Writers therefore publish this file as a release record shell. Writers add a dated section per shipped release and never backfill a release that did not ship.
+Writers record no shipped release. The v2 sources state a planning baseline with no verified application implementation in that set, and legacy code trees hold dated predecessor code. Writers therefore publish this file as a release record shell. Writers add a dated section per shipped release and never backfill a release that did not ship.
 
 ## 3. New features
 

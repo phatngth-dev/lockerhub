@@ -205,7 +205,7 @@ Paging flags:
 
 | Flag | Effect |
 |---|---|
-| `--page-size <n>` | Requests `n` records per page. The CLI passes the value to the API pagination parameters document 08 defines. Writers mark the parameter names Proposed, because `docs/05-projects/locksys/05-development/api-contracts.md` Section 2 records the planned pagination rule as a JSON:API envelope promise (ADR-001, Proposed) and the SSSS rule as Unknown. |
+| `--page-size <n>` | Requests `n` records per page. The CLI passes the value to the API pagination parameters document 08 defines. Writers mark the parameter names Proposed, because `docs/05-projects/locksys/05-development/api-contracts.md` Section 2 records the planned pagination rule as a JSON:API envelope promise (ADR-001, Proposed) and the legacy code rule as Unknown. |
 | `--page <n>` / `--page-token <token>` | Selects the page directly. The CLI supports whichever cursor form document 08 confirms and rejects the other form with a usage error. |
 | `--all` | Follows every next page until the API returns no further token, printing one progress line per page on stderr. The CLI emits all records in one payload. |
 

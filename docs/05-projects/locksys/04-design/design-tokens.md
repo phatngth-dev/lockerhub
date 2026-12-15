@@ -1,6 +1,6 @@
 # LockSys Design Tokens
 
-Status: Proposed. Writers extracted every token value below from `ideals/ReSys.AnyLock/bmad-output/DESIGN.md` (version 1.0, dated 2026-08-29). Writers restate the source values so the OpenPencil mockup task reads this file instead of opening the frozen ideals archive. Writers mark every token that DESIGN.md does not state as Unknown and invent no replacement value.
+Status: Proposed. Writers extracted every token value below from DESIGN.md in the BMAD planning set (version 1.0, dated 2026-08-29). Writers restate the source values so the OpenPencil mockup task reads this file instead of opening the frozen source archive. Readers find the full source path in the [source freeze manifest](../10-maintenance/source-freeze-manifest.md). Writers mark every token that DESIGN.md does not state as Unknown and invent no replacement value.
 
 Governing standards: ISO 9241-210:2019 for human-centred design process and WCAG 2.2 for accessibility checks. DESIGN.md states a WCAG 2.1 AA contract. The SRS states the same target at NFR-024. Writers preserve the source target here and record the framework WCAG 2.2 check duty in the user guide. Writers claim no compliance from either statement.
 
@@ -89,7 +89,7 @@ Border width tokens beyond the 2px focus outline in the component specs: Unknown
 
 ## 5. Motion tokens
 
-DESIGN.md states no duration or easing tokens. Status: Unknown. `ideals/ReSys.AnyLock/bmad-output/EXPERIENCE.md` Section 4 states transition durations (page 200ms, modal open 150ms, modal close 100ms, dropdown 100ms, toast 300ms, skeleton shimmer 1.5s) and the reduced-motion rule. Writers cite EXPERIENCE.md for motion behaviour and record the token gap here so the mockup task does not treat EXPERIENCE values as DESIGN.md tokens.
+DESIGN.md states no duration or easing tokens. Status: Unknown. Section 4 of EXPERIENCE.md in the BMAD planning set states transition durations (page 200ms, modal open 150ms, modal close 100ms, dropdown 100ms, toast 300ms, skeleton shimmer 1.5s) and the reduced-motion rule. Writers cite EXPERIENCE.md for motion behaviour and record the token gap here so the mockup task does not treat EXPERIENCE values as DESIGN.md tokens.
 
 ## 6. Component tokens the mockups consume
 
@@ -129,4 +129,4 @@ The mockup task builds frames M1 to M12 in [screens-reference.md](screens-refere
 
 ## Traceability and status note
 
-Writers trace every value in Sections 1 to 4 and 6 to 7 to `ideals/ReSys.AnyLock/bmad-output/DESIGN.md` Sections 1 to 3. Writers trace motion values to `ideals/ReSys.AnyLock/bmad-output/EXPERIENCE.md` Section 4. Writers mark each token Proposed because DESIGN.md is a design source and no built interface evidences the values. Writers record token approval as Unknown. No approver or approval date exists in the sources for this restatement.
+Writers trace every value in Sections 1 to 4 and 6 to 7 to Sections 1 to 3 of DESIGN.md in the BMAD planning set. Writers trace motion values to Section 4 of EXPERIENCE.md in the BMAD planning set. Writers mark each token Proposed because DESIGN.md is a design source and no built interface evidences the values. Writers record token approval as Unknown. No approver or approval date exists in the sources for this restatement.

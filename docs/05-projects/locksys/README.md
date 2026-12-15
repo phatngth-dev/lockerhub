@@ -1,21 +1,21 @@
 # LockSys Project Documentation
 
-This folder holds the full replacement documentation set for LockSys, the multi-tenant smart locker platform. Writers restated the set from the frozen ideals baseline and record SSSS locker code as implementation evidence. Readers start here and follow the reading order in the next section. Readers never need to open `ideals/` to get the substance of a requirement, and readers can still trace every requirement to its origin path.
+This folder holds the full replacement documentation set for LockSys, the multi-tenant smart locker platform. Writers restated the set from the frozen source baseline and record legacy locker code as implementation evidence. Readers start here and follow the reading order in the next section. Readers never need to open the frozen source archive to get the substance of a requirement, and readers can still trace every requirement to its origin label in words. Readers find full source paths in the [source freeze manifest](10-maintenance/source-freeze-manifest.md).
 
 ## Reading order
 
 1. [Project charter](00-governance/project-charter.md) states purpose, scope, constraints, and success measures.
 2. [Glossary](00-governance/glossary.md) defines the shared terms and identifier scheme.
-3. [SRS](01-requirements/srs.md) states every functional and non-functional requirement with its ideals source.
+3. [SRS](01-requirements/srs.md) states every functional and non-functional requirement with its frozen source label in words.
 4. [PRD](01-requirements/prd.md) states the product problem, personas, goals, and scope.
 5. [Use cases](01-requirements/use-cases.md) indexes the 91 use cases with titles, actors, and linked requirements.
 6. [Traceability matrix](01-requirements/traceability-matrix.md) links each requirement to its module file, story, and test hook.
 7. [Roadmap](02-planning/roadmap.md), [epics](02-planning/epics.md), and [release-plan.md](02-planning/release-plan.md) state the delivery sequence. [Risk register](02-planning/risk-register.md) states open risks.
-8. Module files under `modules/` carry full per-module content and dated SSSS evidence paths. All 15 module files landed in the module phase. This README states the module status plainly.
+8. Module files under `modules/` carry full per-module content and dated legacy code labels in words. All 15 module files landed in the module phase. This README states the module status plainly.
 
 ## Module status
 
-Every module claim stays Proposed until SSSS evidence or an approved decision raises it. The SRS restates the requirements for each module.
+Every module claim stays Proposed until legacy code evidence or an approved decision raises it. The SRS restates the requirements for each module.
 
 | Module file | Module | FR range | Status |
 |---|---|---|---|
@@ -42,7 +42,7 @@ Writers use one status per claim:
 
 | Status | Meaning |
 |---|---|
-| Implemented | SSSS source code at a dated snapshot evidences the claim |
+| Implemented | Legacy source code at a dated snapshot evidences the claim |
 | Verified | An identifiable source, configuration, or reproducible observation supports the claim |
 | Tested | A real test result exists and a record references it |
 | Approved | An authorized stakeholder accepted the claim and the record exists |
@@ -53,8 +53,8 @@ Writers use one status per claim:
 
 ## Sources and freeze rule
 
-SSSS code under `SSSS/Intern/` counts as evidence. Each dated snapshot supports Implemented at its own date, and module files record the lineage and date beside every evidence path. The `ideals/` set counts as the frozen source baseline. Writers restate from the frozen copies, preserve every source ID, and route changes through change requests and the contradiction log in `10-maintenance/`. Writers never edit the frozen `ideals/` files and never edit the frozen Task 1 files in `10-maintenance/` as part of restatement.
+Legacy code counts as evidence. Each dated snapshot supports Implemented at its own date, and module files record the lineage and date beside every evidence path. The frozen source archive counts as the frozen source baseline. Writers restate from the frozen copies, preserve every source ID, and route changes through change requests and the contradiction log in `10-maintenance/`. Writers never edit the frozen source files and never edit the frozen Task 1 files in `10-maintenance/` as part of restatement.
 
 ## Traceability and status note
 
-Writers trace each requirement from its ideals source path in the SRS to its module file, its story ID, and its test hook in the [traceability matrix](01-requirements/traceability-matrix.md). Module files add SSSS evidence paths. Writers mark unsupported claims Assumption or Unknown and conflicts Contradictory.
+Writers trace each requirement from its frozen source label in the SRS to its module file, its story ID, and its test hook in the [traceability matrix](01-requirements/traceability-matrix.md). Module files add legacy code labels in words. Writers mark unsupported claims Assumption or Unknown and conflicts Contradictory.

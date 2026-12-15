@@ -7,7 +7,7 @@ Reviewers: Technical Writer, QA Engineer, System Architect, Sponsor and Product 
 
 ## 1. Purpose and scope
 
-Writers maintain this set so a reader can trust every claim carries a source trace and an evidence status. Writers update a document in the same change that alters the requirement, design, contract, test hook, or procedure behind the document. Writers never edit the frozen ideals archive. Writers record conflicts in [contradiction-log.md](contradiction-log.md) and gaps in [known-gaps.md](known-gaps.md).
+Writers maintain this set so a reader can trust every claim carries a source trace and an evidence status. Writers update a document in the same change that alters the requirement, design, contract, test hook, or procedure behind the document. Writers never edit the frozen source archive. Writers record conflicts in [contradiction-log.md](contradiction-log.md) and gaps in [known-gaps.md](known-gaps.md).
 
 ## 2. Review cadence
 
@@ -19,7 +19,7 @@ The sources state no review calendar for this documentation set. Writers state t
 | Per release | Re-verify the [../06-verification/test-plans.md](../06-verification/test-plans.md) result statuses, update [../07-release/release-notes.md](../07-release/release-notes.md), and rerun the brief verification checks for this set | QA Engineer with Delivery Manager | Assumption |
 | Monthly | Review [contradiction-log.md](contradiction-log.md) and [known-gaps.md](known-gaps.md) for entries an owner can now close with evidence | Delivery Manager | Assumption |
 | Quarterly | Re-check the source freeze manifest hashes for the key specification files and confirm no frozen file changed silently | Technical Writer | Assumption |
-| On adoption of a new SSSS snapshot | Add the snapshot through a change request, update [source-freeze-manifest.md](source-freeze-manifest.md), and label every new evidence path with lineage and date | System Architect | Assumption, rule from design spec Section 3 |
+| On adoption of a new legacy code snapshot | Add the snapshot through a change request, update [source-freeze-manifest.md](source-freeze-manifest.md), and label every new evidence path with lineage and date | System Architect | Assumption, rule from design spec Section 3 |
 
 Writers record owner approval of this cadence as Unknown. No approver or approval date exists in the sources for this plan.
 
@@ -38,12 +38,12 @@ Writers mark a change Proposed until the decision section approves it. Writers m
 
 ## 4. Source freeze update rule
 
-Writers treat `ideals/` and `SSSS/` as read-only inputs. Writers record the frozen baseline in [source-freeze-manifest.md](source-freeze-manifest.md) with path, size, modified date, and SHA-256 hashes for the key specification files. Writers follow one update rule:
+Writers treat the frozen source archive and the legacy code archives as read-only inputs. Writers record the frozen baseline in [source-freeze-manifest.md](source-freeze-manifest.md) with path, size, modified date, and SHA-256 hashes for the key specification files. Writers follow one update rule:
 
 1. Writers add new source material only through an approved change request filed from [../../../02-templates/change-request.md](../../../02-templates/change-request.md).
 2. The approved change updates [source-freeze-manifest.md](source-freeze-manifest.md) in the same change: new path, size, modified date, hash where the manifest requires one, and the reason the material enters the baseline.
-3. Writers label every claim drawn from a new SSSS snapshot with the snapshot lineage date beside the path.
-4. Writers update [requirement-inventory.md](requirement-inventory.md) when a new snapshot or ideals file adds or removes a requirement identifier.
+3. Writers label every claim drawn from a new legacy code snapshot with the snapshot lineage date beside the path.
+4. Writers update [requirement-inventory.md](requirement-inventory.md) when a new snapshot or frozen source file adds or removes a requirement identifier.
 5. Writers never rewrite a frozen source file to match a restated document. Writers resolve drift through the change request and the contradiction log.
 
 ## 5. Contradiction and gap upkeep

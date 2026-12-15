@@ -1,6 +1,6 @@
 # LockSys UX Flows
 
-Status: Proposed. Writers restate the end-to-end user journeys from `ideals/ReSys.AnyLock/bmad-output/EXPERIENCE.md` (dated 2026-08-29) and the module files in `docs/05-projects/locksys/modules/`. Writers name the actor at each step, number the steps, and state the recovery path where a source states one. Writers mark step order Unknown where no source states a sequence. Writers claim no built interface.
+Status: Proposed. Writers restate the end-to-end user journeys from EXPERIENCE.md in the BMAD planning set (dated 2026-08-29) and the module files in `docs/05-projects/locksys/modules/`. Writers name the actor at each step, number the steps, and state the recovery path where a source states one. Writers mark step order Unknown where no source states a sequence. Writers claim no built interface. Readers find the full source path in the [source freeze manifest](../10-maintenance/source-freeze-manifest.md).
 
 Owner role: UX Researcher (`docs/01-roles/ux-researcher.md`).
 Reviewers: UI Designer, Frontend Engineer, Mobile Engineer, QA Engineer, Compliance and Privacy roles.
@@ -116,4 +116,4 @@ Writers restate the EXPERIENCE.md Section 4 and 5 rules that apply to every flow
 
 ## Traceability and status note
 
-Writers trace Journey 2, Journey 4, the authentication table, and the payment table to `ideals/ReSys.AnyLock/bmad-output/EXPERIENCE.md`. Writers trace each numbered step to the FR identifiers cited in the section head. Writers mark every flow Proposed because no built interface evidences the steps. Writers record UX research validation as not run. The UX Researcher validates each flow with participants under the ux-research-plan template before writers mark any step Verified.
+Writers trace Journey 2, Journey 4, the authentication table, and the payment table to EXPERIENCE.md in the BMAD planning set. Writers trace each numbered step to the FR identifiers cited in the section head. Writers mark every flow Proposed because no built interface evidences the steps. Writers record UX research validation as not run. The UX Researcher validates each flow with participants under the ux-research-plan template before writers mark any step Verified.

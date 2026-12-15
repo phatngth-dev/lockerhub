@@ -45,4 +45,4 @@ Writer states migration tooling in [tool name], naming rules in [naming rule], b
 
 ## Traceability and status note
 
-Writer traces each entity to SRS requirements in [requirement IDs], ADRs in [ADR paths], API schemas in [api-contract path], and SSSS evidence in [evidence paths with snapshot dates]. Writer marks unbuilt schemas Proposed and modelling conflicts Contradictory. Writer records the model version in [version] here.
+Writer traces each entity to SRS requirements in [requirement IDs], ADRs in [ADR paths], API schemas in [api-contract path], and legacy code evidence in [evidence labels with lineage and snapshot dates in words; full paths live in the source freeze manifest]. Writer marks unbuilt schemas Proposed and modelling conflicts Contradictory. Writer records the model version in [version] here.

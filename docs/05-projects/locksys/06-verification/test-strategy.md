@@ -3,7 +3,7 @@
 Governing standard: ISO/IEC/IEEE 29119 series, test documentation. Writers structure this strategy on the test strategy template in `docs/02-templates/test-strategy.md` without stating unverified section numbers.
 Owner role: QA Engineer (`docs/01-roles/qa-engineer.md`).
 Reviewers: System Architect, Business Analyst, Security Engineer, DevOps and SRE, Delivery Manager, Sponsor and Product Owner roles.
-Status: Proposed. Writers restated this strategy from the v2 test strategy in `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/06-verification/test-strategy.md` and from the 15 per-module test strategies in `ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/`. Writers consolidate the module strategies here and keep the detail in [test-plans.md](test-plans.md).
+Status: Proposed. Writers restated this strategy from the v2 test strategy in the frozen source archive and from the 15 per-module test strategies in the ways-of-work catalog in the frozen source archive. Readers find full source paths in the [source freeze manifest](../10-maintenance/source-freeze-manifest.md). Writers consolidate the module strategies here and keep the detail in [test-plans.md](test-plans.md).
 
 ## 1. Purpose and quality goals
 

@@ -66,4 +66,4 @@ Writer lists dependencies in [dependency, owner, needed date] and links risks in
 
 ## Traceability and status note
 
-Writer traces each PRD capability to a stakeholder need or research finding, to SRS requirements in [SRS path], and to stories in [story index path]. Writer marks claims Implemented only with SSSS or release evidence and marks conflicts Contradictory. Writer records the sponsor approval date and version in [version] here.
+Writer traces each PRD capability to a stakeholder need or research finding, to SRS requirements in [SRS path], and to stories in [story index path]. Writer marks claims Implemented only with legacy code or release evidence and marks conflicts Contradictory. Writer cites lineage and date in words; the source freeze manifest holds full paths. Writer records the sponsor approval date and version in [version] here.

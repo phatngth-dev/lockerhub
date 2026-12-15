@@ -1,8 +1,8 @@
 # Documentation Plan: LockSys
 
-This plan governs the LockSys documentation home in `docs/05-projects/locksys/`. Writers organize the home for a solo developer first, with optional agent support and named framework roles in `docs/01-roles/`. Writers restate requirement, story, architecture, and module content into this structure from the frozen ideals baseline and leave the frozen sources unchanged.
+This plan governs the LockSys documentation home in `docs/05-projects/locksys/`. Writers organize the home for a solo developer first, with optional agent support and named framework roles in `docs/01-roles/`. Writers restate requirement, story, architecture, and module content into this structure from the frozen source baseline and leave the frozen sources unchanged.
 
-The documentation home does not evidence an implemented platform. The v2 codebase scan in the frozen set reports no application source in that tree. SSSS locker trees under `SSSS/Intern/` supply implementation evidence at dated snapshots, and module files cite those paths claim by claim. Writers refresh the evidence picture when module recon lands.
+The documentation home does not evidence an implemented platform. The v2 codebase scan in the frozen set reports no application source in that tree. Legacy locker code lineages supply implementation evidence at dated snapshots, and module files cite lineage and date in words claim by claim. Readers find full paths in the [source freeze manifest](../10-maintenance/source-freeze-manifest.md). Writers refresh the evidence picture when module recon lands.
 
 ## Documentation map
 
@@ -31,9 +31,9 @@ Writers use the source best suited to each claim:
 
 | Claim | Evidence to use |
 |---|---|
-| Current implemented behavior | SSSS application source, configuration, migrations, and tests at dated snapshots |
+| Current implemented behavior | Legacy application source, configuration, migrations, and tests at dated snapshots |
 | Approval or project decision | A recorded decision plus evidence that the authorized owner approved it |
-| Planned behavior | Project context, SPEC and PRD, epics, stories, architecture and design material, and module plans in the frozen ideals set |
+| Planned behavior | Project context, SPEC and PRD, epics, stories, architecture and design material, and module plans in the frozen source archive |
 | Documentation workflow | This plan and the framework guides in `docs/00-framework/` |
 
 A generated plan counts as no owner approval. Where sources disagree, writers retain both statements, mark the item Contradictory, and record the evidence or authorized decision needed to resolve it in `10-maintenance/contradiction-log.md`. Writers never silently prefer a newer, more detailed, or more convenient document.
@@ -96,7 +96,7 @@ For standards and compliance, writers assess each framework separately, verify d
 
 ## Maintenance
 
-Writers review this home when any item changes: project scope, requirements, authorized decisions, or terminology; SSSS source, configuration, migrations, tests, or deployment evidence; story IDs, statuses, dependencies, or module plans; a relevant standard edition or applicability record; or a section owner, location, or canonical source. Writers update the affected guide and the project README in the same change. Writers add no section solely to make the tree look complete.
+Writers review this home when any item changes: project scope, requirements, authorized decisions, or terminology; legacy source, configuration, migrations, tests, or deployment evidence; story IDs, statuses, dependencies, or module plans; a relevant standard edition or applicability record; or a section owner, location, or canonical source. Writers update the affected guide and the project README in the same change. Writers add no section solely to make the tree look complete.
 
 ## Current next planning milestone
 
@@ -104,4 +104,4 @@ The sequencing record lists story 1.1.create-tenant as ready-for-dev. Writers tr
 
 ## Traceability and status note
 
-Writers trace this plan to the v2 documentation plan in `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/00-governance/documentation-plan.md` and to the framework document control rules in `docs/00-framework/document-control.md`. Writers mark the plan Approved only with a recorded owner approval.
+Writers trace this plan to the v2 documentation plan in the frozen source archive and to the framework document control rules in `docs/00-framework/document-control.md`. Writers mark the plan Approved only with a recorded owner approval.

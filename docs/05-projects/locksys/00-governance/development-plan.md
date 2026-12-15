@@ -1,6 +1,6 @@
 # Development Plan: LockSys Solo Developer With Agent Support
 
-Status: Proposed working method. Writers organize how one human builds LockSys with optional agent help. The plan states no schedule and claims no capacity or velocity. Restatement source: `ideals/ReSys.AnyLock/projects/ReSys.AnyLockv2/docs/00-governance/development-plan.md`. Related: [documentation-plan.md](documentation-plan.md), the [roadmap](../02-planning/roadmap.md), and the role guides in `docs/01-roles/`.
+Status: Proposed working method. Writers organize how one human builds LockSys with optional agent help. The plan states no schedule and claims no capacity or velocity. Restatement source: the v2 development plan in the frozen source archive. Readers find the full path in the [source freeze manifest](../10-maintenance/source-freeze-manifest.md). Related: [documentation-plan.md](documentation-plan.md), the [roadmap](../02-planning/roadmap.md), and the role guides in `docs/01-roles/`.
 
 ## Operating model
 
@@ -19,7 +19,7 @@ Agents never approve scope, change an ADR, mark a story done, or claim complianc
 
 ## Story lifecycle
 
-Statuses follow `ideals/ReSys.AnyLock/bmad-output/sprint-status.yaml`: backlog, ready-for-dev, in-progress, review, done. Story files lock acceptance criteria, dev notes, and testing guidance. Only the planning workflow changes locked content, through a decision log entry.
+Statuses follow the BMAD sprint status document in the frozen source archive: backlog, ready-for-dev, in-progress, review, done. Story files lock acceptance criteria, dev notes, and testing guidance. Only the planning workflow changes locked content, through a decision log entry.
 
 1. Select: the developer takes the next unblocked story from the [roadmap](../02-planning/roadmap.md). The sources name story 1.1.create-tenant as the first ready-for-dev story.
 2. Read: the developer reads the story file, its FRs in the [SRS](../01-requirements/srs.md), the module file when it exists, and the relevant ADRs.

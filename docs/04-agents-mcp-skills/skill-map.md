@@ -30,7 +30,7 @@ This map states when each installed skill fires, what the skill reads, what the 
 
 ## Appendix: specv2 identifier mapping (AG-06)
 
-Writers map each identifier in Section 3 of `ideals/ReSys.AnyLock/specv2.md` to a role guide in `docs/01-roles/` and to a firing skill from the main table in this file. Writers mark a row retired, no equivalent when no role guide carries the responsibility as a primary duty. Writers list a split equivalent when two guides share the responsibility.
+Writers map each identifier in Section 3 of the specv2 document in the frozen source archive to a role guide in `docs/01-roles/` and to a firing skill from the main table in this file. Writers mark a row retired, no equivalent when no role guide carries the responsibility as a primary duty. Writers list a split equivalent when two guides share the responsibility. Readers find the full archive path in the [source freeze manifest](../05-projects/locksys/10-maintenance/source-freeze-manifest.md).
 
 | specv2 ID | specv2 agent (Section 3) | Role guide in docs/01-roles/ | Firing skill | Mapping note |
 |---|---|---|---|---|
