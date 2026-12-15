@@ -15,6 +15,8 @@ next_phase: "06 - System Architecture and ADRs"
 
 # LockSys Phase Handoff: Phase 05
 
+> Superseded pointer (Phase 15 integration): the Phase 05 design folders named in this handoff moved to the rebuilt design pack under `design/`. Readers follow `design/README.md` and `design/docs/screen-inventory.md` for the current screens and frames. This handoff stays as the Phase 05 acceptance record.
+
 ## 1. Executive outcome
 
 - What was completed: Writers produced the multi-surface UX package: surface map, information architecture, role navigation and permission matrix, design system rationale, a validated 93-token dictionary, a 24-component inventory, a 57-screen inventory, five journey maps, four new native OpenPencil frames with PNG and PDF exports, a prototype board note, an accessibility review, and the export manifest.
@@ -130,7 +132,7 @@ Phase 05 recorded no approved product decision and changed no canonical log entr
 
 - Required inputs: this handoff; VIS-MANIFEST alias map; UX-DESIGN-TOKENS; offline and evidence-ladder wording rules.
 - Required decisions: none blocking entry. DEC-P00-01 gates client-boundary lock in Phase 06 and 07.
-- Documents to read: [../docs/10-ux-and-design/design-system.md](../docs/10-ux-and-design/design-system.md), [../docs/10-ux-and-design/screen-inventory.md](../docs/10-ux-and-design/screen-inventory.md), [../docs/17-visual-delivery/export-manifest.md](../docs/17-visual-delivery/export-manifest.md), Phase 06 prompt in the prompt pack.
+- Documents to read: [../docs/10-ux-and-design/design-system.md](../design/docs/design-system.md), [../docs/10-ux-and-design/screen-inventory.md](../design/docs/screen-inventory.md), [../docs/17-visual-delivery/export-manifest.md](../design/docs/export-manifest.md), Phase 06 prompt in the prompt pack.
 - Specialist agents to activate: A5, A6, A7, A9, A10, A11, A12, A16 per the master orchestrator table.
 - Known constraints: documentation-only scope; one writer per document; frames prove content and states, never product behaviour; per-model hardware proof stays Unknown.
 - Explicit out-of-scope items: Phase 06 architecture ADRs, prototype click behaviour in product code, any code or configuration change.

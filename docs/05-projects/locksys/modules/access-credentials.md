@@ -6,7 +6,7 @@ Epic and requirements anchor: Epic 4, FR-018, FR-019, FR-020, FR-021, FR-022, FR
 
 ## Purpose
 
-End User presents a credential at a kiosk or reader, and the access module validates the credential and logs the event. PIN validation takes a 6-digit PIN and answers inside 200 ms. QR validation checks a JWT-bearing code inside 200 ms. RFID tag validation answers inside 200 ms. Biometric validation answers inside 500 ms. Brute-force protection counts failures: 5 failures lock the account for 30 minutes, 10 failures revoke the credential, lockout alerts go out, and success resets counters. Guest passes carry a time window, notify the host, and write access logs. Revocation ends the credential and active sessions at once, logs the event, and blocks reactivation.
+End User presents a credential at a kiosk or reader, and the access module validates the credential and logs the event. PIN validation takes a 6-digit PIN and answers inside 200 ms (Proposed target). QR validation checks a JWT-bearing code inside 200 ms (Proposed target). RFID tag validation answers inside 200 ms (Proposed target, Section 2 boundary). Biometric validation answers inside 500 ms. Brute-force protection counts failures: 5 failures lock the account for 30 minutes, 10 failures revoke the credential, lockout alerts go out, and success resets counters. Guest passes carry a time window, notify the host, and write access logs. Revocation ends the credential and active sessions at once, logs the event, and blocks reactivation.
 
 
 ## Actors

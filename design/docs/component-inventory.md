@@ -20,7 +20,7 @@ last_reviewed: "2026-12-15"
 
 # LockSys Component Inventory (UX-COMP)
 
-Status: Proposed. The Frontend and Accessibility Architect (A8) owns this inventory. The Product and Business Analyst (A3) and the Documentation Architect (A0) review this inventory. Writers trace each row to the [design system](design-system.md) (UX-DESIGN), the [design tokens document](../05-projects/locksys/04-design/design-tokens.md), and the [security, privacy, safety, and accessibility requirements](../../docs/04-requirements/security-privacy-safety-accessibility-requirements.md). Writers claim no built component and no accessibility compliance from this inventory.
+Status: Proposed. The Frontend and Accessibility Architect (A8) owns this inventory. The Product and Business Analyst (A3) and the Documentation Architect (A0) review this inventory. Writers trace each row to the [design system](design-system.md) (UX-DESIGN), the [design tokens document](../mockups/design-tokens.json), and the [security, privacy, safety, and accessibility requirements](../../docs/04-requirements/security-privacy-safety-accessibility-requirements.md). Writers claim no built component and no accessibility compliance from this inventory.
 
 ## 1. How to read this inventory
 
@@ -90,7 +90,7 @@ Writers record the gaps a screen phase must close. Each gap names the component 
 
 ## 4. Traceability and status note
 
-Writers trace component rules to the [design system](design-system.md) Sections 2 to 9 and to the token values in the [design tokens document](../05-projects/locksys/04-design/design-tokens.md) Sections 1 to 7 through the token file named in the design system. Writers trace accessibility notes to A11Y-001 to A11Y-010, denial and credential notes to SEC-002, SEC-003, SEC-004, SEC-006 to SEC-009, SEC-011 to SEC-016, SEC-019, SEC-021, SEC-023, SEC-025, and SEC-026, safety notes to SAF-002, SAF-003, and SAF-005, and privacy notes to PRI-001 and PRI-008 in the [security, privacy, safety, and accessibility requirements](../../docs/04-requirements/security-privacy-safety-accessibility-requirements.md). Writers trace frame references to the [mockup README](../mockup/README.md) frame inventory: M1 to M12, W1, W2, A1 to A4, and C1.
+Writers trace component rules to the [design system](design-system.md) Sections 2 to 9 and to the token values in the [design tokens document](../mockups/design-tokens.json) Sections 1 to 7 through the token file named in the design system. Writers trace accessibility notes to A11Y-001 to A11Y-010, denial and credential notes to SEC-002, SEC-003, SEC-004, SEC-006 to SEC-009, SEC-011 to SEC-016, SEC-019, SEC-021, SEC-023, SEC-025, and SEC-026, safety notes to SAF-002, SAF-003, and SAF-005, and privacy notes to PRI-001 and PRI-008 in the [security, privacy, safety, and accessibility requirements](../../docs/04-requirements/security-privacy-safety-accessibility-requirements.md). Writers trace frame references to the [mockup README](../README.md) frame inventory: M1 to M12, W1, W2, A1 to A4, and C1.
 
 Writers mark each row Proposed. Approval record: none. Approver: Unknown. Test evidence: none. Product implementation evidence in the tracked repository: none.
 

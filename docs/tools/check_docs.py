@@ -29,14 +29,15 @@ def read(p):
 def gate_link():
     bad = []
     checked = 0
-    for md in DOCS.rglob("*.md"):
+    scan_roots = [DOCS, ROOT / "design", ROOT / "_handoffs"]
+    for md in [m for r in scan_roots for m in r.rglob("*.md")]:
         for target in re.findall(r"\]\(([^)]+)\)", read(md)):
             t = target.strip().split("#")[0].strip()
             if not t or t.startswith(("http://", "https://", "mailto:")):
                 continue
             checked += 1
             if not (md.parent / t).exists():
-                bad.append(f"{md.relative_to(DOCS)} -> {target}")
+                bad.append(f"{md.relative_to(ROOT)} -> {target}")
     report("G-LINK", not bad, f"{checked} links checked" + ("" if not bad else f", broken: {bad[:8]}"))
 
 
@@ -101,6 +102,32 @@ def gate_trace():
     report("G-TRACE", rows and not fails, f"{len(rows)} rows sampled all, fails={fails[:8]}")
 
 
+
+def gate_frontmatter():
+    # YAML-front-matter regime applies to phase deliverable folders; templates,
+    # role guides, framework pages, and historical records use body headers
+    # (exemption register in docs/00-framework/document-control.md).
+    roots = ["docs/00-governance", "docs/01-product", "docs/02-business-analysis",
+             "docs/03-domain", "docs/04-requirements", "docs/05-architecture",
+             "docs/07-data", "docs/08-interfaces", "docs/09-hardware",
+             "docs/11-application-engineering", "docs/12-security",
+             "docs/13-privacy-compliance", "docs/14-quality",
+             "docs/15-platform-operations", "docs/16-commercial",
+             "docs/18-support", "docs/19-user-guides", "docs/20-release-maintenance",
+             "docs/_audit", "design/docs", "_handoffs"]
+    missing = []
+    total = 0
+    for r in roots:
+        for md in sorted((ROOT / r).rglob("*.md")):
+            if md.name == "README.md":
+                continue
+            total += 1
+            head = read(md).lstrip()
+            if not head.startswith("---"):
+                missing.append(str(md.relative_to(ROOT)))
+    report("G-FRONTMATTER", not missing, f"{total} files checked, missing={missing[:8]}")
+
+
 def gate_mockup():
     pngs = sorted((ROOT / "design/mockups/screens").glob("*.png"))
     pdf = ROOT / "design/mockups/locksys-design-pack.pdf"
@@ -123,6 +150,7 @@ def main():
     gate_trace()
     print("G-PROSE: SKIP (manual stop-slop pass, recorded in plan Verification record)")
     gate_mockup()
+    gate_frontmatter()
     gate_pdf()
     failed = [g for g, ok in results if not ok]
     print("OVERALL:", "FAIL " + ",".join(failed) if failed else "PASS (G-PROSE manual)")

@@ -75,6 +75,7 @@ The Incident Commander assigns SEV-1 to SEV-4 per the [quality gates and release
 | Custody chain continuity | Each restored chain starts at registration with append order preserved and zero edited event | Chain check result per item class |
 | Tenant isolation negatives | Zero production tenant records under the test identity. Zero test tenant records under a foreign identity | Query identities, result counts, timestamps |
 | Credential state | A revoked credential in restored records stays revoked after restore. Zero credential reactivates from a restored record per QA-RESIL Section 5 | Revoked-state check result per credential class in scope |
+| Post-backup replay | Replay revocation and anonymization records issued after the backup point into the isolated restore. Block promotion on any open replay line. Book the replay count (records replayed, records rejected, open lines) in the evidence record. | A9-data-multitenancy-architect reviews the replay list; A13-privacy-compliance-specialist reviews anonymization replay |
 | Secret values | Zero secret value in restore logs, drill records, or report lines per SEC-026 in SEC-IR | Log review line with reviewer role |
 
 Checksum algorithm values read Unknown per DATA-MIGRATION Section 6. Writers book checksum fields as Unknown where a source record states no algorithm.

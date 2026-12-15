@@ -35,3 +35,7 @@ Teams follow one governing standard per document type (see the overlap rules in 
 - Test documents follow the ISO/IEC/IEEE 29119 series.
 - User and admin guides follow ISO/IEC/IEEE 26514.
 - Document management itself follows ISO/IEC/IEEE 15289.
+
+## Header regimes (Phase 15 integration)
+
+Writers use two header regimes. Phase deliverable folders carry YAML front matter and pass gate G-FRONTMATTER in `docs/tools/check_docs.py`. Restated project documents, role guides, templates, and framework pages carry body headers (title, status line, owner role in prose) under an exemption register held here: body-header documents name owner and status in the opening lines and editors add YAML headers only on substantive rewrite. The gate counts YAML-regime files and fails on any missing header inside YAML-regime folders.

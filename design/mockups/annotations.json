@@ -246,11 +246,11 @@
       "module": "MOD-04 Access (kiosk)",
       "frame": "22 Kiosk PIN lockout (SCR-KIOSK-012)",
       "requirements": [
-        "BR-15 lockout",
-        "SM-CRED locked",
-        "SEC-009"
+        "BR-15",
+        "SEC-007",
+        "SM-CRED locked"
       ],
-      "business": "Three wrong PINs lock the credential. Lockout duration stays Unknown tenant policy. Session data wipes on lockout and idle expiry.",
+      "business": "Lockout follows BR-15 and SEC-007: 5 failed presentations lock the credential for 30 minutes; 10 failures revoke it. Lockout window counting rules stay tenant policy. Session data wipes on lockout and idle expiry.",
       "ui": "Fluent 2 big touch keypad, masked PIN dots, high-contrast warning panel."
     },
     "23-state-gallery-web": {

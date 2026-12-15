@@ -38,22 +38,22 @@ Writers take assignment, custody, credential, and billing substance from the [en
 
 **Processes.** PROC labels name Phase 02 processes in words:
 
-| Label | Process |
-|---|---|
-| PROC-ONBOARD | Tenant onboarding |
-| PROC-DEPLOY | Locker deployment and provisioning |
-| PROC-DEPOSIT | Item deposit |
-| PROC-PICKUP | Recipient pickup |
-| PROC-RENT | Rental and reservation |
-| PROC-CUSTODY | Custody transfer |
-| PROC-RETURN | Returns |
-| PROC-CRED | Credential lifecycle |
-| PROC-MAINT | Maintenance |
-| PROC-INCIDENT | Incident and emergency handling |
-| PROC-BILL | Billing |
-| PROC-OFFBOARD | Tenant offboarding |
+| Label | Process | Numeric (Phase 02 catalog) |
+|---|---|---|
+| PROC-ONBOARD | Tenant onboarding | PROC-01 |
+| PROC-DEPLOY | Locker deployment and provisioning | PROC-02 (facility) and PROC-03 (device) |
+| PROC-DEPOSIT | Item deposit | PROC-04 |
+| PROC-PICKUP | Recipient pickup | PROC-05 |
+| PROC-RENT | Rental and reservation | PROC-06 |
+| PROC-CUSTODY | Custody transfer | PROC-07 |
+| PROC-RETURN | Returns | PROC-08 |
+| PROC-CRED | Credential lifecycle | PROC-09 |
+| PROC-MAINT | Maintenance | PROC-10 |
+| PROC-INCIDENT | Incident and emergency handling | PROC-11 |
+| PROC-BILL | Billing | PROC-12 |
+| PROC-OFFBOARD | Tenant offboarding | PROC-13 |
 
-Checker note for parallel writers: Phase 02 writers produce sibling documents in the same run. The process catalog writer mints numeric process identifiers. A0 reconciles each PROC label here to the numeric identifier at the phase gate. Writers link no sibling Phase 02 file from this catalog until the gate confirms the sibling path. Link checks on sibling files stay transient during the parallel run.
+Mapping published at Phase 15 integration (A19 F-03). Writers cite the numeric identifier beside the word label in every new trace.
 
 ## 1. Compartment assignment
 

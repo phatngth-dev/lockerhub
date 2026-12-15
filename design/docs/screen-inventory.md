@@ -32,7 +32,7 @@ Status: Proposed. The Frontend and Accessibility Architect (A8) owns this invent
 
 Writers inventory every screen the five v1 journeys need, plus the exception screens the journeys force. Journey maps in the `journeys/` folder next to this inventory restate the Phase 02 journeys UJ-01 to UJ-05 in step form and cite screen IDs from this inventory. The [user journeys catalog](../../docs/02-business-analysis/user-journeys.md) (UJ-CAT) owns journey content. The [service blueprints](../../docs/02-business-analysis/service-blueprints.md) (SB-CAT) own surface sequences and evidence records. The [acceptance criteria catalogue](../../docs/04-requirements/acceptance-criteria.md) (AC-CAT) owns testable pass conditions, including the hardware-in-loop flags on door steps. The [security, privacy, safety, and accessibility requirements catalogue](../../docs/04-requirements/security-privacy-safety-accessibility-requirements.md) (SEC-CAT) mints the SEC, SAF, and A11Y identifiers this inventory cites. The [persona and role catalog](../../docs/01-product/persona-role-catalog.md) (PRC-CAT) owns ACT-01 to ACT-12 and ASTAKE-INT-01. Readers find full source paths in the [source freeze manifest](../../docs/05-projects/locksys/10-maintenance/source-freeze-manifest.md).
 
-Writers reuse the frame specifications M1 to M12 in the [screens reference](../05-projects/locksys/04-design/screens-reference.md) and the rendered frames in the [mockup README](../mockup/README.md). Writers reference existing frames in the frame column and draw no frame in this inventory. The Phase 05 mockup builder draws each screen this inventory marks "new frame in Phase 05 mockups". Writers mark four screens as mandatory new frames: operator deposit confirmation (SCR-OPS-004), recipient pickup ladder (SCR-REC-007), office exception queue (SCR-OFF-012), and offline queue (SCR-OPS-006).
+Writers reuse the frame specifications M1 to M12 in the [screens reference](screen-inventory.md) and the rendered frames in the [mockup README](../README.md). Writers reference existing frames in the frame column and draw no frame in this inventory. The Phase 05 mockup builder draws each screen this inventory marks "new frame in Phase 05 mockups". Writers mark four screens as mandatory new frames: operator deposit confirmation (SCR-OPS-004), recipient pickup ladder (SCR-REC-007), office exception queue (SCR-OFF-012), and offline queue (SCR-OPS-006).
 
 Checker note for parallel writers: Phase 05 writers produce sibling UX files in the same run. Writers link no sibling Phase 05 file from this inventory except the journey maps named in Section 2. The coordinator reruns `python3 docs/tools/check_docs.py` at integration before any commit claim.
 
@@ -200,3 +200,21 @@ Approval record: none. Approver: Unknown. Date: 2026-12-15. Writers mark the inv
 | 21-pickup-door-failed.png | SCR-REC-012 (new) | Recipient, Material 3 phone |
 | 22-kiosk-pin-lockout.png | SCR-KIOSK-012 (new) | Kiosk, Fluent 2 |
 | 23-state-gallery-web.png | SCR-OFF-030 (new) | Office web, Material 3 adaptive |
+
+Promoted appendix screens (Phase 15 integration, frame-existence promotion; A8 owns, A4 reviews):
+
+| Screen ID | Screen | Role | Task and entry | States | Frame file | Traces |
+|---|---|---|---|---|---|---|
+
+| SCR-OFF-023 | Tenants onboarding wizard (frame 12) | Tenant admin, platform admin | Enter tenant, facilities, devices, review | Loading, validation error, success | 12-tenants-onboarding.png | PROC-01..03 |
+| SCR-OFF-024 | Facilities and device registry (frame 13) | Site manager, integrator | Inspect hierarchy and device health | Empty tree, offline device stale state | 13-facilities-devices.png | SM-DEVICE |
+| SCR-OFF-025 | Credentials and revocation (frame 14) | Tenant admin, security | Issue and revoke credentials | Revoked confirm, expired state | 14-credentials-revocation.png | FR-024, KPI-06 |
+| SCR-OFF-026 | Billing invoices (frame 15) | Finance manager | Review invoice and breakdown | Issued, paid, credit note states | 15-billing-invoices.png | MOD-10, MOD-15 |
+| SCR-OFF-027 | Maintenance work orders (frame 16) | Site manager, technician | Dispatch and execute work orders | Scheduled, in-progress, awaiting parts | 16-maintenance-workorders.png | SM-MAINT |
+| SCR-OFF-028 | Identity, users, and roles (frame 17) | Tenant admin | Manage users, roles, MFA state | Pending MFA, read-only scope | 17-identity-users.png | SEC rows |
+| SCR-OFF-029 | Integrations and webhooks (frame 18) | Integrator, tenant admin | Register endpoints, inspect delivery log | Failing endpoint, retry states | 18-integrations-webhooks.png | C-40 split |
+| SCR-OPS-010 | Notifications centre (frame 19) | Operator, recipient | Read and act on notices | Unread, action-required states | 19-notifications.png | MOD-12 |
+| SCR-OPS-011 | Deposit jammed-door variant (frame 20) | Courier | Recover a halted deposit safely | Jammed, unconfirmed custody | 20-deposit-jammed.png | EX-03, SM-DOOR |
+| SCR-REC-012 | Pickup door-failed variant (frame 21) | Recipient | Recover a failed pickup | Door failed, credential still valid | 21-pickup-door-failed.png | EX-03, EX-06 |
+| SCR-KIOSK-012 | Kiosk PIN lockout (frame 22) | Walk-up customer | Authenticate under lockout rule | Wrong PIN, locked, wipe on timeout | 22-kiosk-pin-lockout.png | BR-15, SM-CRED |
+| SCR-OFF-030 | State gallery web (frame 23) | Designer, engineer | Ship loading/empty/error/offline/denied/expired specimens | Six state specimens | 23-state-gallery-web.png | A11Y rows |

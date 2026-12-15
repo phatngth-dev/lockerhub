@@ -43,6 +43,8 @@ Both owners sign acceptance here: Outgoing owner [name and date]. Incoming owner
 - Writer schedules a follow-up review in [review date] and logs unresolved items as actions.
 - Incoming owner confirms each transferred item during the meeting and records gaps in the handover notes.
 
+Status note: writers use Accepted for package acceptance under the phase orchestrator completion rules (deliverables exist, gates pass, open items recorded). Accepted claims zero sponsor approval of product content; approval needs a named approver with a date in the decision log.
+
 ## Traceability and status note
 
 Writer traces transferred scope to SRS baseline in [SRS path], SAD in [SAD path], release record in [release-notes path], and risk register in [risk-register path]. Writer marks unverified readiness claims Unknown and disputed ownership Contradictory. Writer records acceptance signatures and date in section 7 here.

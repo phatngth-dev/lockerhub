@@ -26,7 +26,7 @@ Readers start with the framework files, then follow the role group order, then o
 - #link("03-prompts/")[03-prompts/]: prompt phrase library, indexed by role, document, and MCP or skill. Entry files: #link("03-prompts/README.md")[README.md], #link("03-prompts/by-role.md")[by-role.md], #link("03-prompts/by-document.md")[by-document.md], #link("03-prompts/by-mcp-skill.md")[by-mcp-skill.md].
 - #link("04-agents-mcp-skills/")[04-agents-mcp-skills/]: agent orchestration, MCP map, skill map, and verification gates. Entry files: #link("04-agents-mcp-skills/orchestration.md")[orchestration.md], #link("04-agents-mcp-skills/mcp-map.md")[mcp-map.md], #link("04-agents-mcp-skills/skill-map.md")[skill-map.md], #link("04-agents-mcp-skills/verification-gates.md")[verification-gates.md].
 - #link("05-projects/locksys/")[05-projects/locksys/]: the LockSys example project built with this framework. Entry file: #link("05-projects/locksys/README.md")[README.md].
-- #link("mockup/")[mockup/]: OpenPencil screen exports land here after the mockup phase (see the entry file for current status). Entry file: #link("mockup/README.md")[README.md].
+- #link("mockup/")[mockup/]: OpenPencil screen exports land here after the mockup phase (see the entry file for current status). Entry file: #link("../design/README.md")[README.md].
 - #link("pdf/")[pdf/]: the team PDF pack and the build script. Entry file: #link("pdf/README.md")[README.md].
 
 == Reading order per role group
@@ -84,7 +84,7 @@ Readers start with the framework files, then follow the role group order, then o
 + #link("00-framework/standards-register.md")[Standards register]: 9241-210 governs human-centred design; WCAG 2.2 governs interface accessibility.
 + #link("01-roles/ux-researcher.md")[ux-researcher.md] and #link("01-roles/ui-designer.md")[ui-designer.md]: research findings, visual system, screens, and tokens.
 + #link("02-templates/ux-research-plan.md")[ux-research-plan.md]: research plan template.
-+ #link("05-projects/locksys/04-design/screens-reference.md")[screens-reference.md] and #link("05-projects/locksys/04-design/design-tokens.md")[design-tokens.md]: LockSys frame inventory M1 to M12 and token tables for the mockup phase.
++ #link("../design/docs/screen-inventory.md")[screens-reference.md] and #link("../design/mockups/design-tokens.json")[design-tokens.md]: LockSys frame inventory M1 to M12 and token tables for the mockup phase.
 
 === Security Engineer
 

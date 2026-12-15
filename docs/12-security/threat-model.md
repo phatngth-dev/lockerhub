@@ -142,17 +142,17 @@ Physical outcome rules in the Proposed design: door completion on observed door 
 | 3 | Partner leg contract form and key values (SEC-005 against ARCH-TRUST BC-04) | A12-security-architect with A11 input | THR-08, THR-09, THR-21 |
 | 4 | Token lifetimes, refresh rotation and reuse detection, signing key rotation, password hashing | Security Consultant function proposes; Security Engineer function approves with A12 review | THR-01, THR-02, THR-03, THR-20 |
 | 5 | Controller certificate expiry, rotation window, revocation latency, and duplicate session thresholds | A10-iot-hardware-architect with A12 review | THR-13, THR-28 |
-| 6 | Door command expiry duration, dedup retention, and payload signing per device profile | A10-iot-hardware-architect with A12 review | THR-14, THR-15, THR-16 |
-| 7 | Support elevation approver and expiry duration | A12-security-architect | THR-24, THR-33 |
-| 8 | Per-model sensor, tamper, break-glass, timer, and power-loss values | A10-iot-hardware-architect through device profile records | THR-16, THR-18, THR-19, THR-31 |
-| 9 | Monitoring thresholds, rate limits, shed limits, and circuit-breaker values | A12-security-architect with operations input | THR-31, THR-32, THR-26 |
+| 6 | Tenant connector, restore-poisoning, and privacy-harm threats THR-34 to THR-40 (QA-SECTEST Section 6) | A12-security-architect with A11 (connectors) and A13 (privacy) | THR-34 to THR-40 |
+| 7 | Door command expiry duration, dedup retention, and payload signing per device profile | A10-iot-hardware-architect with A12 review | THR-14, THR-15, THR-16 |
+| 8 | Support elevation approver and expiry duration | A12-security-architect | THR-24, THR-33 |
+| 9 | Per-model sensor, tamper, break-glass, timer, and power-loss values | A10-iot-hardware-architect through device profile records | THR-16, THR-18, THR-19, THR-31 |
+| 10 | Monitoring thresholds, rate limits, shed limits, and circuit-breaker values | A12-security-architect with operations input | THR-31, THR-32, THR-26 |
 
 Writers trace THR-01 to THR-03 to SEC-001, SEC-002, and SEC-010. Writers trace THR-04 and THR-05 to SEC-003, SEC-006, SEC-007, and SEC-008. Writers trace THR-06 and THR-07 to SEC-004 and SEC-017. Writers trace THR-08 and THR-09 to SEC-005 and SEC-011. Writers trace THR-10 to THR-12 to SEC-005 and SEC-024. Writers trace THR-13 to THR-16 to SEC-020, SEC-021, SEC-022, and SEC-023 with INV-24 to INV-28. Writers trace THR-17 to THR-19 to SEC-003, SEC-016, INV-29, SAF-003, and SAF-004. Writers trace THR-20 to SEC-010. Writers trace THR-21 to THR-23 to SEC-017, SEC-018, INV-01 to INV-04, and DATA-TENANCY TEN-01 to TEN-16. Writers trace THR-24 and THR-25 to SEC-012, SEC-015, and DATA-TENANCY Section 6. Writers trace THR-26 and THR-27 to SEC-005, SEC-020, INV-28, and SAF-007. Writers trace THR-28 to SEC-020 and HW-IDENTITY Section 5. Writers trace THR-29 to INV-30, SEC-027, and SAF-008. Writers trace THR-30 to SEC-009 and SAF-006. Writers trace THR-31 to ARCH-TRUST Section 5. Writers trace THR-32 to SEC-025, SEC-026, and INV-34. Writers trace THR-33 to SEC-019 and SEC-015.
 
 Approval record: none. Approver: Unknown. Date: 2026-12-15.
 
 
-| 6 | Tenant connector, restore-poisoning, and privacy-harm threats THR-34 to THR-40 (QA-SECTEST Section 6) | A12-security-architect with A11 (connectors) and A13 (privacy) | THR-34 to THR-40 |
 ## 8. Verification duties
 
 Writers claim zero executed test for this threat model. Test evidence: none.

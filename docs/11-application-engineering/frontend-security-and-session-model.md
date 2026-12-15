@@ -119,6 +119,7 @@ Writers model the emergency screen on SCR-OPS-009. Table 5 states the screen dut
 | Reason | The authorizer enters a reason in text before actuation. Zero opening starts with an empty reason. | Reason record joined to the correlation identity (CMD-09) |
 | Authorizer | The screen names one authorizer with a personal credential. | Authorizer identity, role, and time |
 | Second person | The screen requires a second authorized person under the Proposed dual control default. Each person confirms with a personal credential. | Witness identity beside authorizer identity |
+| Tenant-policy path | Where a recorded tenant policy varies the second-person duty, the screen records the policy reference and a compensating audit field, and routes the opening to ACT-11 review. The policy reference stays visible on the record. | Policy reference beside authorizer identity; compensating audit route to ACT-11 |
 | Door state | The screen shows door state before the opening and door state after the opening from device reports. | Before and after door state values on the emergency record |
 | Post-opening inspection | The screen routes ACT-03 to record contents, occupancy, door and latch state, and reseal state where the model applies (SAF-008). Evidence custody stays frozen pending the inspection. | Inspection record joined to the emergency record |
 | Audit and review | The screen shows the custody-grade audit event reference and the post-action review state. | Audit event, alert record to ACT-03 and ACT-11, review entry for the Information Security Lead function |
