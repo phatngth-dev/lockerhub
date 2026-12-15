@@ -31,7 +31,7 @@ The analyst assigns two meanings in one cell where the sources require both mean
 
 | Layer | Claimed in PROJECT_CONTEXT or ideals | Tracked-repo evidence | Host toolchain | Status |
 |---|---|---|---|---|
-| Runtime | .NET 8 and C# 12 in PROJECT_CONTEXT Section 2 and in the [constitution](../../ideals/ReSys.AnyLock/bmad-output/project-context.md) Core Constraints | None. No C sharp source, project file, or solution file appears in the tracked set | dotnet 11.0.100 | Proposed target and Unknown implementation |
+| Runtime | .NET 8 and C# 12 in PROJECT_CONTEXT Section 2 and in the [constitution](../../ideals/ReSys.AnyLock/bmad-output/project-context.md) Core Constraints | None in the tracked set. Old archive trees target net8.0 (hub lineage) and net6.0 (rental lineage); paths live in the freeze manifest | dotnet 11.0.100 | Proposed historical target, baseline expired 2026-11-10 (MCP-verified), Unknown implementation |
 | Backend | Modular monolith with vertical slices and CQRS in PROJECT_CONTEXT Section 2 and in the constitution | None as code. Writers record architecture intent in Markdown under `docs/05-projects/locksys/03-architecture/` and `modules/` | dotnet 11.0.100 | Proposed target and Unknown implementation |
 | Database | PostgreSQL 16 with Row-Level Security in PROJECT_CONTEXT Section 2 and in the constitution. TimescaleDB appears in the same stack lists | None. No migration, schema file, database config, or connection string appears in the tracked set | None recorded | Proposed target and Unknown implementation |
 | Messaging | MQTT 5, MQTT 5.0, and RabbitMQ in PROJECT_CONTEXT Section 2 and in the constitution | None. No broker config, topic definition, client code, or message contract file appears in the tracked set | None recorded | Proposed target and Unknown implementation |
@@ -47,9 +47,11 @@ The analyst assigns two meanings in one cell where the sources require both mean
 
 ## Notes on specific layers
 
-### Runtime lifecycle tension
+### Runtime lifecycle tension (MCP-verified 2026-12-15)
 
-The [project charter](../05-projects/locksys/00-governance/project-charter.md) records the stack row as a proposed planning baseline. The charter states that the v2 charter records Microsoft end of support for .NET 8 on 2026-11-10 and logs the horizon under contradiction C-13. The charter requires an owner decision before implementation. Writers therefore keep the .NET 8 claim at Proposed status and flag the lifecycle tension for a decision. The host dotnet version 11.0.100 proves only that the machine carries a newer SDK and proves no project target framework.
+You must treat the .NET 8 baseline as expired. Microsoft ended .NET 8 LTS support on 2026-11-10 and ends .NET 10 LTS support on 2028-11-14. The lifecycle table lists .NET 8 (LTS) from 2023-11-14 to 2026-11-10, .NET 10 from 2025-11-11 to 2028-11-14, and .NET 6.0 (LTS) ending 2024-11-12. Sources: Microsoft Learn lifecycle page for .NET and .NET Core, retrieved 2026-12-15 through Firecrawl scrape of `learn.microsoft.com/en-us/lifecycle/products/microsoft-net-and-net-core`; Context7 records for `/websites/learn_microsoft_en-us_dotnet` confirm LTS releases receive three years of patches and list .NET 10.0 (LTS) support ending 2028-11-14. The [project charter](../05-projects/locksys/00-governance/project-charter.md) logs the same horizon under contradiction C-13 and requires an owner decision before implementation.
+
+Writers keep the .NET 8 claim as a historical target only. The sponsor records an ADR that adopts .NET 10 LTS or a funded support extension (DEC-P00-03) before any phase specifies target frameworks. The old rental-apis tree targets net6.0, a runtime Microsoft stopped supporting on 2024-11-12, so you must budget a major-version upgrade for that code path. Host dotnet 11.0.100 proves the machine carries a newer SDK. You gain no evidence about a project target framework from the host SDK.
 
 ### Deployment direction tension
 
@@ -82,3 +84,12 @@ The analyst notes one reproducibility limit. A direct run of `python3 docs/pdf/b
 ## Summary
 
 Writers claim every product stack layer as a proposed or assumed target and record Unknown implementation status for each layer. No tracked manifest, code file, migration, container file, workflow file, or provider integration corroborates a product layer. Writers claim Implemented status only for the documentation tooling named in this file. Readers continue with [repository inventory](./repository-inventory.md) and [implementation evidence](./implementation-evidence.md).
+
+## Appendix: MCP verification log (2026-12-15 correction pass)
+
+| Tool | Query | Result used |
+|---|---|---|
+| Context7 (`resolve-library-id` + `query-docs`, library `/websites/learn_microsoft_en-us_dotnet`) | .NET 8 LTS and .NET 10 LTS support end dates | LTS releases receive three years of free support and patches. The current supported list ends .NET 10.0 (LTS) on 2028-11-14 |
+| Firecrawl search + scrape | Microsoft .NET lifecycle end-of-support table | .NET 8 (LTS): 2023-11-14 to 2026-11-10. .NET 10: 2025-11-11 to 2028-11-14. .NET 6.0 (LTS) ended 2024-11-12. Publisher page: `learn.microsoft.com/en-us/lifecycle/products/microsoft-net-and-net-core` |
+
+Writers recorded no other external claim in this correction pass. Library-specific API guidance for later phases goes through Context7 at the exact version a manifest declares, per the MCP policy.
