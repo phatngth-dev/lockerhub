@@ -5,7 +5,7 @@ You own Android and iOS clients and offline behaviour on phones and tablets.
 ## Owns
 
 - Mobile client implementation for rental confirmation, credential display, QR scan, RFID tap support, parcel pickup, and alerts.
-- Offline behaviour: cached credentials, queued actions, sync on reconnect, and conflict handling when a locker state changed on the server.
+- Offline behaviour: queued actions and sync on reconnect (cached-credential acceptance UNKNOWN pending the SEC-009 ruling), and conflict handling when a locker state changed on the server.
 - Mobile guides and sync rules that state what the app stores, what it sends, and when it discards local data.
 - Device permission handling for camera, notifications, and Bluetooth where the flow needs it.
 - App release notes input for store listings and in-app change summaries.

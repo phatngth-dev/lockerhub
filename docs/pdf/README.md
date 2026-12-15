@@ -1,6 +1,6 @@
 # PDF communication pack
 
-`LockSys-Communication-Pack.pdf` builds from the markdown sources in `docs/` through `build_pdf.py`. Mockup pages embed the PNGs in `docs/mockup/` once the mockup phase exports them; until then each mockup page carries its frame specification and a pending-export note.
+`LockSys-Communication-Pack.pdf` builds from the markdown sources in `docs/` through `build_pdf.py`. Mockup pages embed the PNGs in `docs/mockup/` once the mockup phase exports them; each mockup page embeds the exported PNG from `design/mockups/screens/`.
 
 ## Toolchain
 
@@ -26,6 +26,6 @@ Expected output ends with PASS when all conditions hold: page count above zero, 
 
 ## Current state note
 
-The 2026-12-15 rebuild produced 80 pages with headings PASS and images=24. Mockup frames render natively in OpenPencil through the headless CLI (`design/source/build_design.py` with `design/source/mockup_kit.py`); each mockup page embeds the exported PNG from `design/mockups/screens/`.
+The rebuild produced 83 pages with headings PASS and images=24 (verified by `build_pdf.py --check`, pages=83). Mockup frames render natively in OpenPencil through the headless CLI (`design/source/build_design.py` with `design/source/mockup_kit.py`); each mockup page embeds the exported PNG from `design/mockups/screens/`.
 
 Sources are fixed in the `SECTIONS` list inside `build_pdf.py`. A missing source file fails the build on purpose.

@@ -70,7 +70,7 @@ Custody events stay append-only (INV-34, SEC-025). A correction writes a compens
 
 Frame 09 renders the evidence custody chain surface (MOD-07, SM-EVIDENCE) in sample form. Sample item EV-1042 shows five events: registration at deposit by ACT-07, custody to vault locker V-03 by ACT-07, access for lab transfer by ACT-07 with ACT-11 review, return to V-03 by ACT-07, and legal hold placed with disposal blocked. Treat EV-1042, V-03, and each sample timestamp as sample values. Record live identifiers from the surface in your review record.
 
-The frame verification strip shows EVT-01 registered, EVT-02 custody, EVT-03 access, EVT-04 returned, and EVT-05 hold. Chain controls on the frame state hash-linked chain integrity, an active legal hold with disposal blocked, and a retention period of Unknown with A13 as owner of per-class periods.
+The frame verification strip shows EVT-01 DoorCommandAcked, EVT-02 DoorStateReported, EVT-03 OccupancyReported, EVT-04 TamperAlerted, and EVT-05 per event-catalogue §4 names. Chain controls on the frame state hash-linked chain integrity, an active legal hold with disposal blocked, and a retention period of Unknown with A13 as owner of per-class periods.
 
 Export procedure:
 

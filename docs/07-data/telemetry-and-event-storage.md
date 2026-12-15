@@ -48,7 +48,7 @@ A11 splits storage into three classes with three writers. Each class carries ten
 
 Writers state the split rule: a business step commits in PostgreSQL in one transaction, and the outbox row for the step commits in the same transaction. Telemetry ingestion writes zero transactional rows. A telemetry reading joins a business step through correlation ID and compartment ID under Rule PHY-RULE-1 in the state model. A reading completes zero steps alone.
 
-## 3. TimescaleDB design, approved use
+## 3. TimescaleDB design, proposed use
 
 Baseline ADR-012 in the ADR index states TimescaleDB for Telemetry Storage at Proposed (source: Accepted). ADR-020 relates the MQTT leg landing store to ADR-012. Writers design TimescaleDB use here. Writers build zero hypertable before approval records TimescaleDB adoption for a named deployment. Absent approval, the gateway writes telemetry rows to PostgreSQL tables with time partitions and a stated migration path to hypertables.
 

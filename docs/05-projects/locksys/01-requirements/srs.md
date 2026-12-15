@@ -366,7 +366,7 @@ You read 39 rows in the table below. The source assigns 38 distinct IDs. NFR-016
 | NFR-010 | Security | Data encryption in transit | TLS 1.3 | All API communications | Proposed (Untested; source status: Not measured) |
 | NFR-011 | Security | Authentication | JWT + MFA | All user sessions | Proposed (Untested; source status: Not measured) |
 | NFR-012 | Security | Authorization | RBAC | All API endpoints | Proposed (Untested; source status: Not measured) |
-| NFR-013 | Security | Audit logging | Immutable | All data mutations | Proposed (Untested; source status: Not measured) |
+| NFR-013 | Security | Audit logging | Append-only custody with compensating corrections (see NFR-113) | All data mutations | Proposed (Untested; source status: Not measured) |
 | NFR-014 | Security | Penetration testing | Quarterly | Third-party audits | Proposed (Untested; source status: Not measured) |
 | NFR-015 | Security | Vulnerability scanning | Continuous | Automated tools | Proposed (Untested; source status: Not measured) |
 | NFR-016 **(duplicate ID)** | Scalability | Tenant capacity | 500+ tenants | Concurrent tenants | Proposed (Untested; source status: Not measured) |

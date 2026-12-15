@@ -35,7 +35,7 @@ Owner: A8-frontend-accessibility-architect. Status: draft. Evidence status: Prop
 | 7 | Canvas discipline: 1440 desktop, 390 x 844 phone compositions | LockSys keeps 1440 wide boards (900/1100 tall, 1500 for the system board) and 390 x 844 phone frames |
 | 8 | Behaviour decisions in a decisions document, never in file comments | Rulings live in `design/docs/` and handoffs. Frames carry rule chips (BR, INV, FR, CMD, EVT, SM labels) |
 | 9 | Clickable prototype as a separate artifact plus prototype map export | CLI 0.18.0 exposes no frame-navigation tool, so `design/prototype/README-boards.md` carries step order. Writers claim no clickable prototype. |
-| 10 | Whole-document PDF plus per-screen PNGs with generated names | Merged `locksys-design-pack.pdf` (12 pages) plus per-frame PNG/PDF files from the builder |
+| 10 | Whole-document PDF plus per-screen PNGs with generated names | Merged `locksys-design-pack.pdf` (24 pages) plus per-frame PNG/PDF files from the builder |
 
 ## 2. System-design mapping (owner direction 2026-12-15)
 

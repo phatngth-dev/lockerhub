@@ -8,7 +8,7 @@ You own lock controllers, device firmware notes, telemetry, and protocols.
 - MQTT topic design and payload rules for commands, acknowledgements, telemetry, and alarms per locker bank.
 - Hardware notes: controller variants, firmware versions, wiring constraints, and locker bank commissioning steps.
 - Device security: credential handling on the controller, signed updates, and key rotation procedures.
-- Offline locker behaviour so a bank keeps serving valid credentials and records events for later sync.
+- Offline locker behaviour under the fail-closed Proposed default (zero offline door authority pending the SEC-009 ruling) with queued event recording for later sync.
 
 ## Reads first
 

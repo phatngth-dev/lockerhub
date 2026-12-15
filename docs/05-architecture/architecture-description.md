@@ -47,7 +47,7 @@ Writers derive stakeholder groups from the Phase 01 [stakeholder register](../01
 | Delivery engineering and operations | STK-30 to STK-40 | Cross-tenant leaks through jobs, cache, and exports; runtime support end leaves a runtime unpatched; recovery paths lack drills | Container, deployment, module rules, quality |
 | Runtime users and external parties | STK-47 to STK-56, with ACT-01 to ACT-12 and ASTAKE-INT-01 | Door state at site disagrees with platform state; provider outage blocks pickup, payment, or notice delivery; PIN or QR loss triggers lockout | Context, container, quality |
 
-Writers mark each group assignment Proposed. Writers claim stakeholder agreement for zero groups.
+Writers mark each group assignment Proposed. Writers claim stakeholder agreement for zero groups. Coverage note: STK-26 to STK-29 and STK-41 to STK-46 sit in no group above at issue; group assignment for those rows stays UNKNOWN pending A5 review.
 
 ## 3. Notation and evidence labels
 

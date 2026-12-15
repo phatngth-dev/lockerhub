@@ -99,7 +99,7 @@ Table 2. Core tables, tenant scope, sensitivity, and retention pointer.
 | 24 | `plan` | Platform | Platform reference | Retention sibling in the platform catalogue class; period Unknown |
 | 25 | `notification_dispatch` | Tenant | Confidential | Retention sibling; period Unknown |
 | 26 | `audit_event` | Tenant | Restricted | Retention sibling; period Unknown |
-| 27 | `legal_hold_record` | Tenant | Restricted | Retention sibling; hold records persist past retention expiry of subject rows per INV-31 |
+| 27 | `legal_hold_record` | Tenant | Restricted | Retention sibling; hold records persist past retention expiry of subject rows per INV-31; subject rows dispose only after hold clearance plus retention authorization lands (RETX-03) |
 
 ## 4. Column detail per table
 

@@ -60,7 +60,7 @@ The generator writes `partner-api.yaml` next to the generator script and prints 
 The writer ran the generator and a Python parse check on 2026-12-15. Recorded output:
 
 ```text
-wrote .../docs/08-interfaces/openapi/partner-api.yaml (75773 bytes)
+wrote .../docs/08-interfaces/openapi/partner-api.yaml (79028 bytes)
 openapi= 3.1.0 title= LockSys Partner API version= 1.0.0-proposed
 paths= 12 operations= 13
 response codes used= ['200', '201', '400', '401', '403', '404', '409', '429']

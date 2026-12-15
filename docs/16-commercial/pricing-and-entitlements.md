@@ -75,7 +75,7 @@ Writers propose the entitlement dimensions in Table 1. Writers record the plan c
 
 ## 4. Pricing dimensions catalogue (candidates, zero values)
 
-Writers propose six pricing dimensions in Table 2. Each row names a unit and a candidate counting boundary. Writers record each price value as Unknown. Writers record adoption of each dimension as Unknown pending the Section 7 approval record. PROC-12 step 1 names locker usage hours, API calls, and storage usage as metered consumption with a dashboard view, and writers take those three units from that source row.
+Writers propose nine pricing dimensions in Table 2. Each row names a unit and a candidate counting boundary. Writers record each price value as Unknown. Writers record adoption of each dimension as Unknown pending the Section 7 approval record. PROC-12 step 1 names locker usage hours, API calls, and storage usage as metered consumption with a dashboard view, and writers take those three units from that source row.
 
 | Dimension candidate | Unit | Counting boundary (candidate) | Value |
 |---|---|---|---|

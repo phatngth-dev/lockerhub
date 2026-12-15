@@ -115,7 +115,7 @@ Writers propose a landing zone duty set for the cloud-managed mode. The self-hos
 
 ### 6.1 Account and project separation per environment
 
-Writers separate each deployment environment into a distinct cloud account on AWS or a distinct cloud project on GCP. Production holds a distinct boundary from each non-production environment. A platform administration boundary holds zero production workload and zero production data.
+Writers separate each deployment environment into a distinct cloud account on AWS or a distinct cloud project on GCP. Account/project form stays Proposed pending DEC-P00-03; the per-environment separation duty holds under either mode. Production holds a distinct boundary from each non-production environment. A platform administration boundary holds zero production workload and zero production data.
 
 | Boundary | Proposed rule | Status |
 |---|---|---|

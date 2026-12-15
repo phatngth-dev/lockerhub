@@ -172,7 +172,7 @@ Writers map each RFC 9457 problem to a code through the problem `type` suffix an
 
 ## 10. Audit logging
 
-The API writes one immutable audit record for each mutating call, keyed by actor, tenant, endpoint, and trace identifier. The audit record covers each CLI mutation with zero exception: tenant create and suspend, device onboarding, inventory import, credential revoke, feature flag set, and SLA set. The CLI sends the authenticated subject on every call so the API audit record names the operator or the service account. The CLI prints the audit reference on stderr after a create or update. Read commands write zero audit record from the CLI side. Writers mark audit export commands in CLI-CATALOG as the read-back path for audit evidence (SCR-CLI-004).
+The API writes one append-only audit record for each mutating call (corrections land as compensating records per SEC-025), keyed by actor, tenant, endpoint, and trace identifier. The audit record covers each CLI mutation with zero exception: tenant create and suspend, device onboarding, inventory import, credential revoke, feature flag set, and SLA set. The CLI sends the authenticated subject on every call so the API audit record names the operator or the service account. The CLI prints the audit reference on stderr after a create or update. Read commands write zero audit record from the CLI side. Writers mark audit export commands in CLI-CATALOG as the read-back path for audit evidence (SCR-CLI-004).
 
 ## 11. Shell completions
 

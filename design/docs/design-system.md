@@ -20,7 +20,7 @@ last_reviewed: "2026-12-15"
 
 # LockSys Design System
 
-Owner: A8-frontend-accessibility-architect. Status: draft. Evidence status: Proposed. The token source of truth stays `docs/05-projects/locksys/04-design/design-tokens.md` (seed blue #1E40AF and stated values). Page 01 of the design pack renders the board: system mapping, colour roles, type scale, state gallery, unlock wording ladder, annotation legend.
+Owner: A8-frontend-accessibility-architect. Status: draft. Evidence status: Proposed. The token source of truth stays `design/mockups/design-tokens.json` (seed blue #1E40AF and stated values). Page 01 of the design pack renders the board: system mapping, colour roles, type scale, state gallery, unlock wording ladder, annotation legend.
 
 ## Dialects
 
@@ -29,6 +29,7 @@ Owner: A8-frontend-accessibility-architect. Status: draft. Evidence status: Prop
 | Material 3 adaptive | Office web (SURF-WEB), API docs area | Navigation rail with pill active states, app bar, tonal cards, data lists, modal sheets, snackbar feedback |
 | Material 3 phone | Operator and recipient (SURF-OPS, SURF-REC) | Top brand row, large title, stacked cards, full-width pill actions, steppers |
 | Fluent 2 | Kiosk (SURF-KIOSK) | Dark welcome panel, large type (22px steps), square-corner panels, one action per screen, persistent help |
+| Successor mapping | Web office, mobile, kiosk (`02-design-systems.md` §1) | Fluent 2 web office; Material 3 mobile/kiosk supersedes this dialects mapping for new work |
 | Terminal | CLI (SURF-CLI) | Monospace output blocks, exit-code honesty, dry-run previews (legacy frames) |
 
 ## Shared token layer

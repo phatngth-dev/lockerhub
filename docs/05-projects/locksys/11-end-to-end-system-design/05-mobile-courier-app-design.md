@@ -6,7 +6,7 @@ Owner roles: Mobile Architect (staff line of business) owns the app structure, t
 
 Status: Proposed. Writers mark the offline queue in Section 4 a Proposal. Writers mark mobile generated colour values Assumptions until a theme file states the values.
 
-Writers ground the actor rows and the parcel journey in `01-discovery-ba-domain.md` Sections 2, 3, and 5.2 in this folder. Writers ground the Material Design 3 rules in `02-design-systems.md` Sections 3 to 5 in this folder. Writers trace frame A4 to row M8 in `docs/05-projects/locksys/04-design/screens-reference.md`. Writers verified external scan and offline facts through a Firecrawl search on 2026-12-15 and cite the thin retrieved evidence in Section 4.
+Writers ground the actor rows and the parcel journey in `01-discovery-ba-domain.md` Sections 2, 3, and 5.2 in this folder. Writers ground the Material Design 3 rules in `02-design-systems.md` Sections 3 to 5 in this folder. Writers trace frame A4 to row M8 in `design/docs/screen-inventory.md`. Writers verified external scan and offline facts through a Firecrawl search on 2026-12-15 and cite the thin retrieved evidence in Section 4.
 
 ## 1. Purpose and scope
 
@@ -51,7 +51,7 @@ Writers show the signed-in courier identity, the current site, and the connectiv
 
 ## 3. Screen design: A4 deposit flow
 
-Writers assign frame A4 to the courier deposit flow. Row M8 in `docs/05-projects/locksys/04-design/screens-reference.md` assigns the parcel courier deposit staff app pattern to ACT-05 Courier and Staff Operator and cites FR-025, FR-026, and FR-012. Section 6 of `02-design-systems.md` restyles M8 with Material Design 3 cards, chips, and a FAB for the primary deposit action, and writers carry that restyle into A4.
+Writers assign frame A4 to the courier deposit flow. Row M8 in `design/docs/screen-inventory.md` assigns the parcel courier deposit staff app pattern to ACT-05 Courier and Staff Operator and cites FR-025, FR-026, and FR-012. Section 6 of `02-design-systems.md` restyles M8 with Material Design 3 cards, chips, and a FAB for the primary deposit action, and writers carry that restyle into A4.
 
 ### Deposit happy path
 
@@ -141,7 +141,7 @@ Writers draw the navigation bar with three destinations: Deposit, Pickups/Return
 
 ## Traceability and status note
 
-Writers trace ACT-05 and the ACT-08 return task scope to Section 2 and the mobile courier app row in Section 3 of `01-discovery-ba-domain.md`. Writers trace the deposit sequence to Journey B in Section 5.2 of `01-discovery-ba-domain.md` and to FR-025 and FR-026 acceptance steps in `docs/05-projects/locksys/modules/parcels.md`. Writers trace the 500 ms assignment bound to FR-012 in Section 6.1 of `01-discovery-ba-domain.md` and state the bound as API behaviour. Writers trace frame A4 to row M8 in `docs/05-projects/locksys/04-design/screens-reference.md` and to the Material Design 3 restyle rule for M8 in Section 6 of `02-design-systems.md`. Writers trace the component, token, target, and contrast rules to Sections 3 to 5 of `02-design-systems.md`.
+Writers trace ACT-05 and the ACT-08 return task scope to Section 2 and the mobile courier app row in Section 3 of `01-discovery-ba-domain.md`. Writers trace the deposit sequence to Journey B in Section 5.2 of `01-discovery-ba-domain.md` and to FR-025 and FR-026 acceptance steps in `docs/05-projects/locksys/modules/parcels.md`. Writers trace the 500 ms assignment bound to FR-012 in Section 6.1 of `01-discovery-ba-domain.md` and state the bound as API behaviour. Writers trace frame A4 to row M8 in `design/docs/screen-inventory.md` and to the Material Design 3 restyle rule for M8 in Section 6 of `02-design-systems.md`. Writers trace the component, token, target, and contrast rules to Sections 3 to 5 of `02-design-systems.md`.
 
 | Requirement | App treatment in this document | Status |
 |---|---|---|

@@ -5,7 +5,7 @@ You own web and kiosk client implementation and its implementation notes.
 ## Owns
 
 - Web tenant admin and facility clients: locker maps, rental oversight, billing views, and maintenance boards.
-- Kiosk client behaviour: rental flow, payment step, credential entry, and offline and error states at the locker bank.
+- Kiosk client behaviour: rental flow, payment step, credential entry, and offline and error states at the locker bank. Frontend owns LockSys-specified screens; kiosk service and vendor areas stay UNKNOWN per device profile (see SUP-BOUNDARY).
 - Component map from DESIGN.md tokens to built components, with state rules per component.
 - Client handling of API contracts, error codes, and empty or unavailable locker states.
 - Accessibility implementation on every screen you ship.

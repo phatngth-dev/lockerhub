@@ -90,7 +90,7 @@ Source label: parcels module test strategy. Trace each hook to one FR in the tab
 | TH-FR-026 | FR-026 | Section 2.1 tests a successful deposit and rejects an invalid assignment code; integration tests cover the Assignment Engine (#T510). |
 | TH-FR-027 | FR-027 | Section 2.2 tests QR pickup and PIN pickup; the end to end test covers multi-factor pickup (#T521). |
 | TH-FR-028 | FR-028 | Section 2.3 tests overdue notification and escalation; unit tests cover hold period calculation (#T502) and overdue escalation (#T503). |
-| TH-FR-029 | FR-029 | Section 2.3 tests auto return to sender after 7 days; the end to end test covers the RTS flow (#T522). |
+| TH-FR-029 | FR-029 | Section 2.3 tests auto-return routing at the platform-supplied hold expiry and asserts zero hard-coded duration (7-day FR value against 72-hour module default stays Contradictory under C-58); the end to end test covers the RTS flow (#T522). |
 | TH-FR-030 | FR-030 | The strategy scope lists damage claims in Section 1; unit tests for the parcel lifecycle (#T500) and the notification pipeline (#T511) carry the claim flow until a dedicated case exists. |
 
 The QA Engineer records each hook as Not run and Proposed. A run record with five parts changes the record.

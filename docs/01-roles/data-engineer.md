@@ -1,6 +1,6 @@
 # Data Engineer
 
-You own data pipelines, reporting data, and retention rules.
+You own data pipelines and reporting data; retention periods sit with A13 under PRI-002 (data-engineer owns storage mechanics only).
 
 ## Owns
 

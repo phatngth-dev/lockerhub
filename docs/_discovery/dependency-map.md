@@ -8,8 +8,8 @@ reviewers:
   - A0-documentation-architect
 source_baseline:
   repository_commit: "1204dff61e24c121c58a6cc7d8806a7cbd0a57be"
-  constitution: "BMAD project context.md" (frozen archive)
-  decision_log: "BMAD decision log.md" (frozen archive)
+  constitution: "BMAD project context.md (frozen archive)"
+  decision_log: "BMAD decision log.md (frozen archive)"
 evidence_status: proposed
 standards: []
 created: "2026-12-15"

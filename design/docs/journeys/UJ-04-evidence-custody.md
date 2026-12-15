@@ -41,7 +41,7 @@ Checker note for parallel writers: Phase 05 writers produce sibling UX files in 
 | Trigger | ACT-07 registers one evidence item with a case number |
 | Goal | Hold one evidence item through a tamper-evident custody chain from registration to governed export or release |
 | Surfaces | Office web registration, trail, and export (SCR-OFF-015, SCR-OFF-016), kiosk at the evidence bank (SCR-KIOSK-009), clearance-gated access on each event |
-| Completion evidence | Registration record, custody start event, clearance validation and denial records, deposit and transfer custody events with signatures, tamper and dispute records, export log, release event, immutable audit trail (FR-042) |
+| Completion evidence | Registration record, custody start event, clearance validation and denial records, deposit and transfer custody events with signatures, tamper and dispute records, export log, release event, append-only audit trail (corrections as compensating events; FR-042) |
 
 Writers apply the door safety split at every custody door step. Software authorization validates role and clearance and issues
 the door command. Hardware confirmation proves door actuation, door state, and occupancy change. SCR-KIOSK-009 writes the

@@ -33,7 +33,7 @@ The Platform Admin (ACT-01) uses this guide for platform scope work: tenant crea
 
 The [role navigation permission matrix](../../design/docs/role-navigation-permission-matrix.md) (UX-RBAC) fixes the grant per role per surface. ACT-01 holds Full grant in platform scope on office web and Assigned administration commands on the CLI inside the same platform scope. ACT-01 holds tenant-internal work under a selected tenant context. ACT-01 holds Evidence (IA-08) under an evidence clearance grant. A tenant-internal task without a selected tenant context has no landing area in this guide.
 
-Prior iteration: writers link the [prior tenant admin guide](../05-projects/locksys/09-user/tenant-admin-guide.md) as the record of the earlier tenant-side task set. This guide supersedes the platform portions of that prior guide for ACT-01 tasks and restates each step against the 57-screen inventory. The [prior user guide](../05-projects/locksys/09-user/user-guide.md) covers end user and courier tasks and holds no platform task.
+Prior iteration: writers link the [prior tenant admin guide](../05-projects/locksys/09-user/tenant-admin-guide.md) as the record of the earlier tenant-side task set. This guide supersedes the platform portions of that prior guide for ACT-01 tasks and restates each step against the 69-ID screen inventory (57 priority plus 12 promoted appendix). The [prior user guide](../05-projects/locksys/09-user/user-guide.md) covers end user and courier tasks and holds no platform task.
 
 Readers find full source paths in the [source freeze manifest](../05-projects/locksys/10-maintenance/source-freeze-manifest.md). Writers cite zero archive paths in this guide.
 

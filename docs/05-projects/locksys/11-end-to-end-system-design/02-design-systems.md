@@ -16,7 +16,7 @@ Owner roles:
 
 ## 1. Purpose and system selection
 
-Writers select one primary design system per surface so that each surface team consumes one token vocabulary, one component set, and one focus and target rule set. Writers keep the current LockSys palette, type sizes, and spacing scale from [design-tokens.md](../../../../design/mockups/design-tokens.json) as the shared brand input. Each system then generates its own theme from that input by its own method (Section 4).
+Writers select one primary design system per surface so that each surface team consumes one token vocabulary, one component set, and one focus and target rule set. Writers keep the current LockSys palette, type sizes, and spacing scale from [design tokens](../../../../design/mockups/design-tokens.json) as the shared brand input. Each system then generates its own theme from that input by its own method (Section 4).
 
 | Surface | Design system | Rationale |
 |---|---|---|
@@ -54,7 +54,7 @@ Writers assign the web office to the Fluent web ramp and name Segoe UI Variable 
 
 ### 2.3 Component set for the web office
 
-Writers adopt this component set for every web office screen. Each component consumes alias tokens from Section 2.1 and current LockSys sizes from design-tokens.md Section 6 until the theme file replaces a value.
+Writers adopt this component set for every web office screen. Each component consumes alias tokens from Section 2.1 and current LockSys sizes from design-tokens.json Section 6 until the theme file replaces a value.
 
 | Component | LockSys rule |
 |---|---|
@@ -62,14 +62,14 @@ Writers adopt this component set for every web office screen. Each component con
 | Card | Writers fill cards with the neutral background alias group, bound the card with a neutral stroke token, and apply the current shadow tokens until the theme file states elevation tokens. |
 | DataGrid and table | Writers build every dense admin list as a DataGrid or table pattern (M1 dashboard lists, M10 billing tables, M11 work orders, M12 audit view). Writers bind header text, row text, and separators to neutral foreground and stroke aliases and keep row actions as text buttons with visible labels. |
 | Navigation | Writers build the office navigation rail and top bar from neutral background and brand foreground aliases and mark the selected item with text and icon, never with colour alone. |
-| Dialog | Writers place dialogs on the overlay alias group, trap focus inside the dialog, close on Escape, and return focus to the trigger, following the current modal rule in design-tokens.md Section 6. |
+| Dialog | Writers place dialogs on the overlay alias group, trap focus inside the dialog, close on Escape, and return focus to the trigger, following the current modal rule in design-tokens.json Section 6. |
 | Input | Writers bind the default border to a neutral stroke token, the hover border to a stronger neutral stroke, and the focus and error states to brand and error palette aliases. Section 5 records the known contrast failure on the current default border. |
 
 ### 2.4 Density and focus indicator rules
 
 Writers set comfortable density as the office default across navigation, forms, and dialogs. Writers allow compact density only inside DataGrid and table rows where a pointer drives the input, and writers never apply compact density to a touch surface. Density changes change spacing tokens only. Density never shrinks a target below the rule in Section 5.
 
-Writers never remove a focus indicator. Teams render a visible focus stroke around the focused component, keep the current 2px focus outline value from design-tokens.md Section 6 until the generated theme states a focus stroke value, and honour the high-contrast theme context that the retrieved Fluent tokens page describes. Microsoft Fluent web component theming exposes focus stroke controls, including `focusStrokeWidth`, in component theme keys (https://learn.microsoft.com/en-us/fluent-ui/web-components/getting-started/styling, retrieved through Firecrawl search on 2026-12-15). Writers record the exact LockSys focus stroke values as per generated theme.
+Writers never remove a focus indicator. Teams render a visible focus stroke around the focused component, keep the current 2px focus outline value from design-tokens.json Section 6 until the generated theme states a focus stroke value, and honour the high-contrast theme context that the retrieved Fluent tokens page describes. Microsoft Fluent web component theming exposes focus stroke controls, including `focusStrokeWidth`, in component theme keys (https://learn.microsoft.com/en-us/fluent-ui/web-components/getting-started/styling, retrieved through Firecrawl search on 2026-12-15). Writers record the exact LockSys focus stroke values as per generated theme.
 
 ## 3. Material Design 3 for the mobile apps and the kiosk
 
@@ -119,13 +119,13 @@ Writers adopt this component set for the customer app, the courier and staff app
 
 Writers retrieved the dynamic colour definition on the colour roles page: dynamic colour takes a single colour from a wallpaper or in-app content and creates an accessible colour scheme for the UI. Writers generate the LockSys M3 scheme from the single seed colour in Section 4 by that method and record the seed-scheme behaviour as a surface-phase decision in OD-10. Writers keep error roles static under dynamic colour, following the retrieved roles page statement.
 
-Writers express elevation tonally. Writers step cards, sheets, dialogs, and navigation areas through the five surface container levels and reserve shadows for the small set of components the M3 component tokens assign shadows to. Writers retain the current LockSys shadow tokens from design-tokens.md Section 4 as the starting values until component tokens replace them.
+Writers express elevation tonally. Writers step cards, sheets, dialogs, and navigation areas through the five surface container levels and reserve shadows for the small set of components the M3 component tokens assign shadows to. Writers retain the current LockSys shadow tokens from design-tokens.json Section 4 as the starting values until component tokens replace them.
 
 ## 4. Shared brand bridge
 
-Writers keep one brand input for both systems: the LockSys blue seed colour Primary #1E40AF from design-tokens.md Section 1. Each system generates its theme from that seed by its own method. Fluent 2 generates brand and neutral alias values for the Fluent theme. Material Design 3 generates a colour scheme of system roles from the seed, by the dynamic colour method in Section 3.5. Writers mark every generated hex value an Assumption until a theme file in the repository states the value. No theme file exists at the time writers write this document, so writers state no generated hex value in this section.
+Writers keep one brand input for both systems: the LockSys blue seed colour Primary #1E40AF from design-tokens.json Section 1. Each system generates its theme from that seed by its own method. Fluent 2 generates brand and neutral alias values for the Fluent theme. Material Design 3 generates a colour scheme of system roles from the seed, by the dynamic colour method in Section 3.5. Writers mark every generated hex value an Assumption until a theme file in the repository states the value. No theme file exists at the time writers write this document, so writers state no generated hex value in this section.
 
-| Current LockSys token (design-tokens.md) | LockSys use | Fluent 2 token or group | Material Design 3 system role | Value status |
+| Current LockSys token (design-tokens.json) | LockSys use | Fluent 2 token or group | Material Design 3 system role | Value status |
 |---|---|---|---|---|
 | Primary #1E40AF | Primary actions, navigation, links | `colorBrandBackground` group | `md.sys.color.primary` | Seed stated. Generated values: Assumption, per generated theme. |
 | Primary Light #3B82F6 | Hover states, secondary buttons | `colorBrandBackgroundHover` | `md.sys.color.primary` through component state tokens | Seed-side value stated. Generated values: Assumption. |
@@ -144,7 +144,7 @@ Writers keep one brand input for both systems: the LockSys blue seed colour Prim
 | Warning #D97706 and Warning Light #FEF3C7 | Warning states | Dark-orange palette alias group, per generated theme | No warning role exists in the retrieved role groups. Writers carry warning colour as a component-level Assumption (OD-06). | Source values stated. Both generated mappings: Assumption. |
 | Info #2563EB and Info Light #DBEAFE | Informational messages | `colorBrandForeground1` group and brand background variants, per generated theme | No info role exists in the retrieved role groups. Writers carry info colour as a component-level Assumption (OD-06). | Source values stated. Generated values: Assumption. |
 
-Writers keep the remaining current tokens as shared input until a theme file replaces them: the Inter type sizes in design-tokens.md Section 2, the 4px-based spacing scale in Section 3, and the radius and shadow tokens in Section 4. Writers record the known gaps exactly as design-tokens.md records them: Neutral 400, Neutral 600, and Neutral 800 stay Unknown, dark mode colour tokens stay Unknown, and spacing steps with no stated value stay Unknown.
+Writers keep the remaining current tokens as shared input until a theme file replaces them: the Inter type sizes in design-tokens.json Section 2, the 4px-based spacing scale in Section 3, and the radius and shadow tokens in Section 4. Writers record the known gaps exactly as design-tokens.json records them: Neutral 400, Neutral 600, and Neutral 800 stay Unknown, dark mode colour tokens stay Unknown, and spacing steps with no stated value stay Unknown.
 
 ## 5. Accessibility rules per system
 
@@ -152,7 +152,7 @@ Writers target WCAG 2.2 AA checks on every surface and claim no compliance from 
 
 ### 5.1 Contrast pairs the source already states
 
-Writers restate the contrast pairs from design-tokens.md Section 7. Writers copy the ratios from the source and claim no measured result. Writers carry the failing input border row forward as a defect for OD-07.
+Writers restate the contrast pairs from design-tokens.json Section 7. Writers copy the ratios from the source and claim no measured result. Writers carry the failing input border row forward as a defect for OD-07.
 
 | Element | Foreground | Background | Ratio in source | Requirement in source | Status |
 |---|---|---|---|---|---|
@@ -168,7 +168,7 @@ Writers restate the contrast pairs from design-tokens.md Section 7. Writers copy
 
 - Writers keep standard text at a contrast ratio of at least 4.5:1 and large text at at least 3:1. The retrieved Fluent typography page states the same thresholds.
 - Writers keep a visible focus indicator on every interactive element in keyboard order and honour the high-contrast theme context (Section 2.4).
-- Writers keep every pointer target at least 24 CSS pixels in each dimension and prefer the current button heights of 32px, 40px, and 48px from design-tokens.md Section 6. Writers treat touch use of the office web UI as a kiosk or mobile case instead.
+- Writers keep every pointer target at least 24 CSS pixels in each dimension and prefer the current button heights of 32px, 40px, and 48px from design-tokens.json Section 6. Writers treat touch use of the office web UI as a kiosk or mobile case instead.
 - Writers never encode locker status, alarm state, or payment state with colour alone. Writers pair every status colour with a text label or an icon with a text alternative.
 
 ### 5.3 Mobile app rules (Material Design 3)
@@ -176,11 +176,11 @@ Writers restate the contrast pairs from design-tokens.md Section 7. Writers copy
 - Writers pair colour roles exactly as the retrieved roles page directs: primary with on-primary, primary-container with on-primary-container, error with on-error, and surface roles with on-surface or on-surface-variant. Writers retest contrast after any dynamic colour change.
 - Writers size every touch target at least 48 by 48dp. Firecrawl search retrieved the Material Design guidance on 2026-12-15 (https://m3.material.io/foundations/designing/structure) stating that teams consider touch targets of at least 48 by 48dp for most platforms.
 - Writers keep text labels on every icon-only control and keep status text beside every status colour dot.
-- Writers honour the reduced-motion rule that design-tokens.md Section 5 cites from EXPERIENCE.md, and writers test every flow with large text settings before release.
+- Writers honour the reduced-motion rule that design-tokens.json Section 5 cites from EXPERIENCE.md, and writers test every flow with large text settings before release.
 
 ### 5.4 Kiosk rules
 
-- Writers keep every kiosk target at least 44 by 44px, following the existing rule for frames M4 and M6 in screens-reference.md and design-tokens.md. Writers treat 44px as a floor and enlarge primary actions past that floor where space allows.
+- Writers keep every kiosk target at least 44 by 44px, following the existing rule for frames M4 and M6 in screens-reference.md and design-tokens.json. Writers treat 44px as a floor and enlarge primary actions past that floor where space allows.
 - Writers keep PIN entry, QR presentation, and RFID prompts usable with gloves and at arm length: large type from the display and headline roles, high tonal separation between card and background, and no hover-only affordance.
 - Writers present errors as text beside the affected control, following the error role pair rule in Section 5.3.
 
@@ -212,7 +212,7 @@ Token deltas writers apply to the generic frames:
 
 - Colour: writers replace direct hex fills with Fluent alias tokens on web frames and with M3 system roles on mobile and kiosk frames. Writers keep Primary #1E40AF as the seed on every frame and mark generated values per Section 4.
 - Type: writers map Inter sizes to Fluent web ramp roles on web frames and to M3 type roles on mobile and kiosk frames. Writers keep Caption at 11px only where a current frame already uses it and otherwise move small text to the nearest ramp role.
-- Spacing: writers keep the current spacing scale values from design-tokens.md Section 3. Writers map each step into the host system spacing tokens by value and leave unstated steps Unknown.
+- Spacing: writers keep the current spacing scale values from design-tokens.json Section 3. Writers map each step into the host system spacing tokens by value and leave unstated steps Unknown.
 - Radius and shadow: writers keep the current radius tokens and apply shadow tokens on web frames until Fluent elevation tokens land. Writers replace shadow-led card hierarchy on mobile and kiosk frames with tonal surface container steps (Section 3.5).
 - Targets: writers override the 32px small button height on every touch surface. Mobile targets follow the 48dp minimum and kiosk targets follow the 44px floor (Section 5).
 - Dark mode: writers state no dark mode values. Both systems support theme contexts, but LockSys dark values stay Unknown until a generated theme states them.
@@ -225,7 +225,7 @@ Writers assign each decision to one owner. The owner records the decision in the
 2. OD-02: Generate the Fluent 2 theme from the seed colour #1E40AF, publish every alias value, and retire the Assumption marks in Section 4 for web tokens. Owner: UX Consultant, Microsoft Fluent 2, with the UI Designer.
 3. OD-03: Generate the Material Design 3 colour scheme from the seed colour #1E40AF, publish every `md.sys.color` value, and retire the Assumption marks in Section 4 for mobile and kiosk tokens. Owner: UX Consultant, Material Design 3, with the UI Designer.
 4. OD-04: Decide whether Windows-hosted office surfaces use Segoe UI Variable and whether the web office stays on the retrieved web ramp Segoe UI default. Owner: UX Consultant, Microsoft Fluent 2.
-5. OD-05: Decide whether mobile and kiosk surfaces keep Inter from design-tokens.md or adopt the retrieved Material Design default typeface for plain and brand roles. Owner: UX Consultant, Material Design 3, with the UI Designer.
+5. OD-05: Decide whether mobile and kiosk surfaces keep Inter from design-tokens.json or adopt the retrieved Material Design default typeface for plain and brand roles. Owner: UX Consultant, Material Design 3, with the UI Designer.
 6. OD-06: Decide the success, warning, and info colour mappings for Material Design 3 surfaces, since the retrieved role groups carry no such roles. Owner: both UX consultants jointly, UI Designer approves.
 7. OD-07: Fix the input border contrast failure (Neutral 200 on white at 1.5:1 against a stated 3:1 requirement) in the Fluent theme and the M3 outline role choice, then retest the pair. Owner: UI Designer, with the Fluent 2 consultant.
 8. OD-08: Confirm the exact Fluent neutral stroke alias names and focus stroke values in the generated theme, and confirm the customer-facing treatment of the web rental flow M3. Owner: UX Consultant, Microsoft Fluent 2.
@@ -235,7 +235,7 @@ Writers assign each decision to one owner. The owner records the decision in the
 
 ## Traceability and status note
 
-Writers trace current LockSys tokens, component values, and contrast pairs to [design-tokens.md](../../../../design/mockups/design-tokens.json) Sections 1 to 7. Writers trace frame IDs, surfaces, and requirement citations to [screens-reference.md](../../../../design/docs/screen-inventory.md). Writers trace standards scope statements to [standards-register.md](../../../00-framework/standards-register.md). Writers trace every external design system fact to a Firecrawl CLI retrieval on 2026-12-15:
+Writers trace current LockSys tokens, component values, and contrast pairs to [design tokens](../../../../design/mockups/design-tokens.json) Sections 1 to 7. Writers trace frame IDs, surfaces, and requirement citations to [screens-reference.md](../../../../design/docs/screen-inventory.md). Writers trace standards scope statements to [standards-register.md](../../../00-framework/standards-register.md). Writers trace every external design system fact to a Firecrawl CLI retrieval on 2026-12-15:
 
 - https://fluent2.microsoft.design/design-tokens: global and alias token layers, raw value storage, light, dark, high-contrast, and branded theming support.
 - https://fluent2.microsoft.design/color-tokens: alias names including `colorNeutralBackground1`, `colorNeutralForeground1`, and `colorBrandBackground` with state variants. Firecrawl search retrieved this content on 2026-12-15. A direct Firecrawl scrape retry on 2026-12-15 returned a connection-closed error, so writers cite the search retrieval and mark exact alias names for confirmation in OD-08.

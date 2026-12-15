@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the final Phase 15 PDF bundle.
 
-Merges the numbered phase books (00-04, 06-14) plus the design pack
+Merges the numbered phase books (00-04, 06-14) plus the design pack. The Phase 15 book is excluded at issue; add only on owner direction with rebuilt page count
 (Phase 05 successor) into docs/17-visual-delivery/pdf/LockSys-Documentation-Set.pdf
 and copies the design pack PDF to LockSys-UX-Mockups.pdf.
 

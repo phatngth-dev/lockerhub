@@ -43,7 +43,7 @@ A6 divides the domain into one platform group and five vertical domains. Platfor
 | Group | Contexts (module refs) | Concepts the group owns | Rules that bind the group |
 |---|---|---|---|
 | Platform kernel | Tenancy (MOD-01), Facilities (MOD-02), Assignment Engine (MOD-03), Access Credentials (MOD-04), Identity and Users (MOD-13) | Tenant scope (BR-25), site and bank hierarchy, compartment identity and eligibility facts, assignment and reservation records, credential record and validity status, platform sign-in and roles | BR-01 to BR-05, BR-13 to BR-17, BR-25 |
-| Platform support | Maintenance (MOD-11), Notifications (MOD-12), Integrations (MOD-14), Billing (MOD-10), Pricing Plans (MOD-15) | Work order handling, message dispatch, partner record translation, metering and invoice events, price plan terms | BR-18 to BR-24 govern the device, billing, and retention touchpoints |
+| Platform support | Maintenance (MOD-11), Notifications (MOD-12), Integrations (MOD-14), Billing (MOD-10), Pricing Plans (MOD-15; tier label differs from ARCH-MODRULES §2 kernel placement, Proposed) | Work order handling, message dispatch, partner record translation, metering and invoice events, price plan terms | BR-18 to BR-24 govern the device, billing, and retention touchpoints |
 | Parcel domain | Parcels (MOD-05) | Parcel deposit, recipient pickup, return to sender | BR-07 |
 | IT asset domain | IT Assets (MOD-06) | Device checkout, check-in, charging state where hardware reports it | BR-10, BR-18 |
 | Evidence domain | Evidence (MOD-07) | Held item registration, append-only custody chain, retention and export | BR-11, BR-21, BR-22 |

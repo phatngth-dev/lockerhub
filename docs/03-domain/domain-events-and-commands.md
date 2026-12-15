@@ -145,7 +145,7 @@ Writers state stale credential handling through PROC-09 in the [business process
 
 - The platform rejects each expired, revoked, locked, discharged, wrong-tenant, and assignment-mismatched credential before CMD-01 issue. Each rejection writes EVT-11 with reason stale credential or records the PROC-09 failure path, per reason.
 - Lockout practice follows FR-022: five failures lock a credential for 30 minutes and ten failures revoke the credential. Success resets the failure counter. Writers restate each threshold from PROC-CAT and claim zero values as Approved.
-- Revocation (CMD-06) reaches connected surfaces at once. Offline surfaces enforce revocation at next connection or at cached window expiry, whichever arrives first (Proposed). Each offline acceptance inside the window records a bounded lag (value Unknown) for ACT-11 review.
+- Revocation (CMD-06) reaches connected surfaces at once. Connected surfaces enforce revocation at once. Offline cached-allowance behaviour stays UNKNOWN pending the SEC-009 ruling; if a ruling permits cached allowances, revocation applies at next connection or window expiry with each offline acceptance recording bounded lag. Each offline acceptance inside the window records a bounded lag (value Unknown) for ACT-11 review.
 - Evidence lockers carry a Proposed fail-closed offline rule in the kiosk design: zero offline allowances build for evidence compartments, and each evidence access runs online custody and clearance checks. Writers carry the rule as Proposed pending the Security Engineer ruling.
 
 ### 5.4 Delayed and out-of-order events, replay, and reconnect storms

@@ -21,8 +21,8 @@ design/
 │   ├── gen_annotations.py     frame-annotations.md generator + --check gate
 │   ├── frame-annotations.md   generated annotation table
 │   ├── pages/                 one PNG strip per page (same exports as screens)
-│   ├── screens/               one PNG per frame (12)
-│   └── locksys-design-pack.pdf  merged pack (12 pages)
+│   ├── screens/               one PNG per frame (24)
+│   └── locksys-design-pack.pdf  merged pack (24 pages)
 ├── presentations/             audience decks (business, design, engineering)
 └── prototype/
     └── README-boards.md       step-order boards; no clickable claim

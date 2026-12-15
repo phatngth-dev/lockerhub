@@ -56,7 +56,7 @@ Entry: a deposit task from SCR-OPS-001.
 
 1. Scan the assignment code or type the code (SCR-OPS-002). Confirm parcel reference and recipient reference in code form on the result screen.
 2. Read the assigned compartment in text (SCR-OPS-003). Confirm compartment identity and size class. Confirm the instruction to place the parcel after a door-observed-open report.
-3. Reject a no-match result to the exception path. Route the task to ACT-03. Enter zero manual compartment override.
+3. Reject a no-match result to the exception path. Route the task to ACT-03. Enter zero manual compartment override. ACT-03 owns any manual override pair (release plus replacement with recorded reason per INV-09); the courier enters zero override.
 4. Confirm the assignment. Wait for credential acceptance.
 5. Place zero parcel in a compartment before the door-observed-open step.
 6. Place the parcel after the door-observed-open report for the assigned compartment. Close the door. Confirm placement on the screen.
@@ -136,7 +136,7 @@ Reject a wrong compartment before command issue at SCR-OPS-003. Use the report f
 Entry: a collection task from SCR-OPS-001, raised from the overdue schedule or the office exception queue. ACT-03 initiates return-to-sender at the governing return point. Hold and auto-return timing stays Contradictory: 72 hours against 7 days (EX-08). Work from the collection task in the assigned site list. Set zero hold value of your own.
 
 1. Scan the parcel code or type the code. Confirm parcel reference and compartment identity in text.
-2. Follow the deposit ladder in reverse. Record each step in ladder wording: command submitted; device acknowledged; door observed open; parcel removed and door closed by operator; empty occupancy confirmed.
+2. Follow the deposit ladder in reverse. Record each step in ladder wording: command submitted; device acknowledged; door observed open; parcel removed and door closed by the performing actor (courier for collection; recipient for pickup per SCR-REC-007); empty occupancy confirmed.
 3. Confirm collection on door-closed plus empty-occupancy evidence. Record the return-recorded step.
 4. Claim zero return completion from the scan, the acknowledgement, or the door-open report.
 

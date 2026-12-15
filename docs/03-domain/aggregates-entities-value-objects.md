@@ -110,7 +110,7 @@ Table 3 states boundary rules for duplicate, stale, delayed, and replayed inputs
 
 | Input class | Boundary rule | Source |
 |---|---|---|
-| Duplicate door command | One correlation identity receives one actuation path; duplicate presentations reconcile on a single acknowledgement record (BR-20; EX-05) | BR-20, PROC-04 |
+| Duplicate door command | One correlation identity receives one actuation path; duplicate presentations reconcile to the single recorded outcome; business completion still requires the joined door and occupancy evidence set | BR-20, PROC-04 |
 | Expired door command | The platform rejects an expired command at validation; controller rejection applies where the device profile supports expiry checks, with support Unknown per model | BR-20; A10 profile |
 | Duplicate cross-aggregate event | Receivers deduplicate on correlation identity or provider reference and record one state change per identity | EX-05 pattern in PROC-05, PROC-12 |
 | Stale credential presentation | Expiry, revocation, discharge, and lockout state reject presentation at AGG-04 before AGG-11 receives a command (BR-14, BR-15) | PROC-09 |

@@ -12,7 +12,7 @@ Owners: Kiosk UX Designer and Embedded/IoT Engineer, acting jointly.
 
 Status: Proposed.
 
-Writers design one walk-up surface for rental, parcel deposit and pickup, and credential presentation at the locker bank. Writers trace actors, journeys, and the ADA locker rule to `01-discovery-ba-domain.md`. Writers trace frame geometry and target sizes to `../04-design/screens-reference.md` rows M4, M6, M7, and M9 and to `02-design-systems.md` Section 3 and Section 5.4. Writers trace credential and facility requirements to `../modules/access-credentials.md` and `../modules/facilities.md`.
+Writers design one walk-up surface for rental, parcel deposit and pickup, and credential presentation at the locker bank. Writers trace actors, journeys, and the ADA locker rule to `01-discovery-ba-domain.md`. Writers trace frame geometry and target sizes to `design/docs/screen-inventory.md (repository-root path)` rows M4, M6, M7, and M9 and to `02-design-systems.md` Section 3 and Section 5.4. Writers trace credential and facility requirements to `../modules/access-credentials.md` and `../modules/facilities.md`.
 
 ## 1. Purpose and scope
 
@@ -112,7 +112,7 @@ Writers retrieved three self-service kiosk accessibility results through Firecra
 Designers meet ADA section 811 through hardware placement and software operation together:
 
 - Reach ranges: designers place every operable control, the credential readers, the PIN keypad, the audio jack, and the tap zone inside reach ranges a seated user reaches without leaning across the locker bank. The Embedded/IoT Engineer records reach height, operating force, and touchless parameters per zone under the FR-011 test hook in `../modules/facilities.md` and verifies each value against ADA 811 during commissioning.
-- Lowered controls unit: each kiosk bank equips one lowered controls unit with a tilted screen, lowered PIN keypad, lowered readers, and the audio jack at seated reach height. Walk-up rental offers an Accessible locker choice, and the platform assignment returns an ADA-compliant locker of the chosen type when the customer selects that choice, subject to availability. Writers mark the assignment preference a proposal under FR-011 and FR-012, because FR-012 states no accessibility preference.
+- Lowered controls unit: each kiosk bank equips one lowered controls unit with a tilted screen, lowered PIN keypad, lowered readers, and the audio jack at seated reach height. Walk-up rental offers an Accessible locker choice, and the platform assignment returns a locker recorded against FR-011 parameters (per-unit commissioning values Unknown pending unit records) of the chosen type when the customer selects that choice, subject to availability. Writers mark the assignment preference a proposal under FR-011 and FR-012, because FR-012 states no accessibility preference.
 - Tactile keypad: designers equip every PIN entry point with a physical keypad that carries tactile markers on the numeric keys and on the enter and clear keys. The physical keypad mirrors each on-screen action so a user enters a PIN by touch without looking at the screen.
 - Audio jack with spoken prompts: designers equip the main unit and the lowered unit with a headphone jack and a tactile volume control. Spoken prompts mirror the screen text, start on jack insertion or accessibility activation, and stop at session end, at the privacy clear, and at jack removal. Spoken prompts never speak entered PIN digits or receiptless destinations.
 - High-contrast mode toggle: designers place a high-contrast toggle on the attract screen and on every task screen header. The toggle switches the session to a high-contrast pairing of the Material Design 3 roles from `02-design-systems.md` Section 3.2, keeps every target at the 44px floor, and resets to the standard theme at the privacy clear. Writers target WCAG 2.2 AA checks for the high-contrast pairing and claim no compliance result.
@@ -183,14 +183,14 @@ Decision: designers need no new K1 frame. The M-series suffices for every core k
 
 Rationale:
 
-1. `../04-design/screens-reference.md` freezes frame IDs M1 to M12 and directs the mockup task to keep every frame ID unchanged. A new K1 frame duplicates the M4 rental geometry and the M6 PIN geometry with no new task.
+1. `design/docs/screen-inventory.md (repository-root path)` freezes frame IDs M1 to M12 and directs the mockup task to keep every frame ID unchanged. A new K1 frame duplicates the M4 rental geometry and the M6 PIN geometry with no new task.
 2. `02-design-systems.md` Section 6 already assigns the Material Design 3 large-screen reskin to M4, M6, M7, and M9 without changing frame purpose or requirement citations, and OD-11 in that document assigns breakpoint confirmation to the surface phase. Variants on the frozen frames carry the new states into the existing review path.
 3. Hardware placement evidence belongs in commissioning records, not in a screen frame. Engineers record reach, knee space, and door swing verification per unit under Section 4, and the lowered controls unit appears as a hardware callout on M4 and M6 variants.
 4. Designers revisit a K1 decision only after usability evaluation under ISO 9241-210 shows that M4 and M6 variants confuse users or that the attendant panel needs a standalone task frame. The Kiosk UX Designer with the UI Designer owns that revisit decision.
 
 ## Traceability and status note
 
-Writers trace walk-up actors, the kiosk surface row, Journeys A and B, the ADA locker rule, and the offline Unknown to `01-discovery-ba-domain.md` Sections 3, 5, 6.4, and 8. Writers trace Material Design 3 large-screen adaptation, the 44px target floor, and the M4, M6, M7, and M9 reskin rules to `02-design-systems.md` Sections 3, 5.4, and 6. Writers trace frame definitions to `../04-design/screens-reference.md` rows M4, M6, M7, and M9.
+Writers trace walk-up actors, the kiosk surface row, Journeys A and B, the ADA locker rule, and the offline Unknown to `01-discovery-ba-domain.md` Sections 3, 5, 6.4, and 8. Writers trace Material Design 3 large-screen adaptation, the 44px target floor, and the M4, M6, M7, and M9 reskin rules to `02-design-systems.md` Sections 3, 5.4, and 6. Writers trace frame definitions to `design/docs/screen-inventory.md (repository-root path)` rows M4, M6, M7, and M9.
 
 - Facility traces: FR-008 hierarchy binds the kiosk to one LockerBank; FR-010 telemetry carries door, latch, fault, and offline events; FR-011 tracks ADA compliance per facility. Source: `../modules/facilities.md`.
 - Assignment and rental traces: FR-012 to FR-017 govern assignment, maintenance exclusion, day-use expiry, and manual override; FR-049 to FR-054 govern activation, usage, and subscription-backed rental steps on the M4 pattern. Sources: `docs/05-projects/locksys/modules/assignment-engine.md` and `docs/05-projects/locksys/modules/rentals.md`.

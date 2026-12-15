@@ -68,7 +68,7 @@ A1 presents content in this order:
 
 1. An app bar names the screen Home and carries the customer account action at the trailing edge.
 2. An active rental card shows locker identity, site and zone labels from the platform record, locker size, rental start, rental expiry, and remaining time. The card action opens Wallet for credential presentation and opens Rentals detail for rental state. Writers trace the rental record to FR-050 activation and FR-051 usage tracking in `docs/05-projects/locksys/modules/rentals.md`.
-3. A parcel ready card shows that a courier deposited a parcel, names the pickup locker, and shows the hold expiry that the platform returns. The card action opens Wallet at the matching pickup credential. Writers trace pickup presentation to FR-027 in `docs/05-projects/locksys/modules/parcels.md` and row M9 in `docs/05-projects/locksys/04-design/screens-reference.md`.
+3. A parcel ready card shows that a courier deposited a parcel, names the pickup locker, and shows the hold expiry that the platform returns. The card action opens Wallet at the matching pickup credential. Writers trace pickup presentation to FR-027 in `docs/05-projects/locksys/modules/parcels.md` and row M9 in `design/docs/screen-inventory.md`.
 4. An overdue banner replaces or sits inside the parcel card when the platform returns an overdue state. Writers render the banner with the error-container role pair and a text label. Writers never encode overdue state with colour alone.
 5. An empty state replaces both cards when the platform returns no active rental and no ready parcel. The empty state offers one primary action that opens A2 Rental flow.
 
@@ -76,7 +76,7 @@ Writers update A1 counts and expiry labels from platform records on foreground r
 
 ### 3.2 A2 Rental flow
 
-Writers inherit row M3 rental steps and row M5 mobile confirmation steps from `docs/05-projects/locksys/04-design/screens-reference.md`. Row M3 traces size, duration, payment, and credential steps to FR-049 to FR-054 and FR-012 to FR-017. Row M5 adds mobile confirmation and credential issue under FR-018 to FR-020.
+Writers inherit row M3 rental steps and row M5 mobile confirmation steps from `design/docs/screen-inventory.md`. Row M3 traces size, duration, payment, and credential steps to FR-049 to FR-054 and FR-012 to FR-017. Row M5 adds mobile confirmation and credential issue under FR-018 to FR-020.
 
 | Step | Screen element | Platform action | Trace |
 |---|---|---|---|
@@ -98,7 +98,7 @@ Writers state no renewal reminder timing, grace period length, or retry count on
 
 ### 3.3 A3 Credential wallet
 
-Writers inherit QR and RFID presentation plus the guest grant panel from row M7 and PIN entry context from row M6 in `docs/05-projects/locksys/04-design/screens-reference.md`. Row M7 traces QR validation to FR-019, RFID validation to FR-020, and guest access to FR-023. Row M6 traces PIN validation and lockout handling to FR-018 and FR-022.
+Writers inherit QR and RFID presentation plus the guest grant panel from row M7 and PIN entry context from row M6 in `design/docs/screen-inventory.md`. Row M7 traces QR validation to FR-019, RFID validation to FR-020, and guest access to FR-023. Row M6 traces PIN validation and lockout handling to FR-018 and FR-022.
 
 Writers gate A3 behind a biometric unlock step before the app reveals any credential value. Writers trace the gate to story 4.4 in `docs/05-projects/locksys/modules/access-credentials.md`, which carries FR-021 biometric validation. Writers treat the phone gate as a local reveal control for the wallet and treat locker biometric validation as a separate platform and reader action under FR-021 at the locker surface. Writers state no biometric template storage location in this app design. The access-credentials module Contradictions section leaves template storage on hardware readers against platform storage as an open question.
 
@@ -203,7 +203,7 @@ Writers render each frame in four states: default content, overdue or locked war
 
 ## Traceability and status note
 
-Writers trace ACT-04 to `docs/05-projects/locksys/01-requirements/srs.md` Section 3 through `01-discovery-ba-domain.md` Section 2. Writers trace C-07 to `01-discovery-ba-domain.md` Section 7 and to C-07 in `docs/05-projects/locksys/10-maintenance/contradiction-log.md`. Writers trace rental steps to FR-049 to FR-054 in `docs/05-projects/locksys/modules/rentals.md` and to FR-012 to FR-017 assignment rules in `01-discovery-ba-domain.md` Section 6.1. Writers trace wallet credentials to FR-018 PIN, FR-019 QR JWT, FR-020 RFID, FR-021 biometric story 4.4, FR-022 lockout, FR-023 guest pass, and FR-024 revocation in `docs/05-projects/locksys/modules/access-credentials.md`. Writers trace parcel-ready and pickup states to FR-025 to FR-030 in `docs/05-projects/locksys/modules/parcels.md`, with FR-028 overdue thresholds and the 72-hour against 7-day timing conflict carried forward without a hard-coded value. Writers trace screen inheritance to rows M3, M5, M6, M7, and M9 in `docs/05-projects/locksys/04-design/screens-reference.md`. Writers trace credential validation flow and the absence of an offline rule to SAD Section 6.4, push providers to SAD Section 4, and module responsibilities to SAD Section 5 in `docs/05-projects/locksys/03-architecture/sad.md`.
+Writers trace ACT-04 to `docs/05-projects/locksys/01-requirements/srs.md` Section 3 through `01-discovery-ba-domain.md` Section 2. Writers trace C-07 to `01-discovery-ba-domain.md` Section 7 and to C-07 in `docs/05-projects/locksys/10-maintenance/contradiction-log.md`. Writers trace rental steps to FR-049 to FR-054 in `docs/05-projects/locksys/modules/rentals.md` and to FR-012 to FR-017 assignment rules in `01-discovery-ba-domain.md` Section 6.1. Writers trace wallet credentials to FR-018 PIN, FR-019 QR JWT, FR-020 RFID, FR-021 biometric story 4.4, FR-022 lockout, FR-023 guest pass, and FR-024 revocation in `docs/05-projects/locksys/modules/access-credentials.md`. Writers trace parcel-ready and pickup states to FR-025 to FR-030 in `docs/05-projects/locksys/modules/parcels.md`, with FR-028 overdue thresholds and the 72-hour against 7-day timing conflict carried forward without a hard-coded value. Writers trace screen inheritance to rows M3, M5, M6, M7, and M9 in `design/docs/screen-inventory.md`. Writers trace credential validation flow and the absence of an offline rule to SAD Section 6.4, push providers to SAD Section 4, and module responsibilities to SAD Section 5 in `docs/05-projects/locksys/03-architecture/sad.md`.
 
 Writers trace the Material Design 3 baseline to [02-design-systems.md](02-design-systems.md) Sections 3 to 5: reference, system, and component token classes; primary, secondary, tertiary, error, surface, and outline colour role groups; display, headline, title, body, and label type roles; tonal surface-container hierarchy; and 48dp touch targets. Writers trace every external Material Design 3 fact in this document to a Firecrawl retrieval on 2026-12-15:
 

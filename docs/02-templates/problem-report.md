@@ -13,7 +13,7 @@ Writer states the report ID in [PRB-001], the date in [YYYY-MM-DD], the reporter
 
 ## 2. Summary
 
-Writer states the defect in one sentence in [symptom sentence naming actor, action, and wrong result]. Writer sets severity in [critical, major, minor, trivial] and priority in [priority with business reason].
+Writer states the defect in one sentence in [symptom sentence naming actor, action, and wrong result]. Writer sets severity in [SEV-1, SEV-2, SEV-3, SEV-4 per QA-GATES §5] and priority in [priority with business reason].
 
 ## 3. Steps to reproduce
 

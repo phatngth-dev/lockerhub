@@ -35,7 +35,7 @@ Writers source this view from the container and component rows in the [software 
 
 Current state, stated plainly: the tracked repository holds a documentation set only, and zero product containers run. Documentation builders, mockup artifacts, and checkers in the tracked set serve documentation work. Writers assign zero product runtime role to those tools.
 
-Target state in Section 3 proposes eleven runtime units around one platform API host. Architects hold each target container at Proposed status pending a framework decision record, a hosting decision record, and device profile records per locker model. The deployment sibling file assigns hosting topology. Writers assign no region, zone, or network claim in this file.
+Target state in Section 3 proposes thirteen runtime units (CONT-01 to CONT-13) around one platform API host. Architects hold each target container at Proposed status pending a framework decision record, a hosting decision record, and device profile records per locker model. The deployment sibling file assigns hosting topology. Writers assign no region, zone, or network claim in this file.
 
 ## 3. Container catalog
 
@@ -74,7 +74,7 @@ Writers record one lifecycle conflict for CONT-06 and CONT-08. The claimed .NET 
 ## 5. Communication paths and trust boundaries
 
 1. **User request path.** CONT-01, CONT-02, CONT-03, CONT-04, and CONT-05 call CONT-06 over HTTPS. CONT-06 authenticates the caller and resolves tenant scope before a module handler runs. The trust boundary sits at CONT-06 entry, per the SAD runtime sequence.
-2. **Partner path.** Integrators and partner systems call the CONT-06 partner API surface with API key credentials owned by MOD-14. Domain modules receive translated platform requests at the MOD-14 edge and hold zero partner payload shapes.
+2. **Partner path.** Integrators and partner systems call the CONT-06 partner API surface with partner credentials in the unresolved contract form (UNKNOWN pending A12 ruling), registered under MOD-14. Domain modules receive translated platform requests at the MOD-14 edge and hold zero partner payload shapes.
 3. **Device telemetry path.** Controllers and readers publish telemetry to CONT-13. CONT-07 validates each message and lands the record in CONT-10. Threshold breaches raise fault facts for CONT-06 and CONT-08.
 4. **Door command path.** MOD-04 validates a presentation in CONT-06. CONT-06 issues the command through CONT-07 to CONT-13 and onward to the addressed controller. Acknowledgements and door evidence return on the reverse leg, and custody completion waits for observed evidence in the receiving aggregate.
 5. **Internal event path.** CONT-06 publishes domain events to CONT-12 through the outbox. CONT-08 and peer handlers consume events for notification dispatch, metering handovers, and reconciliation. Event consumers deduplicate on event identity before side effects.
