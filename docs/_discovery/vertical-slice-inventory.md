@@ -8,8 +8,8 @@ reviewers:
   - A0-documentation-architect
 source_baseline:
   repository_commit: "1204dff61e24c121c58a6cc7d8806a7cbd0a57be"
-  constitution: "ideals/ReSys.AnyLock/bmad-output/project-context.md"
-  decision_log: "ideals/ReSys.AnyLock/bmad-output/decision-log.md"
+  constitution: "BMAD project context.md" (frozen archive)
+  decision_log: "BMAD decision log.md" (frozen archive)
 evidence_status: unknown
 standards: []
 created: "2026-12-15"
@@ -25,29 +25,29 @@ Writers inventory vertical slices for Phase 00. Writers find no slice catalog in
 Writers define a vertical slice as one capability slice inside one module. The pack and the sources converge on three elements:
 
 1. [PROJECT_CONTEXT.md Section 3](../../LockSys-OpenCode-Prompt-Pack-v1.0.0/docs/ai/locksys/context/PROJECT_CONTEXT.md) places vertical slices inside modules and warns that the 15 module catalog "is not a vertical-slice count". Section 10 of the same file places the vertical slice between the domain or module level and the requirement level in the traceability chain.
-2. The glossary in [ideals project-context.md](../../ideals/ReSys.AnyLock/bmad-output/project-context.md) defines vertical slice as an end-to-end feature slice spanning the API, business logic, data access, and UI layers.
-3. Section 1 of [ideals arch.md](../../ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/arch.md) states that each feature forms a self-contained slice with its own command or query handler, validation, and response, with no shared service layer. ADR-003 in [adr-index.md](../05-projects/locksys/03-architecture/adr-index.md) adopts CQRS with vertical slices as a Proposed decision.
+2. The glossary in BMAD project context defines vertical slice as an end-to-end feature slice spanning the API, business logic, data access, and UI layers.
+3. Section 1 of platform plan arch states that each feature forms a self-contained slice with its own command or query handler, validation, and response, with no shared service layer. ADR-003 in [adr-index.md](../05-projects/locksys/03-architecture/adr-index.md) adopts CQRS with vertical slices as a Proposed decision.
 
 Writers therefore count a slice only when a catalog entry names one handler-level capability inside one module, with its own request contract and acceptance criteria. Writers treat a module, a business vertical, an epic, a story, a requirement, an endpoint, and a use case as different counting units. [module-inventory.md](module-inventory.md) defines the three catalogs side by side.
 
 ## Searchable evidence: searches writers ran
 
-Writers run the following searches at baseline commit `1204dff61e24c121c58a6cc7d8806a7cbd0a57be` and record the outcome of each search. Writers run the searches against the tracked tree unless a search names the ideals tree.
+Writers run the following searches at baseline commit `1204dff61e24c121c58a6cc7d8806a7cbd0a57be` and record the outcome of each search. Writers run the searches against the tracked tree unless a search names the frozen archive tree.
 
 | # | Search | Outcome |
 |---|---|---|
 | 1 | `git ls-files '*.cs'` | Zero tracked C# files. Writers find no application code and therefore no code-level slices in the tracked repository. |
 | 2 | `git ls-files` piped to a case-insensitive match on `slice` | No matches. No tracked file names a slice catalog. |
-| 3 | Filename search for `*slice*` across the working tree, excluding `ideals/`, `SSSS/`, and `.git/` | No files. Writers find no slice inventory file outside the frozen ideals sources. |
+| 3 | Filename search for `*slice*` across the working tree, excluding `frozen archive`, `legacy code trees`, and `.git/` | No files. Writers find no slice inventory file outside the frozen frozen archive sources. |
 | 4 | Content search for the identifier prefix `VS-` in `docs/05-projects/locksys/modules/` and in [sad.md](../05-projects/locksys/03-architecture/sad.md) | No matches. No source assigns VS identifiers to slices. |
-| 5 | Content search for `544` across the ideals constitution, the ideals decision log, the platform plan, and the tracked decision log at [decision-log.md](../05-projects/locksys/00-governance/decision-log.md) | Writers find claim statements only. Section "Reconciling the 544 or more claim" lists every hit with its path. No hit lists slice entries. |
-| 6 | Story filename extraction in `ideals/ReSys.AnyLock/bmad-output/stories/` | Writers count 91 story files. Section "Story-based proxy count" breaks the count down by epic. |
+| 5 | Content search for `544` across the frozen archive constitution, the frozen archive decision log, the platform plan, and the tracked decision log at [decision-log.md](../05-projects/locksys/00-governance/decision-log.md) | Writers find claim statements only. Section "Reconciling the 544 or more claim" lists every hit with its path. No hit lists slice entries. |
+| 6 | Story filename extraction in `BMAD story file ` | Writers count 91 story files. Section "Story-based proxy count" breaks the count down by epic. |
 
 Writers conclude from searches 1 to 4 that slice evidence in the tracked repository stays at the level of stated counts and labels. No tracker entry, handler, endpoint list, or test file enumerates individual slices.
 
 ## Per-module slice labels in the sources
 
-Two ideals sources attach a slice number to each module. [sad.md Section 5](../05-projects/locksys/03-architecture/sad.md) reproduces the labels from the module diagram in Section 2 of [ideals arch.md](../../ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/arch.md). Writers copy the labels into the table and check the arithmetic. Writers treat labels as claims, not as catalog entries, because no source lists the slices behind any label.
+Two frozen archive sources attach a slice number to each module. [sad.md Section 5](../05-projects/locksys/03-architecture/sad.md) reproduces the labels from the module diagram in Section 2 of platform plan arch. Writers copy the labels into the table and check the arithmetic. Writers treat labels as claims, not as catalog entries, because no source lists the slices behind any label.
 
 | Module (see [module-inventory.md](module-inventory.md)) | Label in arch.md Section 2 and SAD Section 5 |
 |---|---|
@@ -68,7 +68,7 @@ Two ideals sources attach a slice number to each module. [sad.md Section 5](../0
 | MOD-15 Pricing Plans | 20 |
 | **Sum of the 15 labels** | **482** |
 
-Writers sum the labels and obtain 482. The sum contradicts the 544 or more figure in the same sources. Appendix A of [ideals epic.md](../../ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/epic.md) repeats the same 15 labels row by row and then prints a total row of about 544. The printed total exceeds the sum of its own rows by 62. Writers record the gap as part of the contradiction. Writers assign no slice to fill the gap.
+Writers sum the labels and obtain 482. The sum contradicts the 544 or more figure in the same sources. Appendix A of platform plan epic repeats the same 15 labels row by row and then prints a total row of about 544. The printed total exceeds the sum of its own rows by 62. Writers record the gap as part of the contradiction. Writers assign no slice to fill the gap.
 
 ## Reconciling the 544 or more claim
 
@@ -76,12 +76,12 @@ Writers find the claim in the following sources. Writers quote each location so 
 
 | Source path | Claim statement |
 |---|---|
-| [ideals project-context.md Scope](../../ideals/ReSys.AnyLock/bmad-output/project-context.md) | The Scope heading reads "15 Modules (544+ vertical slices)". |
-| [ideals decision-log.md](../../ideals/ReSys.AnyLock/bmad-output/decision-log.md) | The rationale cites "544+ vertical slices across 15 modules" as a planning driver. |
-| [ideals brainstorming-report.md](../../ideals/ReSys.AnyLock/bmad-output/brainstorming-report.md) | A bullet restates "15 modules, 544+ vertical slices". |
-| [ideals specv2.md](../../ideals/ReSys.AnyLock/specv2.md) | Section 1 lists 544+ vertical slices and instructs verifiers to confirm the count from actual stories, endpoints, or use cases and to refuse the number without a catalog. A later table repeats the instruction to create a reproducible slice inventory. |
-| [ideals arch.md](../../ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/arch.md) | Section 5 names a "544-slice architecture" and the Section 6 estimate table states scope as 15 modules, 544 vertical slices, and 14 or more business verticals. |
-| [ideals epic.md Appendix A](../../ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/epic.md) | The module summary prints per-module labels that sum to 482 and a total row of about 544. |
+| BMAD project context Scope | The Scope heading reads "15 Modules (544+ vertical slices)". |
+| BMAD decision log | The rationale cites "544+ vertical slices across 15 modules" as a planning driver. |
+| BMAD brainstorming report | A bullet restates "15 modules, 544+ vertical slices". |
+| specv2 | Section 1 lists 544+ vertical slices and instructs verifiers to confirm the count from actual stories, endpoints, or use cases and to refuse the number without a catalog. A later table repeats the instruction to create a reproducible slice inventory. |
+| platform plan arch | Section 5 names a "544-slice architecture" and the Section 6 estimate table states scope as 15 modules, 544 vertical slices, and 14 or more business verticals. |
+| platform plan epic Appendix A | The module summary prints per-module labels that sum to 482 and a total row of about 544. |
 | [tracked decision-log.md](../05-projects/locksys/00-governance/decision-log.md) | The tracked log restates the 544 or more figure and logs the topic under contradiction C-10 because no catalog supports the count. |
 
 Writers reconcile the claim under entry C-10 in [contradiction-log.md](../05-projects/locksys/10-maintenance/contradiction-log.md). C-10 records the constitution figure against catalogs that count 90 functional requirements, 91 stories, and 91 use cases, with no 544-entry slice catalog in any source. The [project charter](../05-projects/locksys/00-governance/project-charter.md) states the same position: writers plan 15 modules, writers count no slice catalog, and writers keep verticals, modules, and slices as three separate catalogs.
@@ -93,7 +93,7 @@ Writers assign two statuses:
 
 ## Story-based proxy count
 
-Writers offer the story count as a proxy for documented planning units, not as a slice count. Writers extract story identifiers from the 91 filenames in `ideals/ReSys.AnyLock/bmad-output/stories/` and confirm each identifier in exactly one epic row of Section 3 in [12-ideals-anchor-map.md](../05-projects/locksys/11-end-to-end-system-design/12-ideals-anchor-map.md). Writers count stories per epic as follows.
+Writers offer the story count as a proxy for documented planning units, not as a slice count. Writers extract story identifiers from the 91 filenames in `BMAD story file ` and confirm each identifier in exactly one epic row of Section 3 in [12-ideals-anchor-map.md](../05-projects/locksys/11-end-to-end-system-design/12-ideals-anchor-map.md). Writers count stories per epic as follows.
 
 | Epic | Module | Story identifiers | Count |
 |---|---|---|---|
@@ -130,4 +130,4 @@ Writers assign the catalog to the domain modeling and requirements phases becaus
 
 ## Traceability and status note
 
-Writers trace the definition to [PROJECT_CONTEXT.md Sections 3 and 10](../../LockSys-OpenCode-Prompt-Pack-v1.0.0/docs/ai/locksys/context/PROJECT_CONTEXT.md), to the glossary in [ideals project-context.md](../../ideals/ReSys.AnyLock/bmad-output/project-context.md), to Section 1 of [ideals arch.md](../../ideals/ReSys.AnyLock/docs/ways-of-work/plan/locksys-platform/arch.md), and to ADR-003 in [adr-index.md](../05-projects/locksys/03-architecture/adr-index.md). Writers trace the claim to the seven sources in the reconciliation table, to C-10 and C-02 in [contradiction-log.md](../05-projects/locksys/10-maintenance/contradiction-log.md), and to the Scope section of the [project charter](../05-projects/locksys/00-governance/project-charter.md). Writers trace the proxy count to the story filenames and to Section 3 of [12-ideals-anchor-map.md](../05-projects/locksys/11-end-to-end-system-design/12-ideals-anchor-map.md). Writers apply the evidence vocabulary in [evidence-and-traceability.md](../00-framework/evidence-and-traceability.md). Writers mark the slice count Unknown, the 544 or more claim Contradictory and Unverified, and the story proxy count as a filename count only. Approval record: none.
+Writers trace the definition to [PROJECT_CONTEXT.md Sections 3 and 10](../../LockSys-OpenCode-Prompt-Pack-v1.0.0/docs/ai/locksys/context/PROJECT_CONTEXT.md), to the glossary in BMAD project context, to Section 1 of platform plan arch, and to ADR-003 in [adr-index.md](../05-projects/locksys/03-architecture/adr-index.md). Writers trace the claim to the seven sources in the reconciliation table, to C-10 and C-02 in [contradiction-log.md](../05-projects/locksys/10-maintenance/contradiction-log.md), and to the Scope section of the [project charter](../05-projects/locksys/00-governance/project-charter.md). Writers trace the proxy count to the story filenames and to Section 3 of [12-ideals-anchor-map.md](../05-projects/locksys/11-end-to-end-system-design/12-ideals-anchor-map.md). Writers apply the evidence vocabulary in [evidence-and-traceability.md](../00-framework/evidence-and-traceability.md). Writers mark the slice count Unknown, the 544 or more claim Contradictory and Unverified, and the story proxy count as a filename count only. Approval record: none.

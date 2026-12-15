@@ -8,22 +8,22 @@
 
 = LockSys Project Documentation
 
-This folder holds the full replacement documentation set for LockSys, the multi-tenant smart locker platform. Writers restated the set from the frozen ideals baseline and record SSSS locker code as implementation evidence. Readers start here and follow the reading order in the next section. Readers never need to open `ideals/` to get the substance of a requirement, and readers can still trace every requirement to its origin path.
+This folder holds the full replacement documentation set for LockSys, the multi-tenant smart locker platform. Writers restated the set from the frozen planning baseline and record legacy locker code as implementation evidence. Readers start here and follow the reading order in the next section. The archives were removed from this repository; readers get the full substance of every requirement here and trace each requirement to its lineage label in the source freeze manifest.
 
 == Reading order
 
 + #link("00-governance/project-charter.md")[Project charter] states purpose, scope, constraints, and success measures.
 + #link("00-governance/glossary.md")[Glossary] defines the shared terms and identifier scheme.
-+ #link("01-requirements/srs.md")[SRS] states every functional and non-functional requirement with its ideals source.
++ #link("01-requirements/srs.md")[SRS] states every functional and non-functional requirement with its frozen source label.
 + #link("01-requirements/prd.md")[PRD] states the product problem, personas, goals, and scope.
 + #link("01-requirements/use-cases.md")[Use cases] indexes the 91 use cases with titles, actors, and linked requirements.
 + #link("01-requirements/traceability-matrix.md")[Traceability matrix] links each requirement to its module file, story, and test hook.
 + #link("02-planning/roadmap.md")[Roadmap], #link("02-planning/epics.md")[epics], and #link("02-planning/release-plan.md")[release-plan.md] state the delivery sequence. #link("02-planning/risk-register.md")[Risk register] states open risks.
-+ Module files under `modules/` carry full per-module content and dated SSSS evidence paths. All 15 module files landed in the module phase. This README states the module status plainly.
++ Module files under `modules/` carry full per-module content and dated legacy evidence lineage labels. All 15 module files landed in the module phase. This README states the module status plainly.
 
 == Module status
 
-Every module claim stays Proposed until SSSS evidence or an approved decision raises it. The SRS restates the requirements for each module.
+Every module claim stays Proposed until legacy-code evidence or an approved decision raises it. The SRS restates the requirements for each module.
 
 #text(size: 8.5pt)[
 #table(columns: 4, table.header([*Module file*], [*Module*], [*FR range*], [*Status*]))
@@ -50,16 +50,16 @@ Every module claim stays Proposed until SSSS evidence or an approved decision ra
 Writers use one status per claim:
 
 #text(size: 8.5pt)[
-#table(columns: 2, table.header([*Status*], [*Meaning*]), [Implemented], [SSSS source code at a dated snapshot evidences the claim], [Verified], [An identifiable source, configuration, or reproducible observation supports the claim], [Tested], [A real test result exists and a record references it], [Approved], [An authorized stakeholder accepted the claim and the record exists], [Proposed], [A plan states the claim without approval or built evidence], [Assumption], [Writers use the claim provisionally pending confirmation], [Unknown], [The evidence does not establish the claim], [Contradictory], [Sources disagree and writers preserve both positions])
+#table(columns: 2, table.header([*Status*], [*Meaning*]), [Implemented], [Legacy source code at a dated snapshot evidences the claim], [Verified], [An identifiable source, configuration, or reproducible observation supports the claim], [Tested], [A real test result exists and a record references it], [Approved], [An authorized stakeholder accepted the claim and the record exists], [Proposed], [A plan states the claim without approval or built evidence], [Assumption], [Writers use the claim provisionally pending confirmation], [Unknown], [The evidence does not establish the claim], [Contradictory], [Sources disagree and writers preserve both positions])
 ]
 
 == Sources and freeze rule
 
-SSSS code under `SSSS/Intern/` counts as evidence. Each dated snapshot supports Implemented at its own date, and module files record the lineage and date beside every evidence path. The `ideals/` set counts as the frozen source baseline. Writers restate from the frozen copies, preserve every source ID, and route changes through change requests and the contradiction log in `10-maintenance/`. Writers never edit the frozen `ideals/` files and never edit the frozen Task 1 files in `10-maintenance/` as part of restatement.
+Legacy locker code counts as evidence. Each dated snapshot supports Implemented at its own date, and module files record the lineage and date beside every evidence label. The frozen planning set counts as the source baseline. Writers restated from frozen copies, preserved every source ID, and route changes through change requests and the contradiction log in `10-maintenance/`. The archives were removed after restatement; the source freeze manifest is the permanent record and writers edit no frozen baseline file.
 
 == Traceability and status note
 
-Writers trace each requirement from its ideals source path in the SRS to its module file, its story ID, and its test hook in the #link("01-requirements/traceability-matrix.md")[traceability matrix]. Module files add SSSS evidence paths. Writers mark unsupported claims Assumption or Unknown and conflicts Contradictory.
+Writers trace each requirement from its frozen source label in the SRS to its module file, its story ID, and its test hook in the #link("01-requirements/traceability-matrix.md")[traceability matrix]. Module files add legacy evidence lineage labels. Writers mark unsupported claims Assumption or Unknown and conflicts Contradictory.
 
 // === GENERATED:NUMBERING:START ===
 == Canonical LockSys folder numbering (correct numbering register)

@@ -7,7 +7,7 @@ reviewers:
   - A0-documentation-architect
 source_baseline:
   repository_commit: 1204dff61e24c121c58a6cc7d8806a7cbd0a57be
-  constitution: ideals/ReSys.AnyLock/bmad-output/project-context.md
+  constitution: BMAD project context (frozen archive)
   decision_log: docs/05-projects/locksys/00-governance/decision-log.md
 evidence_status: verified
 standards:
@@ -30,8 +30,8 @@ The tracked repository contains zero product implementation evidence for LockSys
 
 | # | Claim | Source | Corroborating evidence in tracked repo | Status | Limitation |
 |---|---|---|---|---|---|
-| 1 | 15 modules form the platform catalog | [PROJECT_CONTEXT](../../LockSys-OpenCode-Prompt-Pack-v1.0.0/docs/ai/locksys/context/PROJECT_CONTEXT.md) Section 3 and the [constitution](../../ideals/ReSys.AnyLock/bmad-output/project-context.md) Scope table | 15 Markdown files under `docs/05-projects/locksys/modules/` match the 15 names. The [charter](../05-projects/locksys/00-governance/project-charter.md) lists 15 modules in four phases | Proposed as a catalog. Unknown as code modules | Module documents prove a written catalog only. No code project, bounded context implementation, or module test corroborates the catalog |
-| 2 | 544 or more vertical slices exist | Constitution Scope heading in `ideals/ReSys.AnyLock/bmad-output/project-context.md` | None. The charter Scope section states that no slice catalog exists in the repository and logs the figure under contradiction C-10 | Unknown | Writers hold no catalog, count method, or slice list. Readers treat the figure as an unverified claim |
+| 1 | 15 modules form the platform catalog | [PROJECT_CONTEXT](../../LockSys-OpenCode-Prompt-Pack-v1.0.0/docs/ai/locksys/context/PROJECT_CONTEXT.md) Section 3 and the constitution Scope table | 15 Markdown files under `docs/05-projects/locksys/modules/` match the 15 names. The [charter](../05-projects/locksys/00-governance/project-charter.md) lists 15 modules in four phases | Proposed as a catalog. Unknown as code modules | Module documents prove a written catalog only. No code project, bounded context implementation, or module test corroborates the catalog |
+| 2 | 544 or more vertical slices exist | Constitution Scope heading in `BMAD project context (frozen archive)` | None. The charter Scope section states that no slice catalog exists in the repository and logs the figure under contradiction C-10 | Unknown | Writers hold no catalog, count method, or slice list. Readers treat the figure as an unverified claim |
 | 3 | 14 or more business verticals form the ambition | Constitution Project Goal and PROJECT_CONTEXT Section 4 | None as an approved catalog. The charter keeps verticals, modules, and slices as three separate catalogs | Unknown as approved scope. Proposed as ambition in prose | PROJECT_CONTEXT Section 4 instructs writers to treat the figure as an ambition until a catalog and release plan prove otherwise |
 | 4 | The stack equals .NET 8 and C# 12 with PostgreSQL 16, MQTT 5.0, Redis 7, RabbitMQ, and TimescaleDB | PROJECT_CONTEXT Section 2 and constitution Core Constraints | None as product evidence. No manifest or code file in the tracked set names a project target or a service dependency | Proposed target and Unknown implementation | The charter records .NET 8 end of support on 2026-11-10 under C-13 and requires an owner decision. Host dotnet 11.0.100 proves no project adoption |
 | 5 | Row-Level Security adds less than 5 ms overhead per query | Constitution Core Constraints states PostgreSQL Row-Level Security with less than 5 ms overhead per query | None. No migration, policy definition, benchmark record, workload definition, or test result appears in the tracked set | Unknown | Writers hold no hardware profile, workload, percentile, sample size, or result artifact. Quality gates Section 2 requires those elements for any benchmark claim |

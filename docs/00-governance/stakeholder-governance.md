@@ -8,7 +8,7 @@ reviewers:
   - A13-privacy-compliance-specialist
 source_baseline:
   repository_commit: "d80e65d6ac7bef056799ab0d3c3b725b72fb624f"
-  constitution: "ideals/ReSys.AnyLock/bmad-output/project-context.md"
+  constitution: "BMAD project context.md" (frozen archive)
   decision_log: "docs/05-projects/locksys/00-governance/decision-log.md"
 evidence_status: proposed
 standards:

@@ -38,7 +38,7 @@
   [Baseline commit], [1204dff61e24c121c58a6cc7d8806a7cbd0a57be (branch main)],
   [Date], [2026-12-15],
   [Prompt pack], [Version 1.0.0, resolved at LockSys-OpenCode-Prompt-Pack-v1.0.0/docs/ai/locksys/],
-  [Constitution], [ideals/ReSys.AnyLock/bmad-output/project-context.md (frozen archive, own git HEAD 693ea10bc5706ed283646ddd96bbb78d4ed37759)],
+  [Constitution], [BMAD project context (frozen archive, removed; record in source freeze manifest, own git HEAD 693ea10bc5706ed283646ddd96bbb78d4ed37759 at freeze)],
   [Canonical decision log], [docs/05-projects/locksys/00-governance/decision-log.md],
   [Handoff], [HANDOFF-PHASE-00, Accepted, chapter 14],
   [Build], [`typst compile typst/phase00/main.typ typst/phase00/Phase00-Repository-Discovery.pdf`],

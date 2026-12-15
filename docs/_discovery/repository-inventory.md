@@ -7,7 +7,7 @@ reviewers:
   - A0-documentation-architect
 source_baseline:
   repository_commit: 1204dff61e24c121c58a6cc7d8806a7cbd0a57be
-  constitution: ideals/ReSys.AnyLock/bmad-output/project-context.md
+  constitution: BMAD project context (frozen archive)
   decision_log: docs/05-projects/locksys/00-governance/decision-log.md
 evidence_status: verified
 standards:
@@ -24,7 +24,7 @@ The analyst records the repository baseline for Phase 00. Writers use this inven
 
 ## Scope inspected
 
-The analyst inspected the repository root at `/home/eltowa/Projects/phatngthdev/lockerhub`, the tracked file list, the root tree, the top level of `docs/`, the LockSys project documents, the framework documents, the Python documentation tools, the [standards register](../00-framework/standards-register.md), the [project charter](../05-projects/locksys/00-governance/project-charter.md), the constitution file under `ideals/`, and the untracked prompt pack directory. The analyst also recorded host tool versions and ran the documentation gate checker.
+The analyst inspected the repository root at `/home/eltowa/Projects/phatngthdev/lockerhub`, the tracked file list, the root tree, the top level of `docs/`, the LockSys project documents, the framework documents, the Python documentation tools, the [standards register](../00-framework/standards-register.md), the [project charter](../05-projects/locksys/00-governance/project-charter.md), the constitution file under `frozen archive`, and the untracked prompt pack directory. The analyst also recorded host tool versions and ran the documentation gate checker.
 
 ## Exclusions
 
@@ -32,8 +32,8 @@ The analyst excluded the following areas from normal source analysis and counts 
 
 | Area | Treatment | Reason |
 |---|---|---|
-| `ideals/` | Inspected only for constitution location and nested repository identity | The root `.gitignore` file lists `ideals/` and the charter records `ideals/` as a frozen archive source |
-| `SSSS/` | Counted files only and sampled names only | The root `.gitignore` file lists `SSSS/` and the controller brief identifies the contents as intern snapshots |
+| `frozen archive` | Inspected only for constitution location and nested repository identity | The root `.gitignore` file lists `frozen archive` and the charter records `frozen archive` as a frozen archive source |
+| `legacy code trees` | Counted files only and sampled names only | The root `.gitignore` file lists `legacy code trees` and the controller brief identifies the contents as intern snapshots |
 | `.firecrawl/` | Listed at root only | The root `.gitignore` file lists `.firecrawl/` |
 | `.superpowers/` | Listed at root only | The root `.gitignore` file lists `.superpowers/` |
 | `LockSys-OpenCode-Prompt-Pack-v1.0.0/` | Inventoried as untracked material | Git status lists the directory as untracked and no file from the directory appears in the tracked set |
@@ -61,9 +61,9 @@ lockerhub/
   docs/
   .firecrawl/
   .superpowers/
-  ideals/
+  frozen archive/
   LockSys-OpenCode-Prompt-Pack-v1.0.0/
-  SSSS/
+  legacy code archive/
 ```
 
 ## Tracked inventory by directory
@@ -156,13 +156,13 @@ The resolved prompt pack path for context and prompts is `LockSys-OpenCode-Promp
 
 ## Excluded archives
 
-### ideals archive
+### frozen archive archive
 
-The `ideals/` directory holds one nested repository at `ideals/ReSys.AnyLock/`. The analyst records the nested repository commit as `693ea10bc5706ed283646ddd96bbb78d4ed37759`, records no remotes for the nested repository, and counts 185 tracked files in the nested repository. The nested tracked set holds 173 Markdown files, 5 text files, 2 YAML files, and 2 JSON files. The analyst finds no tracked application code files in the nested set. The root repository ignores `ideals/` through `.gitignore`, so a reader does not count `ideals/` files in the root tracked inventory.
+The `frozen archive` directory holds one nested repository at ` (frozen archive)`. The analyst records the nested repository commit as `693ea10bc5706ed283646ddd96bbb78d4ed37759`, records no remotes for the nested repository, and counts 185 tracked files in the nested repository. The nested tracked set holds 173 Markdown files, 5 text files, 2 YAML files, and 2 JSON files. The analyst finds no tracked application code files in the nested set. The root repository ignores `frozen archive` through `.gitignore`, so a reader does not count `frozen archive` files in the root tracked inventory.
 
-### SSSS archive
+### legacy code archive archive
 
-The root `.gitignore` file lists `SSSS/`. A filesystem count finds 17,343 files with the `.cs` extension under `SSSS/`. The analyst samples names only and observes intern snapshot paths such as `SSSS/Intern/Dec-1-2025/parts-vending-apis/`. Writers state explicitly that the `SSSS/` contents form an unrelated intern archive and supply no LockSys implementation evidence.
+The root `.gitignore` file lists `legacy code trees`. A filesystem count finds 17,343 files with the `.cs` extension under `legacy code trees`. The analyst samples names only and observes intern snapshot paths such as `parts-vending-apis lineage (Dec-1-2025)`. Writers state explicitly that the `legacy code trees` contents form an unrelated intern archive and supply no LockSys implementation evidence.
 
 ### Other excluded directories
 
@@ -170,7 +170,7 @@ The root `.gitignore` file also lists `.firecrawl/`, `.superpowers/`, `__pycache
 
 ## Constitution location
 
-The analyst locates the constitution at `ideals/ReSys.AnyLock/bmad-output/project-context.md`. The file self-describes as the project constitution in its opening lines. Readers open the [constitution file](../../ideals/ReSys.AnyLock/bmad-output/project-context.md) through a relative link from this inventory. The constitution lives inside the gitignored `ideals/` archive and inside the nested `ideals/ReSys.AnyLock/` repository. Writers cite the path and the nested commit when they reference constitution claims.
+The analyst locates the constitution at `BMAD project context (frozen archive)`. The file self-describes as the project constitution in its opening lines. Readers open the constitution file through a relative link from this inventory. The constitution lives inside the gitignored `frozen archive` archive and inside the nested ` (frozen archive)` repository. Writers cite the path and the nested commit when they reference constitution claims.
 
 ## Canonical decision log location
 
@@ -178,7 +178,7 @@ The analyst locates the canonical LockSys decision log at `docs/05-projects/lock
 
 ## Secrets handling
 
-The analyst inspects no secret values. The analyst searches tracked paths for environment file names and receives no matches. The analyst also reads `.gitignore` and records exclusion patterns for `SSSS/`, `ideals/`, `.firecrawl/`, `.superpowers/`, `__pycache__/`, `*.pyc`, and `/docs/pdf/.venv/`. Writers record variable names and locations only in later phases and never print secret values.
+The analyst inspects no secret values. The analyst searches tracked paths for environment file names and receives no matches. The analyst also reads `.gitignore` and records exclusion patterns for `legacy code trees`, `frozen archive`, `.firecrawl/`, `.superpowers/`, `__pycache__/`, `*.pyc`, and `/docs/pdf/.venv/`. Writers record variable names and locations only in later phases and never print secret values.
 
 ## Related discovery files
 
@@ -202,8 +202,8 @@ The analyst records the commands and results behind the inventory facts. Writers
 | Python line counts | `wc -l` on the four tracked Python files | 133, 188, 424, and 355 lines in the order listed in this inventory |
 | Prompt pack count | Count of untracked files under `LockSys-OpenCode-Prompt-Pack-v1.0.0/` | 45 untracked files and 0 tracked files |
 | Root `docs/ai/` check | Directory existence check for `docs/ai/` | Directory does not exist at the repository root |
-| Nested ideals commit | `git -C ideals/ReSys.AnyLock rev-parse HEAD` | `693ea10bc5706ed283646ddd96bbb78d4ed37759` |
-| Nested ideals remotes | `git -C ideals/ReSys.AnyLock remote -v` | No output |
-| Nested ideals count | Count of nested tracked files | 185 |
-| SSSS C sharp count | Filesystem count of `.cs` files under `SSSS/` | 17,343 |
+| Nested frozen archive commit | `git -C frozen archive: frozen locker archive rev-parse HEAD` | `693ea10bc5706ed283646ddd96bbb78d4ed37759` |
+| Nested frozen archive remotes | `git -C frozen archive: frozen locker archive remote -v` | No output |
+| Nested frozen archive count | Count of nested tracked files | 185 |
+| legacy code archive C sharp count | Filesystem count of `.cs` files under `legacy code trees` | 17,343 |
 | Gate run | `python3 docs/tools/check_docs.py` | OVERALL PASS with counts recorded in the implementation evidence file |

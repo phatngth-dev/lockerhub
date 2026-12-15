@@ -8,7 +8,7 @@ reviewers:
   - A18-technical-documentation-engineer
 source_baseline:
   repository_commit: "1204dff61e24c121c58a6cc7d8806a7cbd0a57be"
-  constitution: "ideals/ReSys.AnyLock/bmad-output/project-context.md"
+  constitution: "BMAD project context.md" (frozen archive)
   decision_log: "docs/05-projects/locksys/00-governance/decision-log.md"
 evidence_status: proposed
 standards:

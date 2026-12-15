@@ -8,7 +8,7 @@ reviewers:
   - A4-requirements-engineer
 source_baseline:
   repository_commit: "9a8e1828fbfc5ea36f1cbb7d43932b490d731dea"
-  constitution: "ideals/ReSys.AnyLock/bmad-output/project-context.md"
+  constitution: "BMAD project context.md" (frozen archive)
   decision_log: "docs/05-projects/locksys/00-governance/decision-log.md"
 evidence_status: proposed
 standards:

@@ -41,7 +41,7 @@ Readers start with the framework files, then follow the role group order, then o
 
 === Business Analyst
 
-+ #link("00-framework/evidence-and-traceability.md")[Evidence and traceability]: status vocabulary and the trace chain `SSSS path -> module file -> requirement ID -> story ID -> test hook`.
++ #link("00-framework/evidence-and-traceability.md")[Evidence and traceability]: status vocabulary and the trace chain `legacy lineage label -> module file -> requirement ID -> story ID -> test hook`.
 + #link("00-framework/standards-register.md")[Standards register]: 29148 governs requirements; 25010 supplies quality characteristics.
 + #link("01-roles/business-analyst.md")[business-analyst.md] and #link("01-roles/product-manager.md")[product-manager.md]: SRS, use cases, and priorities.
 + #link("02-templates/srs.md")[srs.md], #link("02-templates/prd.md")[prd.md], and #link("02-templates/traceability-matrix.md")[traceability-matrix.md]: templates teams fill first.
@@ -61,7 +61,7 @@ Readers start with the framework files, then follow the role group order, then o
 + #link("01-roles/frontend-engineer.md")[frontend-engineer.md], #link("01-roles/backend-engineer.md")[backend-engineer.md], #link("01-roles/mobile-engineer.md")[mobile-engineer.md], #link("01-roles/embedded-iot-engineer.md")[embedded-iot-engineer.md], and #link("01-roles/data-engineer.md")[data-engineer.md]: pick the guide for the stack in hand.
 + #link("02-templates/api-contract.md")[api-contract.md] and #link("02-templates/data-model.md")[data-model.md]: contract and model shapes.
 + #link("03-prompts/by-role.md")[by-role.md] and #link("04-agents-mcp-skills/mcp-map.md")[mcp-map.md]: phrases and MCP triggers for drafting implementation guides.
-+ #link("05-projects/locksys/")[05-projects/locksys/]: module implementation guides and SSSS evidence paths.
++ #link("05-projects/locksys/")[05-projects/locksys/]: module implementation guides and legacy evidence lineage labels.
 
 === QA Engineer
 
@@ -113,12 +113,12 @@ Readers start with the framework files, then follow the role group order, then o
 Teams assign one status per factual claim. Full definitions live in #link("00-framework/evidence-and-traceability.md")[evidence-and-traceability.md].
 
 #text(size: 8.5pt)[
-#table(columns: 2, table.header([*Status*], [*Short meaning*]), [Implemented], [Teams locate the claim in code or infrastructure artifacts; SSSS source supports this status], [Verified], [Identifiable evidence supports the claim, such as a source symbol, configuration, or reproducible observation], [Tested], [A verification result exists and teams cite command, test, report, and result], [Approved], [An authorized stakeholder accepts the claim with a record], [Proposed], [Teams design or recommend the claim; ideals specs support this status], [Assumption], [Teams use the claim provisionally pending confirmation], [Unknown], [Evidence does not establish the claim], [Contradictory], [Sources disagree and teams keep both positions until evidence resolves the conflict])
+#table(columns: 2, table.header([*Status*], [*Short meaning*]), [Implemented], [Teams locate the claim in code or infrastructure artifacts; legacy lineage records support this status], [Verified], [Identifiable evidence supports the claim, such as a source symbol, configuration, or reproducible observation], [Tested], [A verification result exists and teams cite command, test, report, and result], [Approved], [An authorized stakeholder accepts the claim with a record], [Proposed], [Teams design or recommend the claim; frozen planning specs support this status], [Assumption], [Teams use the claim provisionally pending confirmation], [Unknown], [Evidence does not establish the claim], [Contradictory], [Sources disagree and teams keep both positions until evidence resolves the conflict])
 ]
 
 == Trace chain in one line
 
-Teams trace each requirement as `SSSS path -> module file -> requirement ID -> story ID -> test hook`. Teams record the newest SSSS snapshot for current behaviour claims and quote the frozen baseline from `docs/05-projects/locksys/10-maintenance/source-freeze-manifest.md`.
+Teams trace each requirement as `legacy lineage label -> module file -> requirement ID -> story ID -> test hook`. Teams record the newest legacy snapshot for current behaviour claims and quote the frozen baseline from `docs/05-projects/locksys/10-maintenance/source-freeze-manifest.md`.
 
 // === GENERATED:NUMBERING:START ===
 == Canonical folder numbering (correct numbering register)
