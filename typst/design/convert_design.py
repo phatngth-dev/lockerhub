@@ -23,7 +23,16 @@ CHAPTERS = [
     ("c05", "design/docs/journeys.md"),
     ("c06", "design/docs/accessibility-review.md"),
     ("c07", "design/docs/business-logic-patterns.md"),
-    ("c08", "design/prototype/README-boards.md"),
+    ("c08", "design/docs/information-architecture.md"),
+    ("c09", "design/docs/role-navigation-permission-matrix.md"),
+    ("c10", "design/docs/component-inventory.md"),
+    ("c11", "design/docs/journeys/UJ-01-tenant-onboarding.md"),
+    ("c12", "design/docs/journeys/UJ-02-parcel-deposit-pickup.md"),
+    ("c13", "design/docs/journeys/UJ-03-itasset-checkout.md"),
+    ("c14", "design/docs/journeys/UJ-04-evidence-custody.md"),
+    ("c15", "design/docs/journeys/UJ-05-rental-lifecycle.md"),
+    ("c16", "design/docs/export-manifest.md"),
+    ("c17", "design/prototype/README-boards.md"),
 ]
 
 SPECIALS = "\\#$@<>*_`~^"

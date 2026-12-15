@@ -43,6 +43,12 @@ FRAME_PNGS = [
     "05-operator-offline-sync.png", "06-recipient-pickup.png",
     "07-kiosk-fluent-flow.png", "08-rental-pricing.png",
     "09-evidence-chain.png", "10-system-design.png", "11-journeys.png",
+    "12-tenants-onboarding.png", "13-facilities-devices.png",
+    "14-credentials-revocation.png", "15-billing-invoices.png",
+    "16-maintenance-workorders.png", "17-identity-users.png",
+    "18-integrations-webhooks.png", "19-notifications.png",
+    "20-deposit-jammed.png", "21-pickup-door-failed.png",
+    "22-kiosk-pin-lockout.png", "23-state-gallery-web.png",
 ]
 SCREENS_REF = DOCS.parent / "design" / "docs" / "screen-inventory.md"
 

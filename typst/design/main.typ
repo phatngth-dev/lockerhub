@@ -62,4 +62,22 @@
 #pagebreak()
 #include "chapters/c07-business-logic-patterns.typ"
 #pagebreak()
-#include "chapters/c08-README-boards.typ"
+#include "chapters/c08-information-architecture.typ"
+#pagebreak()
+#include "chapters/c09-role-navigation-permission-matrix.typ"
+#pagebreak()
+#include "chapters/c10-component-inventory.typ"
+#pagebreak()
+#include "chapters/c11-UJ-01-tenant-onboarding.typ"
+#pagebreak()
+#include "chapters/c12-UJ-02-parcel-deposit-pickup.typ"
+#pagebreak()
+#include "chapters/c13-UJ-03-itasset-checkout.typ"
+#pagebreak()
+#include "chapters/c14-UJ-04-evidence-custody.typ"
+#pagebreak()
+#include "chapters/c15-UJ-05-rental-lifecycle.typ"
+#pagebreak()
+#include "chapters/c16-export-manifest.typ"
+#pagebreak()
+#include "chapters/c17-README-boards.typ"

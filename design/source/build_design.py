@@ -121,7 +121,7 @@ def web_shell(title, sub, active, content):
 # ---------------- P00 cover ----------------
 def p00():
     stats = F(
-        F(T("12", 30, 700, PRI, align="center", w="fill") + T("BOARDS", 11, 700, MUT, align="center", w="fill"), flex="col", gap=2, grow=1)
+        F(T("24", 30, 700, PRI, align="center", w="fill") + T("BOARDS", 11, 700, MUT, align="center", w="fill"), flex="col", gap=2, grow=1)
         + F(T("93", 30, 700, PRI, align="center", w="fill") + T("TOKENS", 11, 700, MUT, align="center", w="fill"), flex="col", gap=2, grow=1)
         + F(T("57+", 30, 700, PRI, align="center", w="fill") + T("SCREENS INVENTORIED", 11, 700, MUT, align="center", w="fill"), flex="col", gap=2, grow=1)
         + F(T("10", 30, 700, PRI, align="center", w="fill") + T("STATE MACHINES TRACED", 11, 700, MUT, align="center", w="fill"), flex="col", gap=2, grow=1),
@@ -490,12 +490,260 @@ def p11():
     return F(top + lanes_top + lanes_mid + lanes_bot, name="11 Journeys and process lanes", w=1440, h=1100, bg=FLU_BG, flex="col", gap=14, p=24)
 
 
+# ---------------- P12 tenants onboarding wizard (M3 web) ----------------
+def p12():
+    steps = F(
+        step_row(1, "Tenant record", "Organization, plan MOD-15, admin invite. Sample only.", "done")
+        + step_row(2, "Facilities and sites", "Hierarchy under the tenant. PROC-02.", "current")
+        + step_row(3, "Devices", "Register controllers. Firmware per model record.", "waiting")
+        + step_row(4, "Review and activate", "Subscription and payment method. PROC-01.", "waiting")
+        + rules("PROC-01", "PROC-02", "PROC-03"),
+        flex="col", gap=2, p=14, bg=PAPER, stroke=LINE, rounded=16, w="fill")
+    form = panel("Tenant record (sample values)",
+                 kv("Organization", "Acme Corp (sample)")
+                 + kv("Tenant slug", "acme", "Platform-scope exception in Phase 03 model.")
+                 + kv("Plan", "Storage monthly (MOD-15)")
+                 + kv("Deployment mode", "Open. DEC-P00-03 pending.", "Wizard edits no deployment assumption.")
+                 + F(F(T("Continue to facilities", 14, 700, "#FFFFFF", align="center"), bg=PRI, rounded=9999, px=18, py=11, justify="center"), flex="row", gap=10, w="fill"))
+    content = F(steps + form, flex="col", gap=12, w="fill")
+    return web_shell("Tenants and onboarding", "WEB tenants · Material 3 adaptive · MOD-01", "Dashboard", content)
+
+
+# ---------------- P13 facilities and devices (M3 web) ----------------
+def p13():
+    tree = panel("Facility hierarchy (sample)",
+                 kv("Acme Corp tenant", "1 tenant")
+                 + kv("Central Campus site", "2 zones")
+                 + kv("Zone C", "Bank C-1: 12 compartments")
+                 + kv("Zone A", "Bank A-1: 8 compartments")
+                 + rules("PROC-02 deployment", "SM-DEVICE"))
+    devices = panel("Device registry (sample rows)",
+                    kv("CTRL-C1 Bank C-1", "Online. Firmware recorded per model.")
+                    + kv("CTRL-A1 Bank A-1", "Offline 12 min. Reports stale.")
+                    + kv("CTRL-V3 Vault", "Online. Tamper none reported.")
+                    + T("Firmware, protocol, and sensor capability stay Unknown per model until a device profile record lands (GOV-CONSULT bar).", 12, 400, WARN, w="fill"))
+    content = F(tree + devices, flex="col", gap=12, w="fill")
+    return web_shell("Facilities and devices", "WEB facilities · Material 3 adaptive · MOD-02", "Facilities", content)
+
+
+# ---------------- P14 credentials and revocation (M3 web) ----------------
+def p14():
+    def cred(name, meta, verdict, color, bgc):
+        left = F(T(name, 14, 700, INK, w="fill") + T(meta, 12, 400, BODY, w="fill"), flex="col", gap=2, grow=1)
+        return F(left + chip(verdict, bgc, color), flex="row", gap=10, items="center", py=9, w="fill")
+    table = panel("Credentials (sample rows)",
+                  cred("PIN, recipient C-118", "Issued Day 1. Single-use for pickup.", "ACTIVE", OK, OK_BG)
+                  + cred("QR JWT, courier staff", "Short-lived. Rotation Unknown.", "ACTIVE", OK, OK_BG)
+                  + cred("RFID card, technician", "Revoked Day 4. No reactivation.", "REVOKED", ERR, ERR_BG)
+                  + cred("Guest pass, visitor", "Expires in 2 hours (sample).", "EXPIRING", WARN, WARN_BG)
+                  + rules("FR-024", "KPI-06 revocation latency", "SM-CRED"))
+    confirm = panel("Revoke credential",
+                    T("Revocation invalidates instantly in source wording (FR-024). Measurement follows KPI-06: record timestamp to effective timestamp, median and p95.", 13, 400, BODY, w="fill")
+                    + F(F(T("Revoke selected credential", 14, 700, "#FFFFFF", align="center"), bg=ERR, rounded=9999, px=18, py=11, justify="center")
+                        + F(T("Cancel", 14, 700, PRI, align="center"), stroke=PRI, rounded=9999, px=18, py=11, justify="center"), flex="row", gap=10, w="fill"))
+    content = F(table + confirm, flex="col", gap=12, w="fill")
+    return web_shell("Credentials and revocation", "WEB credentials · Material 3 adaptive · MOD-04", "Parcels", content)
+
+
+# ---------------- P15 billing invoices (M3 web) ----------------
+def p15():
+    def invrow(name, meta, amount, verdict, color, bgc):
+        left = F(T(name, 14, 700, INK, w="fill") + T(meta, 12, 400, BODY, w="fill"), flex="col", gap=2, grow=1)
+        right = F(T(amount, 14, 700, INK) + chip(verdict, bgc, color), flex="row", gap=8, items="center")
+        return F(left + right, flex="row", gap=10, items="center", py=9, w="fill")
+    lst = panel("Invoices (sample)",
+                invrow("INV-2026-041", "Storage monthly, Nov. 12 rentals.", "$486.00", "ISSUED", PRI, CONT)
+                + invrow("INV-2026-040", "Storage monthly, Oct. Paid.", "$452.00", "PAID", OK, OK_BG)
+                + invrow("INV-2026-039", "Correction: overdue line reversed.", "-$3.00", "CREDIT NOTE", WARN, WARN_BG)
+                + rules("MOD-10 billing", "MOD-15 pricing", "KPI-09 accuracy"))
+    detail = panel("Invoice INV-2026-041 breakdown (sample)",
+                   kv("Base rental lines", "$420.00", "Rate values: Assumption samples.")
+                   + kv("Size uplift lines", "$36.00")
+                   + kv("Overdue lines", "$30.00", "Grace windows: tenant policy Unknown.")
+                   + kv("Total", "$486.00")
+                   + T("Custom payment processing stays out of v1. The provider charges the tenant. Metering-start tension (PROC-06 against BR-24) flags affected lines until Finance Lead rules.", 12, 400, WARN, w="fill"))
+    content = F(lst + detail, flex="col", gap=12, w="fill")
+    return web_shell("Billing invoices", "WEB billing · Material 3 adaptive · MOD-10 + MOD-15", "Billing", content)
+
+
+# ---------------- P16 maintenance work orders (M3 web) ----------------
+def p16():
+    def worow(name, meta, verdict, color, bgc):
+        left = F(T(name, 14, 700, INK, w="fill") + T(meta, 12, 400, BODY, w="fill"), flex="col", gap=2, grow=1)
+        return F(left + chip(verdict, bgc, color), flex="row", gap=10, items="center", py=9, w="fill")
+    queue = panel("Work orders (sample)",
+                  worow("WO-104 Bank C-1 door jam", "Raised by EX-03. Technician ACT-08.", "IN PROGRESS", PRI, CONT)
+                  + worow("WO-105 L-06 latch fault", "Awaits parts. Fault history attached.", "AWAITING PARTS", WARN, WARN_BG)
+                  + worow("WO-101 Bank A inspection", "Preventive schedule (sample).", "SCHEDULED", MUT, "#F3F4F6")
+                  + rules("SM-MAINT", "PROC-10", "Ruling E ownership"))
+    detail = panel("WO-104 detail",
+                   kv("State", "In progress (SM-MAINT)")
+                   + kv("Safe path", "Technician test commands only under maintenance mode.")
+                   + kv("Return to service", "Fresh readings plus ACT-03 verification.")
+                   + T("Preventive triggers and missed-window thresholds stay Unknown (SM-INDEX open values).", 12, 400, WARN, w="fill"))
+    content = F(queue + detail, flex="col", gap=12, w="fill")
+    return web_shell("Maintenance work orders", "WEB maintenance · Material 3 adaptive · MOD-11", "Dashboard", content)
+
+
+# ---------------- P17 identity users and roles (M3 web) ----------------
+def p17():
+    def urow(name, meta, verdict, color, bgc):
+        left = F(T(name, 14, 700, INK, w="fill") + T(meta, 12, 400, BODY, w="fill"), flex="col", gap=2, grow=1)
+        return F(left + chip(verdict, bgc, color), flex="row", gap=10, items="center", py=9, w="fill")
+    users = panel("Users and roles (sample rows)",
+                  urow("S. Patel, Site Manager", "ACT-03. MFA enrolled.", "MFA ON", OK, OK_BG)
+                  + urow("J. Ortiz, Technician", "ACT-08. MFA pending.", "MFA PENDING", WARN, WARN_BG)
+                  + urow("Auditor (external)", "ACT-11. Read-only export scope.", "READ ONLY", PRI, CONT)
+                  + urow("Support lead", "ACT-12. Elevated access governed.", "GOVERNED", PRI, CONT)
+                  + rules("SEC authorization rows", "MOD-13 identity", "PRC-CAT roles"))
+    note = panel("Authorization rules on screen",
+                 T("Delivery roles grant no runtime authorization. Support elevation records actor, reason, and expiry. Auditor scope reads exports and trails, never custody writes.", 13, 400, BODY, w="fill"))
+    content = F(users + note, flex="col", gap=12, w="fill")
+    return web_shell("Identity, users, and roles", "WEB identity · Material 3 adaptive · MOD-13", "Settings", content)
+
+
+# ---------------- P18 integrations and webhooks (M3 web) ----------------
+def p18():
+    def eprow(name, meta, verdict, color, bgc):
+        left = F(T(name, 14, 700, INK, w="fill") + T(meta, 12, 400, BODY, w="fill"), flex="col", gap=2, grow=1)
+        return F(left + chip(verdict, bgc, color), flex="row", gap=10, items="center", py=9, w="fill")
+    eps = panel("Webhook endpoints (sample)",
+                eprow("Partner orders intake", "Inbound events. Signing secret per tenant.", "ACTIVE", OK, OK_BG)
+                + eprow("Pickup notifications out", "Outbound EVT delivery. Retry policy Unknown values.", "ACTIVE", OK, OK_BG)
+                + eprow("Legacy ERP bridge", "Signature failures 3 today (sample).", "FAILING", ERR, ERR_BG)
+                + rules("C-40 split ruling D", "MOD-14 integrations", "MOD-12 dispatch"))
+    log = panel("Delivery log (sample)",
+                kv("10:02 pickup EVT delivered", "HTTP 200 in 180 ms (sample).")
+                + kv("09:58 deposit EVT retry 2", "Backoff values: Unknown.")
+                + kv("09:41 CMD-8841 linkage", "Duplicate delivery rejected by idempotency key."))
+    content = F(eps + log, flex="col", gap=12, w="fill")
+    return web_shell("Integrations and webhooks", "WEB integrations · Material 3 adaptive · MOD-14", "Settings", content)
+
+
+# ---------------- P19 notifications (M3 phone) ----------------
+def p19():
+    def nitem(title, meta, verdict, color, bgc):
+        left = F(T(title, 14, 700, INK, w="fill") + T(meta, 12, 400, BODY, w="fill"), flex="col", gap=2, grow=1)
+        return F(left + chip(verdict, bgc, color), flex="row", gap=10, items="center", py=9, w="fill")
+    lst = F(T("Notifications", 16, 700, INK, w="fill")
+            + nitem("Parcel ready at L-08", "Pickup credential included. Hold timing Contradictory.", "NEW", PRI, CONT)
+            + nitem("Door did not close, Bank C-1", "Deposit P-221 unconfirmed. CMD-8841.", "ACTION", ERR, ERR_BG)
+            + nitem("Rental overdue reminder", "L-21. Grace window Unknown per tenant policy.", "INFO", WARN, WARN_BG)
+            + nitem("Invoice INV-2026-041 issued", "Billing MOD-10. Breakdown on web.", "INFO", MUT, "#F3F4F6"),
+            flex="col", gap=2, p=14, bg=PAPER, stroke=LINE, rounded=16, w="fill")
+    pref = F(T("Delivery preferences (sample)", 14, 700, INK, w="fill")
+             + kv("Push pickup alerts", "On")
+             + kv("Email receipts", "On")
+             + kv("Quiet hours", "22:00 to 07:00 (sample values)"),
+             flex="col", p=14, bg=PAPER, stroke=LINE, rounded=16, w="fill")
+    return F(m3_head("Notifications", "OPS notifications · Material 3 phone · SCR-OPS-010") + lst + pref
+             + T("Notification failure queues retries. A sent notification never proves pickup.", 12, 400, MUT, w="fill"),
+             name="19 Notifications centre", w=390, h=844, bg=SURFACE, flex="col", gap=10, p=16)
+
+
+# ---------------- P20 deposit jammed variant (M3 phone) ----------------
+def p20():
+    err = F(T("Door did not close", 22, 700, ERR, w="fill")
+            + T("Locker L-08, Zone C. Door sensor still reports open after 30 seconds (sample timer).", 13, 400, BODY, w="fill"),
+            flex="col", gap=4, p=14, bg=ERR_BG, rounded=16, w="fill")
+    state = F(T("Current evidence", 16, 700, INK, w="fill")
+              + kv("Credential", "Accepted at 09:41")
+              + kv("Command CMD-8841", "Submitted and acknowledged")
+              + kv("Door", "Open. Latch report missing.")
+              + kv("Deposit", "Unconfirmed. Custody not transferred.", "PHY-RULE-1 governs this line.")
+              + rules("EX-03 jam", "SM-DOOR DoorFault", "PROC-11"),
+              flex="col", p=14, bg=PAPER, stroke=LINE, rounded=16, w="fill")
+    acts = F(T("Safe next steps", 15, 700, INK, w="fill")
+             + T("1. Keep clear of L-08. 2. Contact support with CMD-8841 and photos only where policy allows. 3. Technician clears the fault under WO-104. 4. Fresh reports reconcile before any custody step.", 13, 400, BODY, w="fill"),
+             flex="col", gap=4, p=14, bg=CONT, rounded=16, w="fill")
+    btn1 = F(T("Contact support", 16, 700, "#FFFFFF", align="center", w="fill"), bg=ERR, rounded=9999, py=13, justify="center", items="center", w="fill")
+    btn2 = F(T("Open work order WO-104", 15, 700, PRI, align="center", w="fill"), stroke=PRI, rounded=9999, py=11, justify="center", items="center", w="fill")
+    return F(m3_head("Deposit halted", "OPS jammed door · Material 3 phone · SCR-OPS-011") + err + state + acts + btn1 + btn2,
+             name="20 Deposit jammed variant", w=390, h=844, bg=SURFACE, flex="col", gap=10, p=16)
+
+
+# ---------------- P21 pickup door failed (M3 phone) ----------------
+def p21():
+    err = F(T("Door did not open", 22, 700, ERR, w="fill")
+            + T("Locker L-08 stayed closed. No parcel moved. Pickup incomplete.", 13, 400, BODY, w="fill"),
+            flex="col", gap=4, p=14, bg=ERR_BG, rounded=16, w="fill")
+    ev_list = F(T("Evidence so far", 16, 700, INK, w="fill")
+                + kv("Credential", "Accepted.")
+                + kv("Command CMD-8842", "Acked, then expired.")
+                + kv("Door", "Closed and latched.")
+                + kv("Parcel P-221", "Still in L-08.")
+                + rules("EX-03", "SM-DOOR"),
+                flex="col", p=14, bg=PAPER, stroke=LINE, rounded=16, w="fill")
+    steps = F(T("Recovery path", 15, 700, INK, w="fill")
+              + T("1. Request a fresh credential from support. 2. Technician checks L-08 under a work order. 3. New command issues only after the fault clears. 4. Pickup completes on closed plus empty reports.", 13, 400, BODY, w="fill"),
+              flex="col", gap=4, p=12, bg=CONT, rounded=12, w="fill")
+    btn1 = F(T("Contact support", 16, 700, "#FFFFFF", align="center", w="fill"), bg=PRI, rounded=9999, py=13, justify="center", items="center", w="fill")
+    btn2 = F(T("Request new credential", 15, 700, PRI, align="center", w="fill"), stroke=PRI, rounded=9999, py=11, justify="center", items="center", w="fill")
+    return F(m3_head("Pickup halted", "REC door failed · Material 3 phone · SCR-REC-012") + err + ev_list + steps + btn1 + btn2,
+             name="21 Pickup door failed", w=390, h=844, bg=SURFACE, flex="col", gap=10, p=16)
+
+
+# ---------------- P22 kiosk PIN lockout (Fluent) ----------------
+def p22():
+    dots = F(T("PIN", 15, 700, "#FFFFFF", w="fill")
+             + F(F(T("", 12, 700, "#FFFFFF"), w=22, h=22, bg="#FFFFFF", rounded=11)
+                 + F(T("", 12, 700, "#FFFFFF"), w=22, h=22, bg="#FFFFFF", rounded=11)
+                 + F(T("", 12, 700, "#FFFFFF"), w=22, h=22, bg="transparent", stroke="#FFFFFF", rounded=11)
+                 + F(T("", 12, 700, "#FFFFFF"), w=22, h=22, bg="transparent", stroke="#FFFFFF", rounded=11),
+                 flex="row", gap=12, w="fill")
+             + T("2 of 4 digits entered (sample). Attempts left: 1.", 13, 400, "#BFDBFE", w="fill"),
+             flex="col", gap=10, p=18, bg=FLU_DARK, rounded=4, w="fill")
+    def keypad():
+        rows = ""
+        for r in [["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"], ["Clear", "0", "Enter"]]:
+            cells = ""
+            for k in r:
+                cells += F(T(k, 20, 700, INK if k != "Enter" else "#FFFFFF", align="center"), bg=PRI if k == "Enter" else "#F3F4F6", rounded=4, py=16, grow=1, justify="center", items="center")
+            rows += F(cells, flex="row", gap=10, w="fill")
+        return F(rows, flex="col", gap=10, w="fill")
+    warn = F(T("Lockout: 3 wrong PINs lock the credential (BR-15). Lockout duration: Unknown tenant policy.", 14, 700, WARN, w="fill")
+             + T("Session data wipes on lockout and on idle expiry. Support number stays visible. One wrong attempt remains in this sample.", 13, 400, BODY, w="fill")
+             + rules("Fluent 2 kiosk", "SM-CRED locked", "SEC-009 offline"),
+             flex="col", gap=4, p=14, bg=WARN_BG, rounded=4, w="fill")
+    top = F(T("Enter PIN", 28, 700, INK, w="fill")
+            + T("KIOSK PIN · Fluent 2 · Scratch value never renders · Locker L-08 context stays named", 13, 400, MUT, w="fill"),
+            flex="col", gap=3, w="fill")
+    return F(top + dots + keypad() + warn, name="22 Kiosk PIN lockout", w=1440, h=900, bg="#FFFFFF", flex="col", gap=14, p=24)
+
+
+# ---------------- P23 state gallery web (M3) ----------------
+def p23():
+    def spec(title, body_lines, bgc, fg):
+        inner = T(title, 14, 700, fg, w="fill")
+        for bl in body_lines:
+            inner += T(bl, 12, 400, BODY, w="fill")
+        return F(inner, flex="col", gap=3, p=12, bg=bgc, rounded=16, grow=1)
+    row1 = F(spec("Loading", ["Skeleton rows hold layout.", "Actions disable until data lands."], "#F3F4F6", INK)
+             + spec("Empty", ["No exceptions match the filter.", "Clear filters action returns rows."], PAPER, INK)
+             + spec("Error", ["Write refused. Values stay on screen.", "Retry names the failed action."], ERR_BG, ERR),
+             flex="row", gap=12, w="fill")
+    row2 = F(spec("Offline", ["Queued marks device storage.", "No success claim renders."], WARN_BG, WARN)
+             + spec("Denied", ["Tenant scope blocks the row.", "Request access path names the owner."], PAPER, INK)
+             + spec("Session expired", ["Re-authenticate keeps context.", "Unsent work stays queued, not lost."], CONT, PRI),
+             flex="row", gap=12, w="fill")
+    content = panel("Six state specimens every web screen ships",
+                    F(row1 + row2, flex="col", gap=12, w="fill")
+                    + T("Specimens follow the Phase 05 state catalog. Phone surfaces reuse the same six states with M3 components.", 12, 400, MUT, w="fill"))
+    return web_shell("State gallery", "WEB states · Material 3 adaptive · All surfaces", "Dashboard", content)
+
+
 PAGES = {
     "00-cover": p00, "01-design-system": p01, "02-web-dashboard": p02,
     "03-web-lockers-assignment": p03, "04-operator-deposit": p04,
     "05-operator-offline-sync": p05, "06-recipient-pickup": p06,
     "07-kiosk-fluent-flow": p07, "08-rental-pricing": p08,
     "09-evidence-chain": p09, "10-system-design": p10, "11-journeys": p11,
+    "12-tenants-onboarding": p12, "13-facilities-devices": p13,
+    "14-credentials-revocation": p14, "15-billing-invoices": p15,
+    "16-maintenance-workorders": p16, "17-identity-users": p17,
+    "18-integrations-webhooks": p18, "19-notifications": p19,
+    "20-deposit-jammed": p20, "21-pickup-door-failed": p21,
+    "22-kiosk-pin-lockout": p22, "23-state-gallery-web": p23,
 }
 DECKS = {
     "business-deck": ["00-cover", "10-system-design", "11-journeys", "08-rental-pricing", "09-evidence-chain"],
