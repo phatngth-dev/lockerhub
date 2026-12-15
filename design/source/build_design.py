@@ -691,7 +691,7 @@ def p22():
                  + F(T("", 12, 700, "#FFFFFF"), w=22, h=22, bg="transparent", stroke="#FFFFFF", rounded=11)
                  + F(T("", 12, 700, "#FFFFFF"), w=22, h=22, bg="transparent", stroke="#FFFFFF", rounded=11),
                  flex="row", gap=12, w="fill")
-             + T("2 of 4 digits entered (sample). Attempts left: 1.", 13, 400, "#BFDBFE", w="fill"),
+             + T("2 of 4 digits entered (sample).", 13, 400, "#BFDBFE", w="fill"),
              flex="col", gap=10, p=18, bg=FLU_DARK, rounded=4, w="fill")
     def keypad():
         rows = ""
@@ -701,8 +701,8 @@ def p22():
                 cells += F(T(k, 20, 700, INK if k != "Enter" else "#FFFFFF", align="center"), bg=PRI if k == "Enter" else "#F3F4F6", rounded=4, py=16, grow=1, justify="center", items="center")
             rows += F(cells, flex="row", gap=10, w="fill")
         return F(rows, flex="col", gap=10, w="fill")
-    warn = F(T("Lockout: 3 wrong PINs lock the credential (BR-15). Lockout duration: Unknown tenant policy.", 14, 700, WARN, w="fill")
-             + T("Session data wipes on lockout and on idle expiry. Support number stays visible. One wrong attempt remains in this sample.", 13, 400, BODY, w="fill")
+    warn = F(T("Lockout rule: 5 wrong PINs lock the credential for 30 minutes; 10 revoke it (BR-15). Tenant policy records the counting window.", 14, 700, WARN, w="fill")
+             + T("Session data wipes on lockout and on idle expiry. Support number stays visible.", 13, 400, BODY, w="fill")
              + rules("Fluent 2 kiosk", "SM-CRED locked", "SEC-009 offline"),
              flex="col", gap=4, p=14, bg=WARN_BG, rounded=4, w="fill")
     top = F(T("Enter PIN", 28, 700, INK, w="fill")
