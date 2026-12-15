@@ -76,7 +76,7 @@ Table 2 condenses BC-01 to BC-13 from ARCH-TRUST Section 3. Writers hold each me
 |---|---|---|
 | BC-01 Office web | Authorization Code flow with PKCE, MFA step-up for elevated scopes, scope and role together per endpoint, TLS 1.3 | SEC-002, SEC-011 |
 | BC-02 Mobile customer and courier | Authorization Code flow with PKCE scoped to the owning tenant and the actor record | SEC-003 |
-| BC-03 CLI | Device authorization grant for a named operator, or a service account API key session, with zero direct MQTT or data tier access | SEC-004 |
+| BC-03 CLI | Device authorization grant for a named operator per SEC-004, with zero direct MQTT or data tier access. Service-account form stays UNKNOWN pending the A12 partner-leg ruling. | SEC-004 |
 | BC-04 Partner API | Tenant admin grants `integrator.read`, `integrator.write`, and resource scopes. The platform resolves tenant and scope from the registration record at call time. Contract form reads Contradictory: SEC-005 states client credentials grant and ARCH-TRUST BC-04 states API key presentation. A12 owns the ruling. | SEC-005; ARCH-TRUST BC-04 |
 | BC-05 Holder to kiosk, kiosk to platform | Device-bound kiosk credential, assignment match, expiry, revocation state, asset and lockout checks per SEC-007 before command issue. Offline presentation follows the fail-closed default per SEC-009. | SEC-003, SEC-007, SEC-009, SEC-016 |
 | BC-06 Controller enrolment | One-time provisioning token with a locally generated key pair and a certificate signing request over TLS. The enrolment service burns the token at issue and binds the certificate to one tenant, one facility, and an enumerated locker set. | SEC-020; HW-IDENTITY Section 2.3 |
@@ -134,7 +134,7 @@ The platform stores secret values under logical names in TZ-06 or TZ-07 custody 
 
 ## 7. Logging, monitoring, and audit duties
 
-Writers state logging duties at architecture level. The sibling Phase 11 incident response and security operations document owns incident workflow, alert routing, breach duties, and operations cadence. Writers name that document in words in this document. Readers find no link to the sibling file until the Phase 11 gate confirms the path.
+Writers state logging duties at architecture level. The sibling Phase 11 incident response and security operations document owns incident workflow, alert routing, breach duties, and operations cadence. Writers name that document in words in this document. Readers find incident workflow, alert routing, breach duties, and operations cadence in [incident-response-and-security-operations.md](incident-response-and-security-operations.md) (SEC-IR).
 
 Proposed duties:
 

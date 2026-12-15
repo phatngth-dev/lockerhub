@@ -9,7 +9,7 @@ Audience: End User (Customer) (ACT-04) for rental and pickup tasks, and Courier 
 
 ## 1. About this guide
 
-You use this guide to rent a locker, open your locker with a credential, deposit a parcel as a courier, and pick up a parcel as a customer. You find screen behaviour for each task in the frame list in [../04-design/screens-reference.md](../../../../design/docs/screen-inventory.md). You read the full step sequences in [journeys](../../../../design/docs/journeys.md).
+You use this guide to rent a locker, open your locker with a credential, deposit a parcel as a courier, and pick up a parcel as a customer. You find screen behaviour for each task in the frame list in [screen inventory](../../../../design/docs/screen-inventory.md). You read the full step sequences in [journeys](../../../../design/docs/journeys.md).
 
 ## 2. Getting started
 
@@ -39,7 +39,7 @@ Goal: you unlock your locker with a 6-digit PIN.
 2. Wait for the locker to open.
 3. Take your items and close the locker.
 
-You see an access confirmation. When your PIN fails, you read the remaining attempts message and you retry within the limit. After 5 failed attempts the system locks the credential for 30 minutes. You contact your administrator to unlock the account. Requirement trace: FR-018 and FR-022 in `access-credentials.md`. Frame: M6.
+You see an access confirmation. When your PIN fails, you read the remaining attempts message and you retry within the limit. After 5 failed attempts the system locks the credential for 30 minutes and returns it to Active when the lock window ends. You contact your administrator only if the credential stays locked after the window or is revoked at ten failures. Requirement trace: FR-018 and FR-022 in `access-credentials.md`. Frame: M6.
 
 ### Open your locker with a QR code or RFID tag, or grant guest access
 
@@ -96,7 +96,7 @@ Upgrades take effect immediately. Downgrades take effect at the next billing cyc
 | M8 | Courier deposit | Assignment code entry, confirm deposit button |
 | M9 | Customer pickup | QR scan view, PIN pad, overdue banner with site contact action |
 
-Writers trace control names to the frame inventory in [../04-design/screens-reference.md](../../../../design/docs/screen-inventory.md). Writers state exact control labels as Unknown until the built product fixes the wording.
+Writers trace control names to the frame inventory in [screen inventory](../../../../design/docs/screen-inventory.md). Writers state exact control labels as Unknown until the built product fixes the wording.
 
 ## 5. Accessibility and language
 
@@ -108,7 +108,7 @@ Writers state the accessibility target as WCAG 2.2 checks for every screen in Se
 | M6 PIN entry and M7 QR, RFID, and guest flows | Labels for PIN, scan, and tap controls; error identification for failed attempts | Screen reader pass plus manual review | No run recorded | Not run |
 | M8 deposit and M9 pickup flows | Text contrast for body text, banners, and buttons at the ratios DESIGN.md states | Automated scan plus manual review | No run recorded | Not run |
 | M9 overdue banner flow | Status shown in text and not by colour alone; banner reachable by keyboard | Manual review | No run recorded | Not run |
-| All frames | Text scaling without overlapping controls at enlarged text sizes; 44x44px touch targets on kiosk and mobile patterns | Manual review at mobile width | No run recorded | Not run |
+| All frames | Text scaling without overlapping controls at enlarged text sizes; 44x44px touch targets on kiosk patterns and at least 48 by 48dp targets on mobile patterns per A11Y-006 | Manual review at mobile width | No run recorded | Not run |
 | All flows | Reduced motion honoured; dynamic confirmations announced to assistive technology | Manual review | No run recorded | Not run |
 
 You navigate every web screen with the keyboard. You hear form labels, errors, and confirmations through your screen reader where the built product exposes them. You enlarge text in your browser settings and the layout keeps controls usable. Writers state available languages as Unknown in the sources. The sources state English only for v1 as a Proposed position. Writers record the language list as Unknown until an owner confirms it.
@@ -128,4 +128,4 @@ You reach support through your organisation administrator or the support process
 
 ## Traceability and status note
 
-Writers trace each task to FR identifiers in [../01-requirements/srs.md](../01-requirements/srs.md) and to module files under `../modules/`. Writers trace screen names to frames M3 to M9 in [../04-design/screens-reference.md](../../../../design/docs/screen-inventory.md). Writers mark this guide Proposed. Writers record the reviewed product version as: none shipped. Writers update every step against the built product at the first release verification.
+Writers trace each task to FR identifiers in [../01-requirements/srs.md](../01-requirements/srs.md) and to module files under `../modules/`. Writers trace screen names to frames M3 to M9 in [screen inventory](../../../../design/docs/screen-inventory.md). Writers mark this guide Proposed. Writers record the reviewed product version as: none shipped. Writers update every step against the built product at the first release verification.

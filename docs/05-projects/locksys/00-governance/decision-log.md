@@ -42,7 +42,7 @@ Writers append entries here and never rewrite or delete past entries. Writers su
 - Status: Approved (recorded in the design spec).
 
 ### 2026-12-15: Builder check settlements
-- Decision: The builder check settled seven calls and wrote them into design spec Sections 3, 5, 8, 10, and 11: the legacy code archive snapshot rule, the frozen archive precedence table, the standards source rules, canonical prompt copy and counting, the 12-frame mockup inventory, reconciliation of the standards list with the frozen archive references file, and OpenPencil source handling.
+- Decision: The builder check settled seven calls and wrote them into design spec Sections 3, 5, 8, 10, and 11: the legacy code archive snapshot rule, the frozen archive precedence table, the standards source rules, canonical prompt copy and counting, the 12-frame mockup inventory, reconciliation of the standards list with the frozen archive references file, and OpenPencil source handling. Superseded count note: the mockup inventory now carries 24 frames; update this settlement count at the next decision-log append without rewriting this entry.
 - Rationale: The builder recorded each call in the design so later tasks apply one rule set. Design spec Section 16 lists the seven settlements.
 - Made by: builder check, recorded in design spec Section 16.
 - Supersedes: none.

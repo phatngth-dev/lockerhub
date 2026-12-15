@@ -150,7 +150,7 @@ Writers summarise the catalogue in the index table. Each entry states the inject
 
 | Element | Entry |
 |---|---|
-| Injection shape | A15 simulates a payment partner outage step set (provider endpoint failure, timeout, or error response shape the contract record names) during a stated billing workload in staging. Writers name the payment partner role (Proposed selection from API-EXT provider rows; contract identity Unknown pending REC-08) Stripe as a Proposed selection (contract identity and recovery values Unknown pending REC-08). Provider contract identity, endpoint values, and error shape values read Unknown at issue. |
+| Injection shape | A15 simulates a payment partner outage step set (provider endpoint failure, timeout, or error response shape the contract record names) during a stated billing workload in staging. Writers name Stripe as a Proposed selection from API-EXT provider rows; contract identity and recovery values stay Unknown pending REC-08. Provider contract identity, endpoint values, and error shape values read Unknown at issue. |
 | Artifact and rung | The billing and payment reference path, at rung T (staging) with a provider sandbox or simulator endpoint. Production payment counts ride in the billing ledger to be, status Unknown. |
 | Safety limit | Single-fault limit in Section 3. A15 holds real payment instrument values out of the fixture scope and records test instrument identities per run. |
 | Evidence duty | A15 records per attempt: payment reference identity, request timestamp, provider response timestamp or timeout timestamp, outcome code per attempt, retry count per attempt, and ledger reference count after recovery. A tester records each failed attempt with a failure count line per bucket. |

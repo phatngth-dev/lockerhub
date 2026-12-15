@@ -34,7 +34,7 @@ Writer reports orphan requirements (no story), orphan stories (no requirement), 
 ## 4. Rules for status assignment
 
 - Writer marks Implemented only with legacy code evidence at a dated snapshot.
-- Writer marks Proposed for approved plans without built evidence.
+- Writer marks Approved only with a recorded approval; writer marks Proposed for plans without built evidence.
 - Writer marks Tested only with executed test evidence in [test run path].
 - Writer marks Contradictory where sources disagree and links both positions in [contradiction log path].
 

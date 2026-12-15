@@ -13,13 +13,13 @@ The project [README](../README.md) is the entry point. Section guides describe p
 | `00-governance` | Charter, development plan, glossary, references, decision log, and this plan |
 | `01-requirements` | SRS, PRD, use cases, and traceability matrix restated from the BMAD PRD, v2 FR files, and v2 use-case files |
 | `02-planning` | Roadmap, epics, release plan, and risk register |
-| `03-architecture` | SAD, ADRs, context and container views, and data model (later task) |
-| `04-design` | UX flows, UI screen reference, and design tokens (later task) |
-| `05-development` | API contracts, module implementation guides, and coding standards link (later task) |
-| `06-verification` | Test strategy, test plans per module group, and entry and exit gates (later task) |
-| `07-release` | Release notes (later task) |
-| `08-operations` | Runbook, monitoring, and support process (later task) |
-| `09-user` | End user guide and tenant admin guide (later task) |
+| `03-architecture` | SAD, ADRs, context and container views, and data model |
+| Design sources in `design/docs/` | UX flows, UI screen reference, and design tokens |
+| `05-development` | API contracts, module implementation guides, and coding standards link |
+| `06-verification` | Test strategy, test plans per module group, and entry and exit gates |
+| `07-release` | Release notes |
+| `08-operations` | Runbook, monitoring, and support process |
+| `09-user` | End user guide and tenant admin guide |
 | `10-maintenance` | Maintenance plan, source freeze manifest, contradiction log, and known gaps (frozen Task 1 files plus later additions) |
 | `modules/` | One full replacement file per module, 15 files (module task) |
 

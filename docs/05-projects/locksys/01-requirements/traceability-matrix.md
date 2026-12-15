@@ -115,7 +115,7 @@ Writers count 79 requirements with at least one cited story and 11 requirements 
 ## 4. Rules for status assignment
 
 - Writers mark Implemented only with legacy code evidence at a dated snapshot in the module file.
-- Writers mark Proposed for approved plans without built evidence.
+- Writers mark Approved only with a recorded approval; writers mark Proposed for plans without built evidence.
 - Writers mark Tested only with executed test evidence in a test run record.
 - Writers mark Contradictory where sources disagree and link both positions in `10-maintenance/contradiction-log.md`.
 

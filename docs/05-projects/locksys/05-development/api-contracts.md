@@ -285,15 +285,15 @@ Table 1 lists 412 actions: 204 hub lineage actions and 208 rental lineage action
 | Kiosk App Service | UploadController | LoginLogImage | `/api/upload/loginlog-image` | POST | Unknown (no auth attribute on class or action) | rental lineage 2024-06-29 |
 | Kiosk App Service | UploadController | EcoLog | `/api/upload/eco-image` | POST | Unknown (no auth attribute on class or action) | rental lineage 2024-06-29 |
 | Interop | WeatherForecastController | Get | `[controller]` | GET | Unknown (no auth attribute on class or action) | rental lineage 2024-06-29 |
-| Relacsys Service | AuthController | UserLogin | `/api/auth/user-login` | POST | APIAuthenKey | rental lineage 2024-06-29 |
-| Relacsys Service | AuthController | RefreshToken | `/api/auth/refresh-token` | POST | APIAuthenKey | rental lineage 2024-06-29 |
-| Relacsys Service | AuthController | UserUpdatePass | `/api/auth/user-update-pass` | POST | APIAuthenKey | rental lineage 2024-06-29 |
-| Relacsys Service | AuthController | ForgotPassword | `/api/auth/forgot-password` | POST | APIAuthenKey | rental lineage 2024-06-29 |
+| Relacsys Service | AuthController | UserLogin | `/api/auth/user-login` | POST | Unknown (enum argument not transcribed) | rental lineage 2024-06-29 |
+| Relacsys Service | AuthController | RefreshToken | `/api/auth/refresh-token` | POST | Unknown (enum argument not transcribed) | rental lineage 2024-06-29 |
+| Relacsys Service | AuthController | UserUpdatePass | `/api/auth/user-update-pass` | POST | Unknown (enum argument not transcribed) | rental lineage 2024-06-29 |
+| Relacsys Service | AuthController | ForgotPassword | `/api/auth/forgot-password` | POST | Unknown (enum argument not transcribed) | rental lineage 2024-06-29 |
 | Relacsys Service | AuthController | Logout | `/api/auth/logout` | POST | APIAuthenKey(HeaderKeyEnum.user_token) | rental lineage 2024-06-29 |
 | Relacsys Service | AuthController | StartSystem | `/api/auth/start-system` | GET | Unknown (no auth attribute on class or action) | rental lineage 2024-06-29 |
 | Relacsys Service | AuthController | DecryptionValue | `/api/auth/decryption-value` | GET | Unknown (no auth attribute on class or action) | rental lineage 2024-06-29 |
 | Relacsys Service | AuthController | EncryptionValue | `/api/auth/encryption-value` | GET | Unknown (no auth attribute on class or action) | rental lineage 2024-06-29 |
-| Relacsys Service | AuthController | CheckTokenResetPass | `/api/auth/check-token-reset-pass` | GET | APIAuthenKey | rental lineage 2024-06-29 |
+| Relacsys Service | AuthController | CheckTokenResetPass | `/api/auth/check-token-reset-pass` | GET | Unknown (enum argument not transcribed) | rental lineage 2024-06-29 |
 | Relacsys Service | AuthController | GetPasswordPolicy | `/api/auth/get-password-policy` | GET | Unknown (no auth attribute on class or action) | rental lineage 2024-06-29 |
 | Relacsys Service | BasicController | GetBasicGroupPermissions | `/api/basic/get-basic-group-permissions` | GET | APIAuthenKey(HeaderKeyEnum.user_token) | rental lineage 2024-06-29 |
 | Relacsys Service | BasicController | GetBasicLockersSizes | `/api/basic/get-basic-locker-sizes` | GET | APIAuthenKey(HeaderKeyEnum.user_token) | rental lineage 2024-06-29 |
@@ -373,13 +373,13 @@ Table 1 lists 412 actions: 204 hub lineage actions and 208 rental lineage action
 | Relacsys Service | LogController | OpenLocker | `/api/log/open-locker` | GET | APIAuthenKey(HeaderKeyEnum.user_token); APIPermission(PermissionControllerEnum.VIEW_LOG, PermissionFunctionEnum.LOCKER) | rental lineage 2024-06-29 |
 | Relacsys Service | LogController | GetAlarmLogs | `/api/log/get-alarm-logs` | GET | APIAuthenKey(HeaderKeyEnum.user_token); APIPermission(PermissionControllerEnum.VIEW_LOG, PermissionFunctionEnum.ABNORMALITY) | rental lineage 2024-06-29 |
 | Relacsys Service | LogController | GetSystemLogs | `/api/log/get-system-logs` | GET | APIAuthenKey(HeaderKeyEnum.user_token); APIPermission(PermissionControllerEnum.VIEW_LOG, PermissionFunctionEnum.ACTIVITY) | rental lineage 2024-06-29 |
-| Relacsys Service | MediaInfoController | GetMediaInfoByCampaign | `/api/[controller]/get-media-info-by-campaign` | GET | APIAuthenKey(HeaderKeyEnum.user_token) | rental lineage 2024-06-29 |
-| Relacsys Service | MediaInfoController | UpdateMediasToCms | `/api/[controller]/update-medias-to-cms` | PUT | APIAuthenKey(HeaderKeyEnum.user_token) | rental lineage 2024-06-29 |
-| Relacsys Service | MediaInfoController | UploadFile | `/api/[controller]/upload-file` | POST | APIAuthenKey(HeaderKeyEnum.user_token) | rental lineage 2024-06-29 |
-| Relacsys Service | MediaInfoController | CreateFolder | `/api/[controller]/create-folder` | POST | APIAuthenKey(HeaderKeyEnum.user_token) | rental lineage 2024-06-29 |
-| Relacsys Service | MediaInfoController | DeleteFolder | `/api/[controller]/delete-folder` | POST | APIAuthenKey(HeaderKeyEnum.user_token) | rental lineage 2024-06-29 |
-| Relacsys Service | MediaInfoController | DeleteMedia | `/api/[controller]/delete-media` | POST | APIAuthenKey(HeaderKeyEnum.user_token) | rental lineage 2024-06-29 |
-| Relacsys Service | MediaInfoController | GetMediaCMS | `/api/[controller]/get-media-cms` | POST | APIAuthenKey(HeaderKeyEnum.user_token) | rental lineage 2024-06-29 |
+| Relacsys Service | MediaInfoController | GetMediaInfoByCampaign | `/api/media-info/get-media-info-by-campaign` | GET | APIAuthenKey(HeaderKeyEnum.user_token) | rental lineage 2024-06-29 |
+| Relacsys Service | MediaInfoController | UpdateMediasToCms | `/api/media-info/update-medias-to-cms` | PUT | APIAuthenKey(HeaderKeyEnum.user_token) | rental lineage 2024-06-29 |
+| Relacsys Service | MediaInfoController | UploadFile | `/api/media-info/upload-file` | POST | APIAuthenKey(HeaderKeyEnum.user_token) | rental lineage 2024-06-29 |
+| Relacsys Service | MediaInfoController | CreateFolder | `/api/media-info/create-folder` | POST | APIAuthenKey(HeaderKeyEnum.user_token) | rental lineage 2024-06-29 |
+| Relacsys Service | MediaInfoController | DeleteFolder | `/api/media-info/delete-folder` | POST | APIAuthenKey(HeaderKeyEnum.user_token) | rental lineage 2024-06-29 |
+| Relacsys Service | MediaInfoController | DeleteMedia | `/api/media-info/delete-media` | POST | APIAuthenKey(HeaderKeyEnum.user_token) | rental lineage 2024-06-29 |
+| Relacsys Service | MediaInfoController | GetMediaCMS | `/api/media-info/get-media-cms` | POST | APIAuthenKey(HeaderKeyEnum.user_token) | rental lineage 2024-06-29 |
 | Relacsys Service | NotificationController | UpdateNotification | `/api/notification/update-notification` | PUT | APIAuthenKey(HeaderKeyEnum.user_token); APIPermission(PermissionControllerEnum.NOTIFICATION_TEMPLATE, PermissionFunctionEnum.EDIT) | rental lineage 2024-06-29 |
 | Relacsys Service | NotificationController | GetNotification | `/api/notification/get-notification-detail` | GET | APIAuthenKey(HeaderKeyEnum.user_token); APIPermission(PermissionControllerEnum.NOTIFICATION_TEMPLATE, PermissionFunctionEnum.VIEW) | rental lineage 2024-06-29 |
 | Relacsys Service | NotificationController | GetNotification | `/api/notification/get-notification` | GET | APIAuthenKey(HeaderKeyEnum.user_token); APIPermission(PermissionControllerEnum.NOTIFICATION_TEMPLATE, PermissionFunctionEnum.VIEW) | rental lineage 2024-06-29 |

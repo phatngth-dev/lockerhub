@@ -129,7 +129,7 @@ We write each sequence in execution order. We name the surface and the API or de
 
 ## 5. Consistency and offline rules summary
 
-We state one rule before the table. **No silent divergence rule: we refuse silent offline divergence across surfaces.** A surface team implements no offline acceptance, queue replay, or revocation-lag behaviour that differs from this section without a recorded decision from the deciding role and a contradiction log proposal update in Section 1. Builders cite this section in kiosk, reader, mobile, and API contracts. We fail closed when a cached allowance expires, a signature fails, a locker identity mismatches, or a queue entry lacks a valid idempotency key.
+We state one rule before the table. **No silent divergence rule: we refuse silent offline divergence across surfaces.** A surface team implements no offline acceptance, queue replay, or revocation-lag behaviour that differs from this section without a recorded decision from the deciding role and a contradiction log proposal update in Section 1. Builders cite this section in kiosk, reader, mobile, and API contracts. Connected surfaces enforce revocation at once. Offline cached-allowance behaviour stays UNKNOWN pending the SEC-009 ruling; if a ruling permits cached allowances, surfaces fail closed at allowance expiry.
 
 We collect the three surface proposals into one binding summary. We preserve each proposal at Proposed status until the deciding role approves values.
 

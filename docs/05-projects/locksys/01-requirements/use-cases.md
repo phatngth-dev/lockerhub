@@ -70,7 +70,7 @@ You get title, epic, primary actor, and linked requirements for 91 v2 use cases,
 | UC-9.6 | Subscription Renewal Management | 9: Rentals & Subscriptions | Platform Admin | FR-054 | 9.6 | BMAD story 9.6 | Proposed |
 | UC-10.1 | Payment Method Management via Stripe | 10: Billing & Payments | Tenant Admin | FR-055 | 10.1 | BMAD story 10.1 | Proposed |
 | UC-10.2 | Invoice Generation Workflow | 10: Billing & Payments | Tenant Admin | FR-056 | 10.2 | BMAD story 10.2 | Proposed |
-| UC-10.3 | Payment Processing via Stripe | 10: Billing & Payments | System (Automated Billing)** or **Tenant Admin (Manual Payment) | FR-057 | 10.3 | BMAD story 10.3 | Proposed |
+| UC-10.3 | Payment Processing via Stripe | 10: Billing & Payments | System (Automated Billing) or Tenant Admin (Manual Payment) | FR-057 | 10.3 | BMAD story 10.3 | Proposed |
 | UC-10.4 | Subscription Billing Management | 10: Billing & Payments | Tenant Admin | FR-057, FR-058 | 10.4 | BMAD story 10.4 | Proposed |
 | UC-10.5 | Usage-Based Billing | 10: Billing & Payments | Tenant Admin | FR-059 | 10.5 | BMAD story 10.5 | Proposed |
 | UC-10.6 | Revenue Reporting Dashboard | 10: Billing & Payments | Platform Admin (Super Admin) | FR-060 | 10.6 | BMAD story 10.6 | Proposed |

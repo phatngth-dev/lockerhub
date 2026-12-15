@@ -67,7 +67,7 @@ Writers state restore steps with a named actor per step. A15 carries drill steps
 7. **Duration and loss record.** The operator records restore start timestamp, restored-service-available timestamp, and failure declaration timestamp. The operator states elapsed restore time on the REC-01 boundary and loss interval on the REC-02 boundary in Section 5, as observed values with sample counts.
 8. **Re-delete completion.** The operator completes step 3 duties for a deleted-tenant scope per Section 4.1. A restored tenant scope with a pending re-delete job stays offline to tenant users until a re-delete proof records.
 9. **Verdict record.** A14-qa-verification-engineer reviews the drill record for completeness per Section 7. The operator records row counts and test result per class. A failed negative test in step 5 blocks a production restore for the same backup class until A9 records a remediation, per DATA-MIGRATION Section 4.2.
-10. **Production promotion.** The operations role per mode promotes a verified restore to production scope under an approved recovery value in Section 5. A promotion with zero approved value records a Proposed status claim and zero Approved claim, per QA-RESIL Section 7.
+10. **Production promotion.** The operations role per mode promotes a verified restore to production scope only under an approved recovery value in Section 5. A promotion request with zero approved value records Blocked with the missing value as cause and promotes no restore, per QA-RESIL Section 7.
 
 ### 4.1 Re-delete duty after restore
 

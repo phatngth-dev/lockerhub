@@ -220,7 +220,7 @@ Accessibility (Proposed): WCAG 2.1 AA (SRS NFR-024), responsive layouts from 320
 
 ## 9. Quality attributes and trade-offs
 
-SRS rows NFR-001 to NFR-038 in Section 8 of [srs.md](../01-requirements/srs.md) supply the quality attributes. The SRS marks each row Proposed and Untested, with measurement pending. Architects claim no achieved target in this section.
+SRS rows NFR-001 to NFR-038 in Section 7 of [srs.md](../01-requirements/srs.md) supply the quality attributes. The SRS marks each row Proposed and Untested, with measurement pending. Architects claim no achieved target in this section.
 
 | Attribute group | SRS identifiers | Target in source | Design response in this SAD | Status |
 |---|---|---|---|---|

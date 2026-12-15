@@ -233,7 +233,7 @@ Confirmation prompts:
 - Writers provide no environment variable for `--yes` (Section 3). A script states confirmation explicitly on the command line, and shell history plus pipeline logs record the decision.
 - `--yes` never bypasses authentication, tenant resolution, or API authorization. The API still rejects out of scope calls.
 
-Idempotency through API keys:
+Idempotency through the Idempotency-Key header:
 
 - The CLI generates one UUID idempotency key per mutating invocation and sends the key in the `Idempotency-Key` header on POST, PUT, and PATCH calls. Retries inside one invocation (transport retry after a timeout) reuse the same key.
 - An operator may pass `--idempotency-key <uuid>` on a mutating leaf to replay one intended operation deliberately, for example after a pipeline crash between the API call and the exit code read. Writers define the option on mutating leaves only.

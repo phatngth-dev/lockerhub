@@ -47,7 +47,7 @@ Trust assumptions from ARCH-TRUST hold in this threat model: TZ-01 carries zero 
 
 ## 3. Threat register
 
-Writers catalogue THR-01 to THR-40 (THR-34 to THR-40 added at Phase 12 integration). Current control status reads Gap in each row. Proposed control pointers cite SEC and SAF identifiers from SEC-CAT and concrete CTRL identifiers per the family mapping in CTRL-MATRIX (identity CTRL-01..11, device CTRL-12..16, privacy CTRL-17..23, audit CTRL-24..26, incident CTRL-27..30, physical CTRL-31..35, accessibility CTRL-36..40)identity CTRL-01..11, device CTRL-12..16, privacy CTRL-17..23, audit CTRL-24..26, incident CTRL-27..30, physical CTRL-31..35, accessibility CTRL-36..40. THR-34 to THR-40 trace to QA-SECTEST Sections 4.4 to 6 at Gap status. Writers claim zero CTRL identifier from a family label.
+Writers catalogue THR-01 to THR-33 in §3. THR-34 to THR-40 sit in the Addendum after §9 at Gap status.. Current control status reads Gap in each row. Proposed control pointers cite SEC and SAF identifiers from SEC-CAT and concrete CTRL identifiers per the family mapping in CTRL-MATRIX (identity CTRL-01..11, device CTRL-12..16, privacy CTRL-17..23, audit CTRL-24..26, incident CTRL-27..30, physical CTRL-31..35, accessibility CTRL-36..40). THR-34 to THR-40 trace to QA-SECTEST Sections 4.4 to 6 at Gap status. Writers claim zero mitigated status from a family label; each row names the CTRL family for trace only.
 
 | ID | Threat (STRIDE) | Actor | Surface / TZ / BC | Physical impact | Current control status | Proposed control pointer |
 |---|---|---|---|---|---|---|

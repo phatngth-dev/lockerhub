@@ -42,7 +42,7 @@ Writers record the five-part result rule from the v2 test strategy. A result cou
 
 ### Defect severity
 
-Writers state defect severity only as far as the sources state it. The tenants module test strategy exit line names critical and high severity defects and requires none open at exit. Writers adopt the labels Critical and High from that source. Writers state Medium and Low as Unknown in the sources because no inspected module strategy defines them. Writers state severity definitions as Unknown. The QA Engineer defines severity criteria with the delivery team before the first real run and records the definitions in this section through a change request. Writers invent no definition here.
+Writers state defect severity only as far as the sources state it. The tenants module test strategy exit line names critical and high severity defects and requires none open at exit. Writers adopt the labels Critical and High from that source. Writers state Medium and Low as Unknown in the sources because no inspected module strategy defines them. Writers state severity definitions as Unknown. The QA Engineer defines severity criteria with the delivery team before the first real run and records the definitions in this section through a change request. Writers invent no definition here. Superseded labels note: QA-GATES §5 SEV-1 to SEV-4 governs new records. Critical and High in this legacy strategy map by observed outcome only (`docs/14-quality/quality-gates-and-release-criteria.md` §5) and carry no standalone gate effect.
 
 ## 4. Environments and data strategy
 

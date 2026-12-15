@@ -353,7 +353,7 @@ The [risk register](../02-planning/risk-register.md) tracks test risks. Missing 
 
 ## 12. Deliverables and traceability
 
-Deliver one results record per run in this folder: run date, environment, hook IDs executed, pass or fail per hook, defect links, and the five-part record (command, test, report, result, evidence path). Trace each result row to an FR identifier in the [SRS](../01-requirements/srs.md).
+Deliver one results record per run in this folder: run date, environment, hook IDs executed, pass or fail per hook, defect links, and the five-part record (command, environment, outcome, date, artifact path). Trace each result row to an FR identifier in the [SRS](../01-requirements/srs.md).
 
 ## Traceability and status note
 

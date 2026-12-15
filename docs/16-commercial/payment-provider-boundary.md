@@ -109,7 +109,7 @@ Writers hold contract evidence status as Unknown for each row in Table 1. Adapte
 | Evidence item | Why the item is needed | Owner role | Status |
 |---|---|---|---|
 | Signed terms and data handling terms, including a data processing agreement (DPA) where counsel records applicability | Contract basis for processing, retention, and support duties | A17 with A13 review | Unknown |
-| Standard contractual clauses (SCAs) where Legal Counsel records applicability for each transfer | Transfer mechanism record per jurisdiction and data class | A13 with Legal Counsel | Unknown; applicability Unknown |
+| Standard contractual clauses (SCCs) where Legal Counsel records applicability for each transfer | Transfer mechanism record per jurisdiction and data class | A13 with Legal Counsel | Unknown; applicability Unknown |
 | Subprocessor list with change-notice terms | Vendor review duties under CTRL-29 and engagement questions under CONS-11 | A13 | Unknown |
 | PCI scope assessment record with card data flow diagram version | Section 3.1 duty set for MOD-10 build criteria | A12, A13 review | Unknown |
 | Pinned API version with changelog watch duty | Adapter stability and upgrade handling | A11 with A17 | Unknown |

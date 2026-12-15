@@ -42,7 +42,7 @@ This table draws on the v2 references and the framework standards register. Re-v
 | Quality model | ISO/IEC 25010:2023 | Quality attribute vocabulary |
 | Testing | ISO/IEC/IEEE 29119 series | Test documentation |
 | Security management | ISO/IEC 27001:2022 | Governance reference |
-| Secure development | NIST SSDF and ISO/IEC/IEEE 32675 | DevSecOps practices |
+| Secure development | NIST SSDF | DevSecOps practices |
 | Application security | OWASP ASVS | Verification checklist |
 | User documentation | ISO/IEC/IEEE 26514:2022 | Guide structure |
 | Accessibility | WCAG and jurisdictional rules | Web UI and, in parallel, physical locker operation |
