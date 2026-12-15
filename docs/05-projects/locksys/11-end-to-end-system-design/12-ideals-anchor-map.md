@@ -166,3 +166,101 @@ Writers assign each gap an AG identifier, name the frozen archive source, name t
 Writers trace every anchor in this map to a frozen archive source read directly for this phase (labelled in the row), and to the new anchor document named in the same row. Writers trace story coverage in Section 3 to the BMAD story filenames recorded in Section 3 of this map, to the acceptance criteria beside each story-linked requirement in [modules/](../modules/), and to the FR traces in [srs.md](../01-requirements/srs.md) and [traceability-matrix.md](../01-requirements/traceability-matrix.md). Writers trace journey, screen, and frame anchors to [01-discovery-ba-domain.md](01-discovery-ba-domain.md), surface documents 03 to 08, [09-e2e-architecture.md](09-e2e-architecture.md), and the frame inventory in [docs/mockup/README.md](../../../../design/README.md). Writers trace component anchors to [design-tokens.md](../../../../design/mockups/design-tokens.json) Section 6 and the accessibility reconciliation to [standards-register.md](../../../00-framework/standards-register.md) and [11-verification-design.md](11-verification-design.md) Section 2.3. Writers trace agent, gate, and framework anchors to [skill-map.md](../../../04-agents-mcp-skills/skill-map.md), [verification-gates.md](../../../04-agents-mcp-skills/verification-gates.md), [evidence-and-traceability.md](../../../00-framework/evidence-and-traceability.md), and the role guides in `docs/01-roles/`.
 
 Writers verify Section 3 by extracting story IDs from the story filenames and confirming each ID in exactly one epic row. Writers verify every internal link in this map resolves to a file on disk before they claim the map complete. Writers mark this map and every anchor in it Proposed. Writers claim no implemented, verified, tested, or approved behaviour from the frozen archive sources, and writers record token approval as Unknown. Approval record: none. Approver: Unknown. Date: 2026-12-15.
+
+## Appendix: BMAD story titles (copied trait)
+
+Writers copied story titles verbatim from the BMAD story files on 2026-12-15, before archive removal. Section 3 groups the same IDs by epic for surface anchoring. Restated story content lives in the use-case catalog and module documents.
+
+| Story ID | BMAD story title |
+|---|---|
+| 1.1 | 1.1: Create Tenant with RLS and Slug Validation |
+| 1.2 | 1.2: White-Label Branding per Tenant |
+| 1.3 | 1.3: Feature Flag Management per Subscription |
+| 1.4 | 1.4: SLA Configuration per Tenant |
+| 1.5 | 1.5: Tenant Suspension and Reactivation |
+| 1.6 | 1.6: GDPR Data Export (JSON/CSV) |
+| 1.7 | 1.7: Tenant Deletion with PII Anonymization |
+| 10.1 | 10.1: Payment Method Management via Stripe |
+| 10.2 | 10.2: Invoice Generation Workflow |
+| 10.3 | 10.3: Payment Processing via Stripe |
+| 10.4 | 10.4: Subscription Billing Management |
+| 10.5 | 10.5: Usage-Based Billing |
+| 10.6 | 10.6: Revenue Reporting Dashboard |
+| 11.1 | 11.1: Work Order CRUD |
+| 11.2 | 11.2: Technician Assignment Workflow |
+| 11.3 | 11.3: Maintenance Scheduling with Hangfire |
+| 11.4 | 11.4: Parts Inventory Management |
+| 11.5 | 11.5: Maintenance History Tracking |
+| 11.6 | 11.6: Preventive Maintenance Scheduling |
+| 12.1 | 12.1: Email Notifications via SendGrid |
+| 12.2 | 12.2: SMS Notifications via Twilio |
+| 12.3 | 12.3: Push Notifications |
+| 12.4 | 12.4: Webhook Notifications |
+| 12.5 | 12.5: In-App Notifications via SignalR |
+| 12.6 | 12.6: Notification Template Management |
+| 13.1 | 13.1: Implement User Registration Workflow |
+| 13.2 | 13.2: Build JWT Authentication |
+| 13.3 | 13.3: Add User Profile Management |
+| 13.4 | 13.4: Implement RBAC Role Management |
+| 13.5 | 13.5: Add TOTP-Based MFA |
+| 13.6 | 13.6: Integrate SAML/OIDC SSO |
+| 14.1 | 14.1: Webhook Registration and Management |
+| 14.2 | 14.2: API Key Generation and Management |
+| 14.3 | 14.3: Zapier Integration |
+| 14.4 | 14.4: ERP Integration Connector |
+| 14.5 | 14.5: Integration Health Monitoring with OpenTelemetry |
+| 14.6 | 14.6: API Rate Limiting via Redis |
+| 15.1 | 15.1: Subscription Plan Definition with CRUD |
+| 15.2 | 15.2: Pricing Model Management |
+| 15.3 | 15.3: Discount Code Management |
+| 15.4 | 15.4: Plan Comparison Feature |
+| 15.5 | 15.5: Plan Template System |
+| 15.6 | 15.6: Pricing Analytics Dashboard |
+| 2.1 | 2.1: Facility Hierarchy — Site/Zone/Bank/Unit CRUD |
+| 2.2 | 2.2: Real-Time Dashboard with WebSocket Occupancy/Health |
+| 2.3 | 2.3: MQTT Telemetry Ingestion and Storage |
+| 2.4 | 2.4: ADA Compliance Tracking and Reporting |
+| 2.5 | 2.5: Device Health Monitoring and Alerts |
+| 3.1 | 3.1: Size-Based Locker Assignment |
+| 3.2 | 3.2: Charging-Aware Assignment for IT Assets |
+| 3.3 | 3.3: Security-Level Assignment for Evidence |
+| 3.4 | 3.4: Subscription-Based Locker Reservation |
+| 3.5 | 3.5: Day-Use Time-Limited Assignment |
+| 3.6 | 3.6: Manual Override with Audit Logging |
+| 4.1 | 4.1: Implement 6-Digit PIN Validation |
+| 4.2 | 4.2: Implement QR/JWT Token Validation |
+| 4.3 | 4.3: Implement RFID Tag Validation |
+| 4.4 | 4.4: Add Biometric Validation Support |
+| 4.5 | 4.5: Implement Lockout After Failed Authentication Attempts |
+| 4.6 | 4.6: Build Guest Pass Generation and Management |
+| 4.7 | 4.7: Implement Instant Credential Invalidation |
+| 5.1 | 5.1: Parcel Pre-Registration |
+| 5.2 | 5.2: Courier Deposit Workflow |
+| 5.3 | 5.3: Customer Pickup with QR/PIN |
+| 5.4 | 5.4: Overdue Management |
+| 5.5 | 5.5: Return-to-Sender Workflow |
+| 5.6 | 5.6: Damage Claims |
+| 6.1 | 6.1: IT Asset Registration with Metadata |
+| 6.2 | 6.2: IT Asset Checkout Workflow with Charging Check |
+| 6.3 | 6.3: IT Asset Check-In Workflow |
+| 6.4 | 6.4: Real-Time Charging Status Monitoring |
+| 6.5 | 6.5: Preventive Maintenance Scheduling for IT Assets |
+| 6.6 | 6.6: MDM/CMDB Integration for IT Asset Discovery |
+| 7.1 | 7.1: Evidence Registration with Metadata |
+| 7.2 | 7.2: Immutable Chain of Custody Tracking |
+| 7.3 | 7.3: Role-Based Access Control for Evidence |
+| 7.4 | 7.4: Evidence Export with Chain of Custody Records |
+| 7.5 | 7.5: Evidence Retention Management (7-Year Policy) |
+| 7.6 | 7.6: Immutable Audit Trail with Cryptographic Integrity |
+| 8.1 | 8.1: Key Registration with RFID Association |
+| 8.2 | 8.2: Key Checkout Workflow |
+| 8.3 | 8.3: Key Return Workflow |
+| 8.4 | 8.4: Time-Based Access Scheduling |
+| 8.5 | 8.5: Bulk Key Checkout |
+| 8.6 | 8.6: Real-Time Key Location Tracking |
+| 9.1 | 9.1: Subscription Plan Management CRUD |
+| 9.2 | 9.2: Subscription Activation Workflow |
+| 9.3 | 9.3: Usage Metering and Tracking |
+| 9.4 | 9.4: Plan Upgrade and Downgrade Workflows |
+| 9.5 | 9.5: Subscription Cancellation |
+| 9.6 | 9.6: Subscription Renewal Management |
