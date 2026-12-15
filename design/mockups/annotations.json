@@ -1,0 +1,89 @@
+{
+  "$schema": "Frame annotations for the LockSys design pack. Pattern adapted from taphoa-pos-dev3 design/mockups/annotations.json. Fields: module, frame, requirements, business, ui. Every exported PNG needs an entry; gen_annotations.py --check fails on missing entries.",
+  "frames": {
+    "00-cover": {
+      "module": "Pack index (cross-module)",
+      "frame": "00 Cover and pack index",
+      "requirements": ["DEC-P00-01 pending"],
+      "business": "Index and scope of the rebuilt pack: 12 boards, M3 web and phone, Fluent kiosk, Phase 03 traces on every board.",
+      "ui": "Read the cover first. Counts must match the exported set."
+    },
+    "01-design-system": {
+      "module": "Design system (cross-module)",
+      "frame": "01 Design system board",
+      "requirements": ["DS-SYSTEM", "BR-19 wording ladder"],
+      "business": "M3 for web and phone, Fluent 2 for kiosk, one shared seed token layer. State gallery and annotation legend fix the visual vocabulary.",
+      "ui": "Tall board 1440x1500. Colour swatches carry hex labels. Chips teach the annotation vocabulary."
+    },
+    "02-web-dashboard": {
+      "module": "MOD-02 Facilities operations (office web)",
+      "frame": "WEB Operations dashboard",
+      "requirements": ["EX-03", "EX-06", "PROC-11"],
+      "business": "Exception queue by severity with owners. KPI cards count open exceptions, device online rate, pickups today, occupancy. Sample data.",
+      "ui": "M3 navigation rail with pill active state, tonal cards, pill row actions."
+    },
+    "03-web-lockers-assignment": {
+      "module": "MOD-03 Assignment Engine + MOD-02",
+      "frame": "WEB Lockers and assignment",
+      "requirements": ["BR-01", "INV-02", "SM-ASSIGN", "FR-017"],
+      "business": "Five assignment checks select L-08. Size, tenant, and maintenance rejects stay visible. Priority order among passing candidates stays Assumption.",
+      "ui": "M3 adaptive: candidate list, checks panel, compartment grid strip."
+    },
+    "04-operator-deposit": {
+      "module": "MOD-05 Parcels (operator surface)",
+      "frame": "04 Operator deposit confirmation",
+      "requirements": ["SM-PARCEL", "PHY-RULE-1", "BR-19"],
+      "business": "Deposit completes only on door-closed plus occupied evidence. Jammed door keeps deposit unconfirmed and routes to support with CMD-8841.",
+      "ui": "M3 phone stepper names evidence strength per step. No completion claim before step 5."
+    },
+    "05-operator-offline-sync": {
+      "module": "MOD-02 device layer + MOD-14 integrations",
+      "frame": "05 Operator offline queue and sync",
+      "requirements": ["EX-07", "CMD-01..09", "EVT-01..12"],
+      "business": "Offline queue holds three actions unsent. Reconnect sends oldest first, rejects duplicates and expired commands, and completes custody steps only on evidence.",
+      "ui": "M3 offline banner, queued chips, sync rules card."
+    },
+    "06-recipient-pickup": {
+      "module": "MOD-05 Parcels (recipient surface)",
+      "frame": "06 Recipient pickup",
+      "requirements": ["SM-PARCEL", "SM-CRED", "BR-15"],
+      "business": "Expired credential opens no door. Support re-issues after identity check. Pickup completes on door-closed plus empty evidence.",
+      "ui": "M3 expired banner, three-step support path, completion rule card."
+    },
+    "07-kiosk-fluent-flow": {
+      "module": "MOD-04 Access + MOD-02 device leg (kiosk)",
+      "frame": "07 Kiosk self-service flow",
+      "requirements": ["SM-DOOR", "SM-CRED", "EX-03", "BR-15"],
+      "business": "Four-step linear flow: welcome, authenticate, named locker, door observed. Timeout keeps custody unconfirmed and preserves compartment context.",
+      "ui": "Fluent 2: dark welcome panel, large type, one action per step, square corners, persistent help."
+    },
+    "08-rental-pricing": {
+      "module": "MOD-09 Rentals + MOD-15 Pricing + MOD-10 Billing",
+      "frame": "08 Rental pricing and settlement",
+      "requirements": ["BR-24", "PROC-12", "KPI-09", "SM-RENTAL"],
+      "business": "Fee breakdown builds base, uplift, and overdue lines. Metering-start tension blocks charging either way until Finance Lead rules. Rates are Assumptions.",
+      "ui": "M3 breakdown rows with per-line Assumption notes and tension warning card."
+    },
+    "09-evidence-chain": {
+      "module": "MOD-07 Evidence (office web)",
+      "frame": "WEB Evidence custody chain",
+      "requirements": ["SM-EVIDENCE", "BR-21", "FR-041", "INV legal hold"],
+      "business": "Append-only custody chain. Legal hold blocks disposal. Export writes a signed bundle. Disposal needs retention expiry plus hold release plus ACT-11 record.",
+      "ui": "M3 adaptive timeline with verification strip and chain controls."
+    },
+    "10-system-design": {
+      "module": "Architecture map (cross-module)",
+      "frame": "10 System design map",
+      "requirements": ["AGG-01..13", "INV-01..35", "CMD-01..09", "EVT-01..12"],
+      "business": "Surfaces connect through Proposed contracts to platform kernel, custody domains, and device layer. PHY-RULE-1 separates software intent from physical truth.",
+      "ui": "Board diagram: surface row, contract strip, domain row, device row."
+    },
+    "11-journeys": {
+      "module": "Business analysis lanes (cross-module)",
+      "frame": "11 Journeys and process lanes",
+      "requirements": ["UJ-01..05", "PROC-01..13", "SM custody machines"],
+      "business": "Five priority journeys over thirteen lifecycle processes. Every lane marks its physical confirmation step and failure exits.",
+      "ui": "Board lanes with numbered steps and record chips per lane."
+    }
+  }
+}
