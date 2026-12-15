@@ -74,7 +74,7 @@ Writers state one topology invariant: the device leg terminates at the device ga
 
 ## 3. Availability zone and failure domain placement
 
-Writers state placement rules as Proposed. Writers state each count as Unknown. DEC-P00-03 and Phase 13 capacity evidence fix the counts.
+Writers state placement rules as Proposed. Writers state each count as Unknown. DEC-P00-03 and Phase 13 capacity evidence fix the counts. Region and operating-mode values stay Unknown pending DEC-P00-03; placement rules bind counts only after the deployment decision lands.
 
 | Tier | Placement rule (Proposed) | Failure domain note |
 |---|---|---|
@@ -115,7 +115,7 @@ Writers carry the fail-closed default as Proposed pending the recorded security 
 | Queued unlock intent on reconnect | The controller executes zero queued intents past the freshness window or after assignment or locker state changes. The platform revalidates assignment and credential status, including revocation, and issues a fresh command for each still-valid intent. | Revalidation record per intent. Fresh command record |
 | Expired command on reconnect or replay | The platform and the controller reject the command with reason expired. Zero actuation occurs. The platform replays zero expired commands. | Command-rejected record (EVT-11) |
 | Duplicate command or event delivery | The controller actuates at most once per command ID. Consumers deduplicate on command ID, idempotency key, and event ID before each side effect. | Duplicate-suppressed record per repeat delivery |
-| Revoked credential at an offline surface | Connected surfaces enforce revocation at once. Connected surfaces enforce revocation at once. Offline acceptance stays UNKNOWN under the fail-closed Proposed default; if a future SEC-009 ruling permits cached allowances, revocation applies at next connection or window expiry with each offline acceptance recording bounded lag. Each offline acceptance inside the window records a bounded lag for security audit review. | Revocation record. Lag record per acceptance |
+| Revoked credential at an offline surface | Connected surfaces enforce revocation at once. Offline acceptance stays UNKNOWN under the fail-closed Proposed default; if a future SEC-009 ruling permits cached allowances, revocation applies at next connection or window expiry, and each offline acceptance inside the window records bounded lag for security audit review. | Revocation record. Lag record per acceptance |
 | Evidence compartment offline | Writers propose zero offline allowances for evidence compartments. Each evidence access runs online custody and clearance checks. | Denial or hold record per attempt |
 | Sensor absent for a required signal | The platform holds the step pending an inspection record and completes zero steps on partial evidence. | Missing-signal flag. Inspection record on resolution |
 
