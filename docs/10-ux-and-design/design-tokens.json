@@ -1,0 +1,579 @@
+{
+  "$meta": {
+    "id": "UX-DESIGN-TOKENS",
+    "title": "LockSys Design Tokens (UX-DESIGN-TOKENS)",
+    "status": "Proposed",
+    "owner": "A8-frontend-accessibility-architect",
+    "reviewers": [
+      "A3-product-business-analyst",
+      "A0-documentation-architect"
+    ],
+    "repository_commit": "fa73ce1d76f67667f62b4e887778d5d1ac8c3d6a",
+    "date": "2026-12-15",
+    "created": "2026-12-15",
+    "source": "docs/05-projects/locksys/04-design/design-tokens.md",
+    "companion_documents": [
+      "docs/10-ux-and-design/design-system.md",
+      "docs/10-ux-and-design/component-inventory.md"
+    ],
+    "notes": "Seed colour Primary #1E40AF with every stated source value reused. Generated Fluent alias and M3 system role values carry Assumption status in each token description until a theme file states the value (OD-02, OD-03). Neutral 400, Neutral 600, Neutral 800, dark mode values, spacing steps spacing-7, spacing-9, spacing-11, spacing-13, spacing-14, spacing-15, fallback font stack, letter spacing, and easing carry Unknown status and hold no token in this file."
+  },
+  "color": {
+    "reference": {
+      "primary": {
+        "$value": "#1E40AF",
+        "$type": "color",
+        "description": "Seed value stated in source. Primary actions, navigation, links. Fluent brand background group and M3 md.sys.color.primary generated values: Assumption until a theme file states the value (OD-02, OD-03)."
+      },
+      "primary-light": {
+        "$value": "#3B82F6",
+        "$type": "color",
+        "description": "Seed-side value stated in source. Hover states, secondary buttons, focus indicator at 5.0:1 against white in source. Generated hover and state values: Assumption."
+      },
+      "primary-dark": {
+        "$value": "#1E3A8A",
+        "$type": "color",
+        "description": "Seed-side value stated in source. Active states, focus indicators. Generated pressed values: Assumption."
+      },
+      "secondary": {
+        "$value": "#059669",
+        "$type": "color",
+        "description": "Source value stated. Success states, positive indicators, and the success left border on banners. Generated palette values: Assumption. M3 carries no success role; component mapping is an Assumption (OD-06)."
+      },
+      "secondary-light": {
+        "$value": "#10B981",
+        "$type": "color",
+        "description": "Source value stated. Success hover states. Generated values: Assumption."
+      },
+      "accent": {
+        "$value": "#7C3AED",
+        "$type": "color",
+        "description": "Source value stated. Highlights, badges, notifications. Generated brand or palette values and M3 tertiary values: Assumption."
+      },
+      "neutral-50": {
+        "$value": "#F9FAFB",
+        "$type": "color",
+        "description": "Source value stated. Backgrounds. Generated Fluent colorNeutralBackground1 and M3 surface values: Assumption."
+      },
+      "neutral-100": {
+        "$value": "#F3F4F6",
+        "$type": "color",
+        "description": "Source value stated. Card backgrounds, disabled text input background, Neutral 100 success banner background. Generated values: Assumption."
+      },
+      "neutral-200": {
+        "$value": "#E5E7EB",
+        "$type": "color",
+        "description": "Source value stated. Borders, dividers, card border, default input border, skeleton background, disabled button background. The stated input border pair measures 1.5:1 against white in source against a stated 3:1 requirement; defect OD-07 stays open. Generated stroke values: Assumption."
+      },
+      "neutral-300": {
+        "$value": "#D1D5DB",
+        "$type": "color",
+        "description": "Source value stated. Disabled states in the palette and input border on hover. Generated values: Assumption."
+      },
+      "neutral-500": {
+        "$value": "#6B7280",
+        "$type": "color",
+        "description": "Source value stated. Secondary text at 5.9:1 against white in source, disabled button text. Generated lower-emphasis foreground values: Assumption."
+      },
+      "neutral-700": {
+        "$value": "#374151",
+        "$type": "color",
+        "description": "Source value stated. Primary text at 10.4:1 against white in source. Generated colorNeutralForeground1 and on-surface values: Assumption."
+      },
+      "neutral-900": {
+        "$value": "#111827",
+        "$type": "color",
+        "description": "Source value stated. Headings. Generated foreground values: Assumption."
+      },
+      "white": {
+        "$value": "#FFFFFF",
+        "$type": "color",
+        "description": "Source value stated in contrast pairs and component specs. Text on primary at 8.6:1 in source, card and input backgrounds. Generated paired foreground values: Assumption."
+      },
+      "error": {
+        "$value": "#DC2626",
+        "$type": "color",
+        "description": "Source value stated. Error states, destructive actions, error text at 5.6:1 against white in source, error banner left border. Generated red palette and M3 error values: Assumption."
+      },
+      "error-light": {
+        "$value": "#FEE2E2",
+        "$type": "color",
+        "description": "Source value stated. Error backgrounds, error banner background. Generated error-container values: Assumption."
+      },
+      "warning": {
+        "$value": "#D97706",
+        "$type": "color",
+        "description": "Source value stated. Warning states, caution, warning banner left border. Generated values: Assumption. M3 carries no warning role; component mapping is an Assumption (OD-06)."
+      },
+      "warning-light": {
+        "$value": "#FEF3C7",
+        "$type": "color",
+        "description": "Source value stated. Warning backgrounds, warning banner background. Generated values: Assumption. M3 mapping: Assumption (OD-06)."
+      },
+      "info": {
+        "$value": "#2563EB",
+        "$type": "color",
+        "description": "Source value stated. Informational messages, info banner left border. Generated values: Assumption. M3 carries no info role; component mapping is an Assumption (OD-06)."
+      },
+      "info-light": {
+        "$value": "#DBEAFE",
+        "$type": "color",
+        "description": "Source value stated. Info backgrounds, info banner background. Generated values: Assumption. M3 mapping: Assumption (OD-06)."
+      }
+    },
+    "semantic": {
+      "brand-primary": {
+        "$value": "#1E40AF",
+        "$type": "color",
+        "description": "Shared semantic role for primary actions, navigation, and links. Value equals the stated seed. Fluent colorBrandBackground group generated value: Assumption. M3 md.sys.color.primary generated value: Assumption."
+      },
+      "brand-hover": {
+        "$value": "#3B82F6",
+        "$type": "color",
+        "description": "Shared semantic role for hover states and secondary buttons. Value equals the stated Primary Light. Generated state values: Assumption."
+      },
+      "brand-pressed": {
+        "$value": "#1E3A8A",
+        "$type": "color",
+        "description": "Shared semantic role for active and pressed states. Value equals the stated Primary Dark. Generated state values: Assumption."
+      },
+      "on-brand": {
+        "$value": "#FFFFFF",
+        "$type": "color",
+        "description": "Shared semantic role for text and icons on brand primary. Pair stated in source at 8.6:1. Generated paired values: Assumption."
+      },
+      "text-primary": {
+        "$value": "#374151",
+        "$type": "color",
+        "description": "Shared semantic role for primary text. Value equals Neutral 700. Generated foreground values: Assumption."
+      },
+      "text-heading": {
+        "$value": "#111827",
+        "$type": "color",
+        "description": "Shared semantic role for headings. Value equals Neutral 900. Generated foreground values: Assumption."
+      },
+      "text-secondary": {
+        "$value": "#6B7280",
+        "$type": "color",
+        "description": "Shared semantic role for secondary text. Value equals Neutral 500. Generated lower-emphasis values: Assumption."
+      },
+      "surface-background": {
+        "$value": "#F9FAFB",
+        "$type": "color",
+        "description": "Shared semantic role for page and screen backgrounds. Value equals Neutral 50. Generated Fluent colorNeutralBackground1 and M3 surface values: Assumption."
+      },
+      "surface-card": {
+        "$value": "#F3F4F6",
+        "$type": "color",
+        "description": "Shared semantic role for card backgrounds. Value equals Neutral 100. On office web, cards also consume the stated white card background in component specs. Generated values: Assumption."
+      },
+      "border-divider": {
+        "$value": "#E5E7EB",
+        "$type": "color",
+        "description": "Shared semantic role for borders and dividers. Value equals Neutral 200. Teams bind important boundaries to the stronger boundary role; defect OD-07 stays open for the stated default input border pair. Generated stroke and outline values: Assumption."
+      },
+      "focus-indicator": {
+        "$value": "#3B82F6",
+        "$type": "color",
+        "description": "Shared semantic role for the visible focus indicator. Value equals Primary Light at 5.0:1 against white in source against a stated 3:1 requirement. Generated focus stroke values: Assumption (OD-08)."
+      },
+      "error": {
+        "$value": "#DC2626",
+        "$type": "color",
+        "description": "Shared semantic role for error states and destructive actions. Value equals the stated Error. Generated values: Assumption."
+      },
+      "error-container": {
+        "$value": "#FEE2E2",
+        "$type": "color",
+        "description": "Shared semantic role for error backgrounds and banners. Value equals Error Light. Generated values: Assumption."
+      },
+      "success": {
+        "$value": "#059669",
+        "$type": "color",
+        "description": "Shared semantic role for success states. Value equals the stated Secondary. Generated values: Assumption. M3 mapping: Assumption (OD-06)."
+      },
+      "success-hover": {
+        "$value": "#10B981",
+        "$type": "color",
+        "description": "Shared semantic role for success hover states. Value equals Secondary Light. Generated values: Assumption."
+      },
+      "warning": {
+        "$value": "#D97706",
+        "$type": "color",
+        "description": "Shared semantic role for warning states. Value equals the stated Warning. Generated values: Assumption. M3 mapping: Assumption (OD-06)."
+      },
+      "warning-container": {
+        "$value": "#FEF3C7",
+        "$type": "color",
+        "description": "Shared semantic role for warning backgrounds. Value equals Warning Light. Generated values: Assumption. M3 mapping: Assumption (OD-06)."
+      },
+      "info": {
+        "$value": "#2563EB",
+        "$type": "color",
+        "description": "Shared semantic role for informational messages. Value equals the stated Info. Generated values: Assumption. M3 mapping: Assumption (OD-06)."
+      },
+      "info-container": {
+        "$value": "#DBEAFE",
+        "$type": "color",
+        "description": "Shared semantic role for info backgrounds. Value equals Info Light. Generated values: Assumption. M3 mapping: Assumption (OD-06)."
+      },
+      "accent": {
+        "$value": "#7C3AED",
+        "$type": "color",
+        "description": "Shared semantic role for highlights, badges, and notifications. Value equals the stated Accent. Generated values: Assumption."
+      },
+      "disabled-background": {
+        "$value": "#E5E7EB",
+        "$type": "color",
+        "description": "Shared semantic role for a disabled button background. Value equals Neutral 200 per the stated button spec. Generated values: Assumption."
+      },
+      "disabled-foreground": {
+        "$value": "#6B7280",
+        "$type": "color",
+        "description": "Shared semantic role for disabled button text. Value equals Neutral 500 per the stated button spec. Generated values: Assumption."
+      }
+    }
+  },
+  "typography": {
+    "font-family": {
+      "sans": {
+        "$value": "Inter",
+        "$type": "fontFamily",
+        "description": "Stated font for the LockSys scale. Fallback stack: Unknown in source. Fluent web ramp assigns Segoe UI and the Windows ramp assigns Segoe UI Variable; the Windows choice is open (OD-04). M3 default typeface choice is open (OD-05). Generated theme font values: Assumption."
+      },
+      "mono": {
+        "$value": "JetBrains Mono",
+        "$type": "fontFamily",
+        "description": "Stated font for code text. Fallback stack: Unknown in source."
+      }
+    },
+    "heading-1": {
+      "$value": {
+        "fontFamily": "{typography.font-family.sans}",
+        "fontSize": "32px",
+        "fontWeight": 700,
+        "lineHeight": "40px"
+      },
+      "$type": "typography",
+      "description": "Stated scale step. Maps near Fluent Title 1 on office web and to an M3 headline or display role on touch surfaces by size. Generated theme values: Assumption. Letter spacing: Unknown."
+    },
+    "heading-2": {
+      "$value": {
+        "fontFamily": "{typography.font-family.sans}",
+        "fontSize": "24px",
+        "fontWeight": 600,
+        "lineHeight": "32px"
+      },
+      "$type": "typography",
+      "description": "Stated scale step. Generated theme values: Assumption. Letter spacing: Unknown."
+    },
+    "heading-3": {
+      "$value": {
+        "fontFamily": "{typography.font-family.sans}",
+        "fontSize": "20px",
+        "fontWeight": 600,
+        "lineHeight": "28px"
+      },
+      "$type": "typography",
+      "description": "Stated scale step. Maps near Fluent Subtitle 1 on office web by size. Generated theme values: Assumption. Letter spacing: Unknown."
+    },
+    "heading-4": {
+      "$value": {
+        "fontFamily": "{typography.font-family.sans}",
+        "fontSize": "16px",
+        "fontWeight": 600,
+        "lineHeight": "24px"
+      },
+      "$type": "typography",
+      "description": "Stated scale step. Generated theme values: Assumption. Letter spacing: Unknown."
+    },
+    "body-large": {
+      "$value": {
+        "fontFamily": "{typography.font-family.sans}",
+        "fontSize": "16px",
+        "fontWeight": 400,
+        "lineHeight": "24px"
+      },
+      "$type": "typography",
+      "description": "Stated scale step. Generated theme values: Assumption. Letter spacing: Unknown."
+    },
+    "body": {
+      "$value": {
+        "fontFamily": "{typography.font-family.sans}",
+        "fontSize": "14px",
+        "fontWeight": 400,
+        "lineHeight": "20px"
+      },
+      "$type": "typography",
+      "description": "Stated scale step. Maps to Fluent Body 1 on office web by size. Generated theme values: Assumption. Letter spacing: Unknown."
+    },
+    "body-small": {
+      "$value": {
+        "fontFamily": "{typography.font-family.sans}",
+        "fontSize": "12px",
+        "fontWeight": 400,
+        "lineHeight": "16px"
+      },
+      "$type": "typography",
+      "description": "Stated scale step. Maps near Fluent Caption 1 on office web by size. Generated theme values: Assumption. Letter spacing: Unknown."
+    },
+    "caption": {
+      "$value": {
+        "fontFamily": "{typography.font-family.sans}",
+        "fontSize": "11px",
+        "fontWeight": 400,
+        "lineHeight": "16px"
+      },
+      "$type": "typography",
+      "description": "Stated scale step. Teams keep Caption at 11px only where a current frame already uses the step. Generated theme values: Assumption. Letter spacing: Unknown."
+    },
+    "code": {
+      "$value": {
+        "fontFamily": "{typography.font-family.mono}",
+        "fontSize": "14px",
+        "fontWeight": 400,
+        "lineHeight": "20px"
+      },
+      "$type": "typography",
+      "description": "Stated scale step for code, identifiers, and CLI-adjacent text on graphical surfaces. Letter spacing: Unknown."
+    }
+  },
+  "spacing": {
+    "spacing-0": {
+      "$value": "0px",
+      "$type": "dimension",
+      "description": "Stated step on the 8px grid scale."
+    },
+    "spacing-1": {
+      "$value": "4px",
+      "$type": "dimension",
+      "description": "Stated step. The scale steps at 4px for this step and follows the 8px grid for larger steps."
+    },
+    "spacing-2": {
+      "$value": "8px",
+      "$type": "dimension",
+      "description": "Stated step on the 8px grid scale."
+    },
+    "spacing-3": {
+      "$value": "12px",
+      "$type": "dimension",
+      "description": "Stated step on the 8px grid scale."
+    },
+    "spacing-4": {
+      "$value": "16px",
+      "$type": "dimension",
+      "description": "Stated step on the 8px grid scale."
+    },
+    "spacing-5": {
+      "$value": "20px",
+      "$type": "dimension",
+      "description": "Stated step on the 8px grid scale."
+    },
+    "spacing-6": {
+      "$value": "24px",
+      "$type": "dimension",
+      "description": "Stated step on the 8px grid scale."
+    },
+    "spacing-8": {
+      "$value": "32px",
+      "$type": "dimension",
+      "description": "Stated step on the 8px grid scale."
+    },
+    "spacing-10": {
+      "$value": "40px",
+      "$type": "dimension",
+      "description": "Stated step on the 8px grid scale."
+    },
+    "spacing-12": {
+      "$value": "48px",
+      "$type": "dimension",
+      "description": "Stated step on the 8px grid scale."
+    },
+    "spacing-16": {
+      "$value": "64px",
+      "$type": "dimension",
+      "description": "Stated step on the 8px grid scale. Steps spacing-7, spacing-9, spacing-11, spacing-13, spacing-14, and spacing-15 carry no stated value: Unknown, and hold no token in this file."
+    }
+  },
+  "radius": {
+    "radius-sm": {
+      "$value": "4px",
+      "$type": "dimension",
+      "description": "Stated radius step."
+    },
+    "radius-md": {
+      "$value": "6px",
+      "$type": "dimension",
+      "description": "Stated radius step."
+    },
+    "radius-lg": {
+      "$value": "8px",
+      "$type": "dimension",
+      "description": "Stated radius step."
+    },
+    "radius-xl": {
+      "$value": "12px",
+      "$type": "dimension",
+      "description": "Stated radius step."
+    },
+    "radius-2xl": {
+      "$value": "16px",
+      "$type": "dimension",
+      "description": "Stated radius step."
+    },
+    "radius-full": {
+      "$value": "9999px",
+      "$type": "dimension",
+      "description": "Stated radius step for pill-shaped controls."
+    }
+  },
+  "elevation": {
+    "shadow-sm": {
+      "$value": {
+        "color": "rgba(0,0,0,0.05)",
+        "offsetX": "0px",
+        "offsetY": "1px",
+        "blur": "2px",
+        "spread": "0px"
+      },
+      "$type": "shadow",
+      "description": "Stated shadow value 0 1px 2px rgba(0,0,0,0.05). Card default on office web until a generated theme states elevation tokens. Touch and kiosk hierarchy uses M3 tonal surface steps; generated values: Assumption."
+    },
+    "shadow-md": {
+      "$value": {
+        "color": "rgba(0,0,0,0.1)",
+        "offsetX": "0px",
+        "offsetY": "4px",
+        "blur": "6px",
+        "spread": "0px"
+      },
+      "$type": "shadow",
+      "description": "Stated shadow value 0 4px 6px rgba(0,0,0,0.1). Card hover and interactive states on office web until a generated theme states elevation tokens. Generated values: Assumption."
+    },
+    "shadow-lg": {
+      "$value": {
+        "color": "rgba(0,0,0,0.1)",
+        "offsetX": "0px",
+        "offsetY": "10px",
+        "blur": "15px",
+        "spread": "0px"
+      },
+      "$type": "shadow",
+      "description": "Stated shadow value 0 10px 15px rgba(0,0,0,0.1). Generated values: Assumption."
+    },
+    "shadow-xl": {
+      "$value": {
+        "color": "rgba(0,0,0,0.15)",
+        "offsetX": "0px",
+        "offsetY": "20px",
+        "blur": "25px",
+        "spread": "0px"
+      },
+      "$type": "shadow",
+      "description": "Stated shadow value 0 20px 25px rgba(0,0,0,0.15). Generated values: Assumption."
+    }
+  },
+  "motion": {
+    "page-transition": {
+      "$value": "200ms",
+      "$type": "duration",
+      "description": "Proposed duration. The token source states no duration token, so each motion value in this group reads Proposed until a surface phase confirms the value."
+    },
+    "modal-open": {
+      "$value": "150ms",
+      "$type": "duration",
+      "description": "Proposed duration. Confirm at the surface phase."
+    },
+    "modal-close": {
+      "$value": "100ms",
+      "$type": "duration",
+      "description": "Proposed duration. Confirm at the surface phase."
+    },
+    "dropdown": {
+      "$value": "100ms",
+      "$type": "duration",
+      "description": "Proposed duration. Confirm at the surface phase."
+    },
+    "toast": {
+      "$value": "300ms",
+      "$type": "duration",
+      "description": "Proposed duration. Confirm at the surface phase."
+    },
+    "skeleton-shimmer": {
+      "$value": "1.5s",
+      "$type": "duration",
+      "description": "Proposed duration for the loading skeleton shimmer over the stated Neutral 200 skeleton background."
+    },
+    "spinner-rotation": {
+      "$value": "1s",
+      "$type": "duration",
+      "description": "Proposed duration. Stated spinner rotation is 1s linear. Easing token: Unknown. Teams honour the reduced-motion setting on each surface."
+    }
+  },
+  "focus": {
+    "outline-width": {
+      "$value": "2px",
+      "$type": "dimension",
+      "description": "Stated focus outline width from the component specs. Teams show a visible indicator on each interactive element and remove no indicator. Generated focus stroke values: Assumption (OD-08)."
+    },
+    "outline-style": {
+      "$value": "solid",
+      "$type": "borderStyle",
+      "description": "Stated focus outline style, paired with focus-indicator colour and outline-width."
+    }
+  },
+  "breakpoint": {
+    "mobile": {
+      "$value": "320px",
+      "$type": "dimension",
+      "description": "Stated breakpoint."
+    },
+    "tablet": {
+      "$value": "768px",
+      "$type": "dimension",
+      "description": "Stated breakpoint."
+    },
+    "desktop": {
+      "$value": "1024px",
+      "$type": "dimension",
+      "description": "Stated breakpoint."
+    },
+    "desktop-xl": {
+      "$value": "1440px",
+      "$type": "dimension",
+      "description": "Stated breakpoint."
+    }
+  },
+  "target": {
+    "web-minimum": {
+      "$value": "24px",
+      "$type": "dimension",
+      "description": "Proposed minimum pointer target dimension on office web. Teams prefer the stated button heights of 32px, 40px, and 48px. The office pointer minimum is open (OD-09)."
+    },
+    "touch-minimum": {
+      "$value": "48px",
+      "$type": "dimension",
+      "description": "Minimum touch target of 48 by 48dp on phone and PWA touch surfaces (A11Y-006). Teams override the 32px small button height on touch surfaces."
+    },
+    "kiosk-minimum": {
+      "$value": "44px",
+      "$type": "dimension",
+      "description": "Minimum kiosk target of 44 by 44px in the standard and high-contrast themes (A11Y-006). Teams enlarge primary actions past the floor where space allows. High-contrast theme colour values: Unknown."
+    },
+    "button-small-height": {
+      "$value": "32px",
+      "$type": "dimension",
+      "description": "Stated small button height for pointer surfaces. Teams apply no 32px height on touch surfaces."
+    },
+    "button-medium-height": {
+      "$value": "40px",
+      "$type": "dimension",
+      "description": "Stated medium button height for pointer surfaces."
+    },
+    "button-large-height": {
+      "$value": "48px",
+      "$type": "dimension",
+      "description": "Stated large button height for pointer surfaces."
+    }
+  }
+}
