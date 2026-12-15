@@ -38,8 +38,8 @@ CONT = "#EFF6FF"
 FLU_BG = "#F5F5F5"
 FLU_DARK = "#0F2A5C"
 
-sys.path.insert(0, str(ROOT / "docs" / "mockup" / "source"))
-from build_mockups import (  # noqa: E402
+sys.path.insert(0, str(HERE))
+from mockup_kit import (  # noqa: E402
     T, F, chip, row_item,
     INK, BODY, MUT, LINE, PAPER, BG, PRI, PRI_L, PRI_D,
     OK, OK_BG, ERR, ERR_BG, WARN, WARN_BG, DARK,

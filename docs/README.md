@@ -18,7 +18,7 @@ Readers start with the framework files, then follow the role group order, then o
 - [03-prompts/](03-prompts/): prompt phrase library, indexed by role, document, and MCP or skill. Entry files: [README.md](03-prompts/README.md), [by-role.md](03-prompts/by-role.md), [by-document.md](03-prompts/by-document.md), [by-mcp-skill.md](03-prompts/by-mcp-skill.md).
 - [04-agents-mcp-skills/](04-agents-mcp-skills/): agent orchestration, MCP map, skill map, and verification gates. Entry files: [orchestration.md](04-agents-mcp-skills/orchestration.md), [mcp-map.md](04-agents-mcp-skills/mcp-map.md), [skill-map.md](04-agents-mcp-skills/skill-map.md), [verification-gates.md](04-agents-mcp-skills/verification-gates.md).
 - [05-projects/locksys/](05-projects/locksys/): the LockSys example project built with this framework. Entry file: [README.md](05-projects/locksys/README.md).
-- [mockup/](mockup/): OpenPencil screen exports land here after the mockup phase (see the entry file for current status). Entry file: [README.md](mockup/README.md).
+- [mockup/](../design/mockups/): OpenPencil screen exports land here after the mockup phase (see the entry file for current status). Entry file: [README.md](../design/README.md).
 - [pdf/](pdf/): the team PDF pack and the build script. Entry file: [README.md](pdf/README.md).
 
 ## Reading order per role group
@@ -76,7 +76,7 @@ Readers start with the framework files, then follow the role group order, then o
 1. [Standards register](00-framework/standards-register.md): 9241-210 governs human-centred design; WCAG 2.2 governs interface accessibility.
 2. [ux-researcher.md](01-roles/ux-researcher.md) and [ui-designer.md](01-roles/ui-designer.md): research findings, visual system, screens, and tokens.
 3. [ux-research-plan.md](02-templates/ux-research-plan.md): research plan template.
-4. [screens-reference.md](05-projects/locksys/04-design/screens-reference.md) and [design-tokens.md](05-projects/locksys/04-design/design-tokens.md): LockSys frame inventory M1 to M12 and token tables for the mockup phase.
+4. [screens-reference.md](../design/docs/screen-inventory.md) and [design-tokens.md](../design/mockups/design-tokens.json): LockSys frame inventory M1 to M12 and token tables for the mockup phase.
 
 ### Security Engineer
 

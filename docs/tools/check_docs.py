@@ -102,15 +102,15 @@ def gate_trace():
 
 
 def gate_mockup():
-    pngs = sorted((DOCS / "mockup").glob("m*.png"))
-    pdf = DOCS / "mockup/locksys-mockup.pdf"
+    pngs = sorted((ROOT / "design/mockups/screens").glob("*.png"))
+    pdf = ROOT / "design/mockups/locksys-design-pack.pdf"
     ok = len(pngs) == 12 and pdf.exists() and pdf.stat().st_size > 1000
     report("G-MOCKUP", ok, f"pngs={len(pngs)} vector_pdf={'yes' if pdf.exists() else 'no'}")
 
 
 def gate_pdf():
     pdf = DOCS / "pdf/LockSys-Communication-Pack.pdf"
-    images = len(list((DOCS / "mockup").glob("m*.png")))
+    images = len(list((ROOT / "design/mockups/screens").glob("*.png")))
     ok = pdf.exists() and pdf.stat().st_size > 10000 and images == 12
     report("G-PDF", ok, f"size={pdf.stat().st_size if pdf.exists() else 0} images={images}")
 

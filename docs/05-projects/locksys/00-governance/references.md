@@ -24,7 +24,7 @@ Point each source at the replacement document in this set where a replacement ex
 | SPEC | Cited inline in the charter and PRD | SPEC |
 | Product brief, PRFAQ, research | Cited inline in the PRD | BMAD product brief, PRFAQ, and research report |
 | Architecture | SAD and ADRs in [03-architecture/](../03-architecture/) (later task) | BMAD architecture |
-| Design and experience | [04-design/](../04-design/) (later task) in this set | BMAD design and experience documents |
+| Design and experience | [04-design/](../../../../design/docs/) (later task) in this set | BMAD design and experience documents |
 | Module plans | [modules/](../modules/) files (module task) in this set | platform plan module documents |
 | Documentation method guides | Framework documents in [docs/00-framework/](../../../00-framework/) | SPE and Spec v2 method guides (subordinate sources) |
 | Requirement inventory and contradictions | [requirement-inventory.md](../10-maintenance/requirement-inventory.md) and [contradiction-log.md](../10-maintenance/contradiction-log.md) | Derived from frozen sources at freeze time |

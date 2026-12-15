@@ -9,7 +9,7 @@ Audience: End User (Customer) (ACT-04) for rental and pickup tasks, and Courier 
 
 ## 1. About this guide
 
-You use this guide to rent a locker, open your locker with a credential, deposit a parcel as a courier, and pick up a parcel as a customer. You find screen behaviour for each task in the frame list in [../04-design/screens-reference.md](../04-design/screens-reference.md). You read the full step sequences in [../04-design/ux-flows.md](../04-design/ux-flows.md).
+You use this guide to rent a locker, open your locker with a credential, deposit a parcel as a courier, and pick up a parcel as a customer. You find screen behaviour for each task in the frame list in [../04-design/screens-reference.md](../../../../design/docs/screen-inventory.md). You read the full step sequences in [journeys](../../../../design/docs/journeys.md).
 
 ## 2. Getting started
 
@@ -96,7 +96,7 @@ Upgrades take effect immediately. Downgrades take effect at the next billing cyc
 | M8 | Courier deposit | Assignment code entry, confirm deposit button |
 | M9 | Customer pickup | QR scan view, PIN pad, overdue banner with site contact action |
 
-Writers trace control names to the frame inventory in [../04-design/screens-reference.md](../04-design/screens-reference.md). Writers state exact control labels as Unknown until the built product fixes the wording.
+Writers trace control names to the frame inventory in [../04-design/screens-reference.md](../../../../design/docs/screen-inventory.md). Writers state exact control labels as Unknown until the built product fixes the wording.
 
 ## 5. Accessibility and language
 
@@ -128,4 +128,4 @@ You reach support through your organisation administrator or the support process
 
 ## Traceability and status note
 
-Writers trace each task to FR identifiers in [../01-requirements/srs.md](../01-requirements/srs.md) and to module files under `../modules/`. Writers trace screen names to frames M3 to M9 in [../04-design/screens-reference.md](../04-design/screens-reference.md). Writers mark this guide Proposed. Writers record the reviewed product version as: none shipped. Writers update every step against the built product at the first release verification.
+Writers trace each task to FR identifiers in [../01-requirements/srs.md](../01-requirements/srs.md) and to module files under `../modules/`. Writers trace screen names to frames M3 to M9 in [../04-design/screens-reference.md](../../../../design/docs/screen-inventory.md). Writers mark this guide Proposed. Writers record the reviewed product version as: none shipped. Writers update every step against the built product at the first release verification.

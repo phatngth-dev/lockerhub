@@ -164,6 +164,6 @@
 
 | ID | Title | Anchor | Output document |
 |---|---|---|---|
-| NPR-UX-001 | Draft the LockSys UX research plan | [NPR-UX-001](by-role.md#npr-ux-001--draft-the-locksys-ux-research-plan) | `docs/05-projects/locksys/04-design/ux-research-plan.md` |
-| NPR-UX-002 | Review the UX research plan against its standard and template | [NPR-UX-002](by-role.md#npr-ux-002--review-the-ux-research-plan-against-its-standard-and-template) | `docs/05-projects/locksys/04-design/ux-research-plan.md` |
-| NPR-UX-003 | Revise the UX research plan from review findings | [NPR-UX-003](by-role.md#npr-ux-003--revise-the-ux-research-plan-from-review-findings) | `docs/05-projects/locksys/04-design/ux-research-plan.md` |
+| NPR-UX-001 | Draft the LockSys UX research plan | [NPR-UX-001](by-role.md#npr-ux-001--draft-the-locksys-ux-research-plan) | `design/docs/ux-research-plan.md` |
+| NPR-UX-002 | Review the UX research plan against its standard and template | [NPR-UX-002](by-role.md#npr-ux-002--review-the-ux-research-plan-against-its-standard-and-template) | `design/docs/ux-research-plan.md` |
+| NPR-UX-003 | Revise the UX research plan from review findings | [NPR-UX-003](by-role.md#npr-ux-003--revise-the-ux-research-plan-from-review-findings) | `design/docs/ux-research-plan.md` |

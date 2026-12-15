@@ -7,9 +7,9 @@ Usage:
 
 Toolchain: reportlab (pinned in README.md) inside an isolated venv, plus pypdf for --check.
 Section sources are fixed below. A missing source file fails the build loudly.
-Mockup pages embed docs/mockup/m01..m12 PNGs when present. When a PNG is absent,
-the page carries the frame specification from screens-reference.md instead and
---check reports the shortfall as images=<found> with FAIL.
+Mockup pages embed design/mockups/screens/*.png frames when present. When a PNG
+is absent, the page carries the frame specification from the screen inventory
+instead and --check reports the shortfall as images=<found> with FAIL.
 """
 import re
 import sys
@@ -35,20 +35,16 @@ SECTIONS = [
     ("Ideals anchor map", "05-projects/locksys/11-end-to-end-system-design/12-ideals-anchor-map.md"),
 ]
 
-MOCKUP_DIR = DOCS / "mockup"
-SURFACE_PNGS = [
-    "s1-system-connected.png", "s1-system-offline.png", "s1-system-overdue.png",
-    "w1-office-dashboard.png", "w2-office-lockers.png",
-    "a1-home.png", "a2-rental.png", "a3-wallet.png", "a4-courier-deposit.png",
-    "c1-cli-terminal.png",
-]
+MOCKUP_DIR = DOCS.parent / "design" / "mockups" / "screens"
+SURFACE_PNGS = []
 FRAME_PNGS = [
-    "m01-dashboard.png", "m02-locker-map.png", "m03-rental-web.png",
-    "m04-rental-kiosk.png", "m05-rental-mobile.png", "m06-credential-pin.png",
-    "m07-credential-qr-rfid.png", "m08-parcel-deposit.png", "m09-parcel-pickup.png",
-    "m10-billing.png", "m11-maintenance.png", "m12-evidence.png",
+    "00-cover.png", "01-design-system.png", "02-web-dashboard.png",
+    "03-web-lockers-assignment.png", "04-operator-deposit.png",
+    "05-operator-offline-sync.png", "06-recipient-pickup.png",
+    "07-kiosk-fluent-flow.png", "08-rental-pricing.png",
+    "09-evidence-chain.png", "10-system-design.png", "11-journeys.png",
 ]
-SCREENS_REF = DOCS / "05-projects/locksys/04-design/screens-reference.md"
+SCREENS_REF = DOCS.parent / "design" / "docs" / "screen-inventory.md"
 
 
 def md_lines(path: Path, limit: int = 220) -> list[str]:

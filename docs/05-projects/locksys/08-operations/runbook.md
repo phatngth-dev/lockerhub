@@ -46,11 +46,11 @@ Triggers: no telemetry for more than 5 minutes, battery below 20 percent, teleme
 
 | Step | Action | Command or location | Expected result |
 |---|---|---|---|
-| 1 | Identify the device and site from the alert and filter health by site, zone, bank, and status. | Facilities dashboard, frame M1 in [../04-design/screens-reference.md](../04-design/screens-reference.md) | Writers identify one device or one silent bank. |
+| 1 | Identify the device and site from the alert and filter health by site, zone, bank, and status. | Facilities dashboard, frame M1 in [../04-design/screens-reference.md](../../../../design/docs/screen-inventory.md) | Writers identify one device or one silent bank. |
 | 2 | Check whether the whole bank, site, or broker stays silent. Writers treat many silent devices at once as a broker or network fault. | Telemetry last-seen times | Writers classify the fault scope. |
 | 3 | Check last-seen time, battery, and recent error count from the health history. | Device health table | Writers record the values on the incident ticket. |
 | 4 | Try the remote restart action for a single device where the built product offers the action. | Dashboard device row | Device returns online or stays offline. The EXPERIENCE mock shows the action without a story. Status: Unknown |
-| 5 | Create a maintenance work order for a device that stays offline. | [../04-design/ux-flows.md](../04-design/ux-flows.md) Section 5 | Work order exists with the device reference. |
+| 5 | Create a maintenance work order for a device that stays offline. | [journeys](../../../../design/docs/journeys.md) Section 5 | Work order exists with the device reference. |
 | 6 | Mark affected lockers unavailable so the assignment engine avoids them. | Locker map, frame M2 | Assignment excludes the lockers. |
 | 7 | Close the alert once telemetry resumes and confirm the device returns online. | Health dashboard | Latest telemetry is under 5 minutes old. |
 

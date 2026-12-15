@@ -21,7 +21,7 @@ Writers state intake channels (email, phone, portal, chat) as Unknown in the sou
 
 | Report type | Route to | Source basis |
 |---|---|---|
-| Locker will not open, invalid credential, guest pass problem | Access and Credentials handling with the Site Manager, using the credential flow in [../04-design/ux-flows.md](../04-design/ux-flows.md) Section 2 | FR-018 to FR-024 in `access-credentials.md` |
+| Locker will not open, invalid credential, guest pass problem | Access and Credentials handling with the Site Manager, using the credential flow in [journeys](../../../../design/docs/journeys.md) Section 2 | FR-018 to FR-024 in `access-credentials.md` |
 | Parcel deposit or pickup failure, overdue parcel | Parcels handling with the Site Manager | FR-025 to FR-030 in `parcels.md` |
 | Payment declined, invoice question, plan charge question | Billing handling with the Finance Manager | FR-055 to FR-060 in `billing.md` |
 | Device offline, locker fault, telemetry gap | Runbook Section 3 in [runbook.md](runbook.md), then Maintenance | FR-009, FR-010, FR-061 in `facilities.md` and `maintenance.md` |

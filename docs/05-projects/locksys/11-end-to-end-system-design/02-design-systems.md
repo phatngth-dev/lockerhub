@@ -16,14 +16,14 @@ Owner roles:
 
 ## 1. Purpose and system selection
 
-Writers select one primary design system per surface so that each surface team consumes one token vocabulary, one component set, and one focus and target rule set. Writers keep the current LockSys palette, type sizes, and spacing scale from [design-tokens.md](../04-design/design-tokens.md) as the shared brand input. Each system then generates its own theme from that input by its own method (Section 4).
+Writers select one primary design system per surface so that each surface team consumes one token vocabulary, one component set, and one focus and target rule set. Writers keep the current LockSys palette, type sizes, and spacing scale from [design-tokens.md](../../../../design/mockups/design-tokens.json) as the shared brand input. Each system then generates its own theme from that input by its own method (Section 4).
 
 | Surface | Design system | Rationale |
 |---|---|---|
 | Web office | Microsoft Fluent 2 | Writers run tenant admin, site management, billing, maintenance, and evidence work as desktop-class productivity tasks with dense data grids, tables, filters, and dialogs. Fluent 2 supplies the token layers, type ramp, and component set for that work (Section 2). |
 | Mobile customer app | Material Design 3 | Writers build Android-first customer flows for rental confirmation, credential display, QR presentation, and pickup. Material Design 3 supplies expressive components, dynamic colour from a seed, and tonal surface hierarchy (Section 3). |
 | Mobile courier and staff app | Material Design 3 | Writers reuse the customer app system for courier deposit and staff patterns so that couriers and customers share cards, chips, and status treatments. Teams keep one M3 theme for both apps. |
-| Kiosk | Material Design 3, large-screen adaptation | Writers keep the 44px minimum touch targets already stated for frames M4 and M6 in [screens-reference.md](../04-design/screens-reference.md) and raise every target to at least that size. Writers adapt M3 layout and surface containers to the large touch screen and keep PIN and credential entry patterns from M6 and M7. |
+| Kiosk | Material Design 3, large-screen adaptation | Writers keep the 44px minimum touch targets already stated for frames M4 and M6 in [screens-reference.md](../../../../design/docs/screen-inventory.md) and raise every target to at least that size. Writers adapt M3 layout and surface containers to the large touch screen and keep PIN and credential entry patterns from M6 and M7. |
 | CLI | Terminal conventions, no GUI design system | Writers apply CLI conventions instead of a GUI system: teams print a help text for every command, return documented exit codes for every outcome, and emit a machine-readable output mode for scripts. Writers keep 12-factor CLI app guidance as the reference frame for those three rules and mark implementation detail as a surface-phase decision. |
 | Device and embedded UI | None | Writers assign no design system to controller firmware. Where a controller presents a display, writers apply the kiosk rules in Section 5 to that display. |
 
@@ -191,7 +191,7 @@ Writers restate the contrast pairs from design-tokens.md Section 7. Writers copy
 
 ## 6. What changes from the M1 to M12 generic frames
 
-Writers keep the frames M1 to M12 in [screens-reference.md](../04-design/screens-reference.md) as the layout and content record. Writers change no frame ID, no screen purpose, and no requirement citation. Writers reskin each frame with the system this document assigns to its surface. New surface frames that carry S, W, A, and C prefixes in the surface phases adopt these systems at creation; writers do not restyle the M frames into those frames.
+Writers keep the frames M1 to M12 in [screens-reference.md](../../../../design/docs/screen-inventory.md) as the layout and content record. Writers change no frame ID, no screen purpose, and no requirement citation. Writers reskin each frame with the system this document assigns to its surface. New surface frames that carry S, W, A, and C prefixes in the surface phases adopt these systems at creation; writers do not restyle the M frames into those frames.
 
 | Frame | Surface assignment | Change writers apply |
 |---|---|---|
@@ -235,7 +235,7 @@ Writers assign each decision to one owner. The owner records the decision in the
 
 ## Traceability and status note
 
-Writers trace current LockSys tokens, component values, and contrast pairs to [design-tokens.md](../04-design/design-tokens.md) Sections 1 to 7. Writers trace frame IDs, surfaces, and requirement citations to [screens-reference.md](../04-design/screens-reference.md). Writers trace standards scope statements to [standards-register.md](../../../00-framework/standards-register.md). Writers trace every external design system fact to a Firecrawl CLI retrieval on 2026-12-15:
+Writers trace current LockSys tokens, component values, and contrast pairs to [design-tokens.md](../../../../design/mockups/design-tokens.json) Sections 1 to 7. Writers trace frame IDs, surfaces, and requirement citations to [screens-reference.md](../../../../design/docs/screen-inventory.md). Writers trace standards scope statements to [standards-register.md](../../../00-framework/standards-register.md). Writers trace every external design system fact to a Firecrawl CLI retrieval on 2026-12-15:
 
 - https://fluent2.microsoft.design/design-tokens: global and alias token layers, raw value storage, light, dark, high-contrast, and branded theming support.
 - https://fluent2.microsoft.design/color-tokens: alias names including `colorNeutralBackground1`, `colorNeutralForeground1`, and `colorBrandBackground` with state variants. Firecrawl search retrieved this content on 2026-12-15. A direct Firecrawl scrape retry on 2026-12-15 returned a connection-closed error, so writers cite the search retrieval and mark exact alias names for confirmation in OD-08.

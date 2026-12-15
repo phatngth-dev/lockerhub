@@ -92,4 +92,4 @@ You check facility health on frame M1 and device health in the facilities module
 
 ## Traceability and status note
 
-Writers trace dashboard tasks to FR-008 and FR-009, map tasks to FR-008, FR-010, and FR-011, override tasks to FR-017, and billing tasks to FR-055 to FR-060 plus FR-085 to FR-090, each in the module file named in the section. Writers trace frames to [../04-design/screens-reference.md](../04-design/screens-reference.md). Writers mark this guide Proposed and record the reviewed product version as: none shipped.
+Writers trace dashboard tasks to FR-008 and FR-009, map tasks to FR-008, FR-010, and FR-011, override tasks to FR-017, and billing tasks to FR-055 to FR-060 plus FR-085 to FR-090, each in the module file named in the section. Writers trace frames to [../04-design/screens-reference.md](../../../../design/docs/screen-inventory.md). Writers mark this guide Proposed and record the reviewed product version as: none shipped.
