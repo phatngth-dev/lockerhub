@@ -1,6 +1,6 @@
 # LockSys Screens Reference
 
-Status: Proposed. Writers list the 12 mandatory mockup frames M1 to M12 fixed in design spec Section 11. Writers cite the source requirements each frame must show. Writers verify each citation against the module files in `docs/05-projects/locksys/modules/` and the SRS in [../01-requirements/srs.md](../01-requirements/srs.md). Writers claim no rendered image yet. The OpenPencil task renders these frames and records the exports in `docs/mockup/README.md`.
+Status: Proposed. Writers list the 12 mandatory mockup frames M1 to M12 fixed in design spec Section 11. Writers cite the source requirements each frame must show. Writers verify each citation against the module files in `docs/05-projects/locksys/modules/` and the SRS in [../01-requirements/srs.md](../01-requirements/srs.md). Writers rendered all 12 frames natively in OpenPencil through the CLI render tool on 2026-12-15 and record exports and MCP-toolset verification in `docs/mockup/README.md`. Writers keep every frame Proposed until a UI reviewer checks it against its source requirements.
 
 Owner role: UI Designer (`docs/01-roles/ui-designer.md`).
 Reviewers: UX Researcher, Frontend Engineer, Mobile Engineer, QA Engineer, Compliance and Privacy roles.
@@ -30,4 +30,4 @@ Writers flag two scope tensions on the frames. M5 draws a mobile rental confirma
 
 ## Traceability and status note
 
-Writers trace frame definitions to design spec Section 11 in `docs/superpowers/specs/2026-12-15-multi-role-documentation-framework-design.md`. Writers trace each requirement citation to the module file named in the row and to the SRS section for that FR range. Writers mark every frame Proposed until the OpenPencil exports exist and a reviewer checks each frame against its source requirements.
+Writers trace frame definitions to design spec Section 11 in `docs/superpowers/specs/2026-12-15-multi-role-documentation-framework-design.md`. Writers trace each requirement citation to the module file named in the row and to the SRS section for that FR range. Writers mark every frame Proposed until a reviewer checks each frame against its source requirements. Exports exist since 2026-12-15 per `docs/mockup/README.md`.

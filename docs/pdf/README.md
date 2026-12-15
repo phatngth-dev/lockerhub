@@ -26,6 +26,6 @@ Expected output ends with PASS when all conditions hold: page count above zero, 
 
 ## Current state note
 
-The 2026-12-15 build produced 49 pages with headings PASS and images=0. Mockup pages carry the frame specification from `05-projects/locksys/04-design/screens-reference.md` plus a pending-export note because the OpenPencil desktop app was not running during the build. After Task 13 exports land in `docs/mockup/`, rerun the build and check commands above. The check passes only at images=12.
+The 2026-12-15 build produced 49 pages with headings PASS and images=12. Mockup frames M1 to M12 render natively in OpenPencil through the headless CLI (`docs/mockup/source/build_mockups.py`); each mockup page in this pack embeds the exported PNG and its frame specification from `05-projects/locksys/04-design/screens-reference.md`.
 
 Sources are fixed in the `SECTIONS` list inside `build_pdf.py`. A missing source file fails the build on purpose.

@@ -10,6 +10,18 @@ Status rule: Writers mark planned procedures Draft and Not exercised. Writers re
 
 Writers state the services in scope from the SAD container view in [../03-architecture/sad.md](../03-architecture/sad.md): the LockSys API modular monolith, PostgreSQL with row-level security, TimescaleDB telemetry store, Redis cache, RabbitMQ broker, MQTT broker, Hangfire job host, object storage, and SignalR tier. Writers mark every container Proposed as a design element. Writers state environments as Unknown because contradiction C-06 leaves the deployment mode undecided. Writers state escalation contacts as Unknown because no source names an on-call person or team.
 
+## 1A. Architecture and dependencies quick map
+
+Writers read the SAD container view in [sad.md](../03-architecture/sad.md) Section 5 for the service map: LockSys API modular monolith, PostgreSQL with row-level security, TimescaleDB telemetry store, Redis cache, RabbitMQ broker, MQTT broker, Hangfire job host, object storage, and SignalR tier, all behind the API gateway and tenant resolver trust boundary. Writers treat the v2 security view statement that tenant isolation checks span caches, jobs, brokers, telemetry, backups, and exports as the dependency rule for every procedure below. Writers mark the whole map Proposed.
+
+## 1B. Build and deployment
+
+Writers state the build and deployment mechanics as Unknown: no CI pipeline, container file, or cluster exists in the sources, and contradiction C-06 leaves deployment mode (cloud-only versus self-hosted) undecided. Writers follow the deploy procedure in Section 2 once an owner selects a pipeline. Writers record the .NET 8 end-of-support date 2026-11-10 from contradiction C-13 as a build risk: an owner ADR must adopt a supported runtime before any production build.
+
+## 1C. Monitoring and alerting
+
+Writers monitor error rate, latency, device heartbeats, tenant isolation denials, and queue depth from the observability stack named in the SAD. Writers state numeric thresholds and alert routes as Unknown because no source states them. Writers source dashboard alarm states from the facilities module (FR-009) and device health rows from the telemetry store. Writers record the first threshold set in this section with its approval date when an owner sets one.
+
 ## 2. Incident procedure: deploy a release
 
 Status: Draft, Not exercised. Source basis: ADR-013 and ADR-014 as restated in the SAD deployment view, plus NFR-018 horizontal scaling. No workflow, container file, or cluster exists in the v2 evidence.

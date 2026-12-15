@@ -325,6 +325,34 @@ Writers copy each NFR identifier, category, requirement, target, and measurement
 
 Writers state environments as Assumptions where the sources stay silent. Writers assume a local developer environment for unit hooks and an integration environment with PostgreSQL, Redis, RabbitMQ, and TimescaleDB test instances or containers for integration hooks. Writers state the hardware test environment for kiosk, RFID, biometric, and locker controller hooks as Unknown. Writers state tool versions and the performance tool choice as Unknown. Writers state owners per [test-strategy.md](test-strategy.md) Section 5 and dates as Unknown because no source states a calendar for test execution.
 
+## 6. References
+
+Writers govern test documents under the ISO/IEC/IEEE 29119 series as recorded in [standards-register.md](../../../00-framework/standards-register.md). Writers trace requirements to [srs.md](../01-requirements/srs.md), design to [sad.md](../03-architecture/sad.md), and module hooks to the 15 files under [modules/](../modules/).
+
+## 7. Test items
+
+Writers test one item per module in Section 3 plus the non-functional rows in Section 4. Writers name each item by module file and FR range. Writers mark hardware items (lock controllers, RFID readers, biometric readers, kiosk touch) as items with an Unknown test environment.
+
+## 8. Features to test and features not to test
+
+Writers test: every TH-FR hook in Section 3, tenant isolation negative cases once an integration environment exists, and NFR rows in Section 4 by measurement method the row names. Writers do not test in this plan: hardware-in-loop locker behaviour (environment Unknown), load and soak volumes beyond the NFR-001 to NFR-003 thresholds (tool choice Unknown), and any compliance certification audit (external assessment, out of scope).
+
+## 9. Approach
+
+Writers apply the level strategy, test design approach, and entry, suspension, and exit rules in [test-strategy.md](test-strategy.md). Writers run unit hooks in a local developer environment and integration hooks against PostgreSQL, Redis, RabbitMQ, and TimescaleDB test instances where the hook needs them.
+
+## 10. Resources and schedule
+
+Writers assign owners per [test-strategy.md](test-strategy.md) Section 5. Writers state dates, effort, and hardware rig availability as Unknown because no source states a calendar. Writers record the first scheduled run per module in Section 3 when the delivery manager sets one.
+
+## 11. Risks and contingencies
+
+Writers trace test risks to [risk-register.md](../02-planning/risk-register.md): environment absence blocks integration hooks, hardware absence blocks device hooks, and the duplicate NFR-016 identifier (C-04) blocks unambiguous NFR reporting until an owner renumbers it. Contingency for each risk: state the blocked hooks as Not run with the reason, never as passed.
+
+## 12. Deliverables and traceability
+
+Writers deliver one results record per run under this folder: run date, environment, hook IDs executed, pass or fail per hook, defect links, and the five-part record (command, test, report, result, evidence path) the traceability note requires. Writers trace every result row to its FR identifier in [srs.md](../01-requirements/srs.md).
+
 ## Traceability and status note
 
 Writers trace each hook to its FR identifier in [../01-requirements/srs.md](../01-requirements/srs.md), to its module file under `docs/05-projects/locksys/modules/`, and to the module test strategy named inside the copied hook text. Writers trace each NFR row to the SRS Section 7 table. Writers mark the whole plan Proposed. Writers record the first executed run in this folder with the five-part record when a run exists.

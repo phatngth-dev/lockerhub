@@ -398,6 +398,10 @@ Writers restate the 39 source rows verbatim in ID, category, requirement, target
 
 The sources name these external interfaces: Stripe for payments, SendGrid for email, Twilio for SMS, webhooks, Zapier and ERP connectors, MetroClick, Gantner, and LocknCharge lockers, Zebra FX9600 RFID readers, and STM32F4 and EFR32 controllers over MQTT 5.0. Writers record no interface contracts in this specification. Module files and API contract documents carry contracts where evidence supports them.
 
+## 8A. Data summary
+
+Writers summarise data from [data-model.md](../03-architecture/data-model.md): 87 entity rows, 77 traced to SSSS entity and model code in dated snapshots and 10 planned platform entities. Writers mark SSSS-traced entities Implemented (dated, path in the data model) and planned entities Proposed. Writers state retention per entity in the data model where a source states a period. Writers state retention as Unknown for every entity without a sourced period, including evidence items where the evidence module records a 7-year versus indefinite conflict. Writers classify personal data categories in [security-plan.md](../03-architecture/security-plan.md) Section 6: account identity, contact details, payment references held by the payment provider, credential material, biometrics where FR-020-adjacent story 4.4 applies, and locker telemetry tied to a customer account.
+
 ## 9. Acceptance criteria
 
 Writers restate the acceptance items for each functional requirement in Section 6 under each module heading. Writers count 359 acceptance items across the 90 v2 FR files. The BMAD PRD claims 435 and 475 acceptance criteria in different places. Writers preserve that conflict under contradiction C-02 and treat the counted 359 items from the v2 files as the restated baseline.
