@@ -158,7 +158,7 @@
 | NPR-UI-001 | Draft UI screen annotations for the LockSys user guide | [NPR-UI-001](by-role.md#npr-ui-001--draft-ui-screen-annotations-for-the-locksys-user-guide) | `docs/05-projects/locksys/09-user/user-guide.md` |
 | NPR-UI-002 | Review the user guide screen annotations against its standard and template | [NPR-UI-002](by-role.md#npr-ui-002--review-the-user-guide-screen-annotations-against-its-standard-and-template) | `docs/05-projects/locksys/09-user/user-guide.md` |
 | NPR-UI-003 | Revise the user guide screen annotations from review findings | [NPR-UI-003](by-role.md#npr-ui-003--revise-the-user-guide-screen-annotations-from-review-findings) | `docs/05-projects/locksys/09-user/user-guide.md` |
-| NPR-UI-004 | Draft LockSys mockup frames through the OpenPencil export sequence | [NPR-UI-004](by-role.md#npr-ui-004--draft-locksys-mockup-frames-through-the-openpencil-export-sequence) | `docs/mockup/locksys-mockup.pdf` |
+| NPR-UI-004 | Draft LockSys mockup frames through the OpenPencil export sequence | [NPR-UI-004](by-role.md#npr-ui-004--draft-locksys-mockup-frames-through-the-openpencil-export-sequence) | `design/mockups/locksys-design-pack.pdf` |
 
 ## ux-research-plan
 

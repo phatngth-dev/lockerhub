@@ -4,7 +4,7 @@ This library gives every role a copy-ready phrase for the documents that role ow
 
 ## Phrase anatomy
 
-Every block in `by-role.md` starts with a level-3 heading in the form `NPR-<code>-<nnn>` followed by an em dash separator and a title. Keep the em dash separator in every heading. Each block then carries seven labeled parts in this order:
+Every block in `by-role.md` starts with a level-3 heading in the form `NPR-<code>-<nnn>` followed by a colon separator and a title. Keep the colon separator in every heading. Each block then carries seven labeled parts in this order:
 
 1. **Role and agent:** Name the role in words and by code, and name the agent type that runs the phrase. Use an `explore` subagent for recon and a `general` subagent for drafting, reviewing, and revising.
 2. **Context:** Name the project, the framework entry points to read first, and the source rules. State that the frozen source archive stays read-only and the legacy code archives supply code evidence for LockSys phrases. State lineage and date in words; the source freeze manifest holds full paths.
