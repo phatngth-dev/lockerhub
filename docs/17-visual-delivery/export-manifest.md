@@ -79,3 +79,23 @@ Phase 06 consolidates to one naming scheme at integration.
 ## 6. Rebuild
 
 Run the build command in Section 2, then verify each `.fig` with `get_page_tree`, read each PNG header for size, and view each PNG. Commit sources, PNGs, and PDFs together. Never hand-edit an exported PNG or PDF.
+
+## 7. Business-logic addendum (fork branch feat/mockup-business-logic, 2026-12-15)
+
+Pattern source: taphoa-pos-dev3 design package (one multi-page OpenPencil document, tall design-system board, state-named dense screens, mandatory per-frame annotations). LockSys adaptation lives in `docs/10-ux-and-design/mockups/business-logic-mockup-patterns.md`.
+
+Build command:
+
+```bash
+/tmp/opencode/pdfvenv/bin/python docs/10-ux-and-design/mockups/build_business_mockups.py
+```
+
+| Frame | Inventory link | PNG | PDF | Size | Inspection |
+|---|---|---|---|---|---|
+| BIZ-01 Design system board | UX-DESIGN | `docs/17-visual-delivery/business/biz-01-design-system-board.png` | `docs/17-visual-delivery/business/biz-01-design-system-board.pdf` | 1440 x 1500 | PASS after state-gallery enrichment |
+| BIZ-02 Assignment decision | SCR-OPS-004 family | `docs/17-visual-delivery/business/biz-02-assignment-decision.png` | `docs/17-visual-delivery/business/biz-02-assignment-decision.pdf` | 1440 x 900 | PASS after grid and audit enrichment |
+| BIZ-03 Rental pricing | SCR-REC rental family | `docs/17-visual-delivery/business/biz-03-rental-pricing.png` | `docs/17-visual-delivery/business/biz-03-rental-pricing.pdf` | 390 x 844 | PASS first build |
+| BIZ-04 Evidence custody chain | SCR-OFF evidence family | `docs/17-visual-delivery/business/biz-04-evidence-chain.png` | `docs/17-visual-delivery/business/biz-04-evidence-chain.pdf` | 1440 x 900 | PASS after verification-strip enrichment |
+| BIZ-05 Offline sync and replay | SCR-OPS-006 family | `docs/17-visual-delivery/business/biz-05-sync-replay.png` | `docs/17-visual-delivery/business/biz-05-sync-replay.pdf` | 1440 x 900 | PASS after timeline enrichment |
+
+Merged PDF: `docs/17-visual-delivery/business/business-logic-mockups.pdf` (5 pages). Sources: `docs/10-ux-and-design/mockups/source/biz-*.fig`. Annotations: `docs/10-ux-and-design/mockups/annotations.json` with gate `gen_annotations.py --check`. Verification: `get_page_tree` returned one root FRAME at exact size per file, PNG headers confirm sizes, and the coordinator viewed all five rendered PNGs. Round-1 desktop frames left half the canvas empty; enrichment sections fixed density before sign-off. Sample values (rates, hashes, clock times, command IDs) carry Assumption labels on canvas or in annotations.

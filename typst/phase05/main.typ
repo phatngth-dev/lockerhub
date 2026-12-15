@@ -26,7 +26,7 @@
 = LockSys Phase 05 - UX, Design System, and Mockups
 
 #block(above: 4pt, below: 8pt)[
-  #text(size: 10.5pt)[Prompt-pack Phase 05 deliverables compiled as one Typst book. Writers defined surfaces, information architecture, permissions, the design system, 57 screens, and five journey maps, then built four OpenPencil frames with inspected exports. You find export evidence and inspection verdicts in chapter 14.]
+  #text(size: 10.5pt)[Prompt-pack Phase 05 deliverables compiled as one Typst book. Writers defined surfaces, information architecture, permissions, the design system, 57 screens, and five journey maps, then built four OpenPencil frames with inspected exports. You find export evidence and inspection verdicts in chapter 14 and the business-logic patterns in chapter 15.]
 ]
 
 #table(
@@ -40,7 +40,7 @@
   [Prompt pack], [Version 1.0.0, resolved at LockSys-OpenCode-Prompt-Pack-v1.0.0/docs/ai/locksys/],
   [Prior handoff], [HANDOFF-PHASE-04, Accepted],
   [Canonical decision log], [docs/05-projects/locksys/00-governance/decision-log.md],
-  [Handoff], [HANDOFF-PHASE-05, Accepted, chapter 15],
+  [Handoff], [HANDOFF-PHASE-05, Accepted, chapter 16],
   [Build], [`typst compile typst/phase01/main.typ typst/phase01/Phase05-UX-Design-Mockups.pdf`],
 )
 
@@ -76,4 +76,6 @@
 #pagebreak()
 #include "chapters/c14-export-manifest.typ"
 #pagebreak()
-#include "chapters/c15-PHASE-05-handoff.typ"
+#include "chapters/c15-business-logic-mockup-patterns.typ"
+#pagebreak()
+#include "chapters/c16-PHASE-05-handoff.typ"

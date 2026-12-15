@@ -30,7 +30,8 @@ CHAPTERS = [
     ("c12", "docs/10-ux-and-design/prototypes/README-boards.md"),
     ("c13", "docs/10-ux-and-design/accessibility-review.md"),
     ("c14", "docs/17-visual-delivery/export-manifest.md"),
-    ("c15", "_handoffs/PHASE-05-handoff.md"),
+    ("c15", "docs/10-ux-and-design/mockups/business-logic-mockup-patterns.md"),
+    ("c16", "_handoffs/PHASE-05-handoff.md"),
 ]
 
 SPECIALS = "\\#$@<>*_`~^"
