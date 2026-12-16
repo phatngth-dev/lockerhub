@@ -22,7 +22,7 @@ BOOKS = [
     "typst/phase02/Phase02-Product-Business-Analysis.pdf",
     "typst/phase03/Phase03-Domain-Modeling.pdf",
     "typst/phase04/Phase04-Requirements-Traceability.pdf",
-    "typst/design/LockSys-Design-Pack.pdf",
+    "typst/phase05/LockSys-Design-Pack.pdf",
     "typst/phase06/Phase06-Architecture-ADRs.pdf",
     "typst/phase07/Phase07-Application-Engineering.pdf",
     "typst/phase08/Phase08-Data-Multitenancy.pdf",

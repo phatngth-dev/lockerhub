@@ -7,7 +7,7 @@
       "requirements": [
         "DEC-P00-01 pending"
       ],
-      "business": "Index and scope of the rebuilt pack: 12 boards, M3 web and phone, Fluent kiosk, Phase 03 traces on every board.",
+      "business": "Index and scope of the rebuilt pack: 36 frames, Material 3 adaptive office web, Material 3 large-screen kiosk, Material 3 phone operator and recipient, Phase 03 traces on every board.",
       "ui": "Read the cover first. Counts must match the exported set."
     },
     "01-design-system": {
@@ -17,7 +17,7 @@
         "DS-SYSTEM",
         "BR-19 wording ladder"
       ],
-      "business": "M3 for web and phone, Fluent 2 for kiosk, one shared seed token layer. State gallery and annotation legend fix the visual vocabulary.",
+      "business": "Material 3 across every interactive surface, one shared seed token layer, state gallery, and annotation legend fix the visual vocabulary.",
       "ui": "Tall board 1440x1500. Colour swatches carry hex labels. Chips teach the annotation vocabulary."
     },
     "02-web-dashboard": {
@@ -75,18 +75,6 @@
       ],
       "business": "Expired credential opens no door. Support re-issues after identity check. Pickup completes on door-closed plus empty evidence.",
       "ui": "M3 expired banner, three-step support path, completion rule card."
-    },
-    "07-kiosk-fluent-flow": {
-      "module": "MOD-04 Access + MOD-02 device leg (kiosk)",
-      "frame": "07 Kiosk self-service flow",
-      "requirements": [
-        "SM-DOOR",
-        "SM-CRED",
-        "EX-03",
-        "BR-15"
-      ],
-      "business": "Four-step linear flow: welcome, authenticate, named locker, door observed. Timeout keeps custody unconfirmed and preserves compartment context.",
-      "ui": "Fluent 2: dark welcome panel, large type, one action per step, square corners, persistent help."
     },
     "08-rental-pricing": {
       "module": "MOD-09 Rentals + MOD-15 Pricing + MOD-10 Billing",
@@ -251,7 +239,7 @@
         "SM-CRED locked"
       ],
       "business": "Lockout follows BR-15 and SEC-007: 5 failed presentations lock the credential for 30 minutes; 10 failures revoke it. Lockout window counting rules stay tenant policy. Session data wipes on lockout and idle expiry.",
-      "ui": "Fluent 2 big touch keypad, masked PIN dots, high-contrast warning panel."
+      "ui": "Material 3 large-screen: 48dp tonal keypad, masked PIN dots, primary-container status card, warning container, pill action."
     },
     "23-state-gallery-web": {
       "module": "Design system states (office web)",
@@ -262,6 +250,173 @@
       ],
       "business": "Six specimens every web screen ships: loading, empty, error, offline, denied, session expired. Phone surfaces reuse the same six states.",
       "ui": "M3 adaptive specimen grid, two rows of three panels."
+    },
+    "07-kiosk-self-service": {
+      "module": "MOD-04 Access + MOD-02 device leg (kiosk)",
+      "frame": "07 Kiosk self-service flow",
+      "requirements": [
+        "SM-DOOR",
+        "SM-CRED",
+        "EX-03",
+        "BR-15"
+      ],
+      "business": "Four-step linear flow: welcome, authenticate, named locker, door observed. Timeout keeps custody unconfirmed and preserves compartment context.",
+      "ui": "Material 3 large-screen: tonal pane cards at 24dp radius, pill filled and tonal actions, text chips, persistent help, 48dp minimum targets."
+    },
+    "24-office-signin-mfa": {
+      "module": "MOD-13 Identity and Users (office web)",
+      "frame": "24 Office sign-in and MFA",
+      "requirements": [
+        "FR-073",
+        "FR-074",
+        "FR-077",
+        "SEC-002"
+      ],
+      "business": "Sign-in, MFA challenge and enrolment, SSO entry, and expired session return with zero queued mutation submission.",
+      "ui": "Material 3 adaptive centred form cards, filled Sign in action, tonal SSO action, error container for expiry."
+    },
+    "25-kiosk-attract-access": {
+      "module": "MOD-01 Tenants presentation + MOD-02 bank + MOD-04 attendants access (kiosk)",
+      "frame": "25 Kiosk attract and accessibility",
+      "requirements": [
+        "SCR-KIOSK-001",
+        "A11Y-006",
+        "A11Y-008"
+      ],
+      "business": "Attract screen with service choices, tenant brand, language, high contrast toggle, and audio activation entry.",
+      "ui": "Material 3 large-screen service cards at 24dp radius, accessibility panel, 48dp minimum targets."
+    },
+    "26-kiosk-credential-methods": {
+      "module": "MOD-04 Access and Credentials (kiosk)",
+      "frame": "26 Kiosk credential methods",
+      "requirements": [
+        "FR-018",
+        "FR-019",
+        "FR-020",
+        "FR-021",
+        "FR-023",
+        "FR-024"
+      ],
+      "business": "QR, RFID, guest, and biometric presentation panes with denied, expired, and revoked branches and zero credential echo.",
+      "ui": "Material 3 large-screen method panes, scanner and tap target language, error container for invalid credentials."
+    },
+    "27-kiosk-parcel-flows": {
+      "module": "MOD-05 Parcels (kiosk)",
+      "frame": "27 Kiosk parcel flows",
+      "requirements": [
+        "FR-025",
+        "FR-026",
+        "FR-027",
+        "FR-028",
+        "FR-029",
+        "PHY-RULE-1"
+      ],
+      "business": "Deposit and pickup ladders with assignment, door evidence, completion wording, overdue banner, and return denial.",
+      "ui": "Material 3 large-screen step rows, named compartment panes, warning container for overdue and return states."
+    },
+    "28-kiosk-asset-flows": {
+      "module": "MOD-06 IT Assets (kiosk)",
+      "frame": "28 Kiosk asset flows",
+      "requirements": [
+        "FR-032",
+        "FR-033",
+        "FR-034",
+        "SCR-KIOSK-007",
+        "SCR-KIOSK-008"
+      ],
+      "business": "Badge and PIN checkout with charging assignment and check-in with condition validation.",
+      "ui": "Material 3 large-screen offer and condition panes, step rows, warning container for wait states."
+    },
+    "29-kiosk-evidence-keys": {
+      "module": "MOD-07 Evidence + MOD-08 Keys provisional (kiosk)",
+      "frame": "29 Kiosk evidence and keys",
+      "requirements": [
+        "FR-037",
+        "FR-038",
+        "FR-039",
+        "FR-043",
+        "FR-045",
+        "SCR-KIOSK-009"
+      ],
+      "business": "Evidence clearance, named vault compartment, and provisional key checkout and return panes with denial branches.",
+      "ui": "Material 3 large-screen restricted panes, step rows, error container for clearance and schedule denial."
+    },
+    "30-kiosk-attendant-recovery": {
+      "module": "MOD-11 Maintenance + MOD-13 staff auth (kiosk)",
+      "frame": "30 Kiosk attendant and recovery",
+      "requirements": [
+        "SCR-KIOSK-011",
+        "SEC-009",
+        "SAF-003",
+        "PRI-008"
+      ],
+      "business": "Attendant sign in and panel, override reason, fault banner, timeout, privacy clear, and offline denial with evidence based recovery.",
+      "ui": "Material 3 large-screen attendant panes, warning and error containers, persistent recovery wording."
+    },
+    "31-office-parcels-assets-keys": {
+      "module": "MOD-05 Parcels + MOD-06 IT Assets + MOD-08 Keys (office web)",
+      "frame": "31 Office parcels, assets, and keys",
+      "requirements": [
+        "FR-025",
+        "FR-031",
+        "FR-043",
+        "SCR-OFF-013",
+        "SCR-OFF-014"
+      ],
+      "business": "Parcel oversight, asset register and charging, and key register, checkout, schedule, and location variants.",
+      "ui": "Material 3 adaptive panels in office shell with state chips and trace rules."
+    },
+    "32-office-tenant-config": {
+      "module": "MOD-01 Tenants (office web)",
+      "frame": "32 Office tenant configuration",
+      "requirements": [
+        "FR-002",
+        "FR-003",
+        "FR-004",
+        "FR-005",
+        "FR-006",
+        "SCR-OFF-004"
+      ],
+      "business": "Branding preview, feature flags, SLA parameters, export job, suspension, and deletion confirmation pages.",
+      "ui": "Material 3 adaptive settings panels with per section save and danger actions."
+    },
+    "33-office-notifications-pricing": {
+      "module": "MOD-12 Notifications + MOD-15 Pricing (office web)",
+      "frame": "33 Office notifications and pricing",
+      "requirements": [
+        "FR-067",
+        "FR-072",
+        "FR-085",
+        "FR-087",
+        "SCR-OFF-029"
+      ],
+      "business": "Template and delivery administration plus plan, model, discount, and comparison pages.",
+      "ui": "Material 3 adaptive settings panels with channel and pricing rule chips."
+    },
+    "34-office-rental-revenue": {
+      "module": "MOD-09 Rentals + MOD-10 Billing (office web)",
+      "frame": "34 Office rental and revenue",
+      "requirements": [
+        "FR-049",
+        "FR-055",
+        "FR-058",
+        "FR-060",
+        "SCR-OFF-020"
+      ],
+      "business": "Subscription lifecycle, usage, plan change, renewal, invoices, charges, credits, and revenue reporting pages.",
+      "ui": "Material 3 adaptive billing panels with state chips and finance actions."
+    },
+    "35-office-reports-admin": {
+      "module": "Later office reports and admin (office web)",
+      "frame": "35 Office reports and administration",
+      "requirements": [
+        "FR-060",
+        "FR-090",
+        "PRI-002",
+        "A11Y-010"
+      ],
+      "business": "Revenue and usage reports, localization administration, tenant offboarding checklist, and audit export pages.",
+      "ui": "Material 3 adaptive report panels with export actions and administration warnings."
     }
   }
 }

@@ -6,7 +6,7 @@ Owner roles: Mobile Architect (staff line of business) owns the app structure, t
 
 Status: Proposed. Writers mark the offline queue in Section 4 a Proposal. Writers mark mobile generated colour values Assumptions until a theme file states the values.
 
-Writers ground the actor rows and the parcel journey in `01-discovery-ba-domain.md` Sections 2, 3, and 5.2 in this folder. Writers ground the Material Design 3 rules in `02-design-systems.md` Sections 3 to 5 in this folder. Writers trace frame A4 to row M8 in `design/docs/screen-inventory.md`. Writers verified external scan and offline facts through a Firecrawl search on 2026-12-15 and cite the thin retrieved evidence in Section 4.
+Writers ground the actor rows and the parcel journey in `01-discovery-ba-domain.md` Sections 2, 3, and 5.2 in this folder. Writers ground the Material Design 3 rules in `02-design-systems.md` Sections 2 to 7 in this folder. Screen-by-screen Material 3 rules for this surface live in [design/docs/m3/operator.md](../../../../design/docs/m3/operator.md). Writers trace frame A4 to row M8 in `design/docs/screen-inventory.md`. Writers verified external scan and offline facts through a Firecrawl search on 2026-12-15 and cite the thin retrieved evidence in Section 4.
 
 ## 1. Purpose and scope
 

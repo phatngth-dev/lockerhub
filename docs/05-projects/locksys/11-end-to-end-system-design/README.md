@@ -8,7 +8,7 @@ Owner role: Technical Writer (index keeper). Date: 2026-12-15.
 
 The owner directed this set on 2026-12-15. Writers design the full end-to-end system across six surfaces and one device layer: the web office, the customer app, the courier app, the kiosk, the CLI, the platform API, and the device layer behind the API. Writers treat the six surfaces plus the device layer as one system and trace every lifecycle across surfaces in [01-discovery-ba-domain.md](01-discovery-ba-domain.md).
 
-Writers assign one design system to each surface in [02-design-systems.md](02-design-systems.md): Fluent 2 for the web office and Material Design 3 for the mobile apps and the kiosk. Writers supersede the styling of the generic M1 to M12 frames for new work with this assignment and with the new surface frames. Writers keep the M frames as the earlier iteration and as the layout and content record. Writers restyle the M frames per Section 6 of [02-design-systems.md](02-design-systems.md), keep every M frame ID, and draw no M frame into a new surface frame.
+Writers assign Material Design 3 to every interactive surface in [02-design-systems.md](02-design-systems.md): adaptive on the office web and API docs, large-screen on the kiosk, and phone on the mobile apps. Screen-by-screen rules live in the [Material 3 details](../../../../design/docs/m3/README.md). Writers supersede the styling of the generic M1 to M12 frames for new work with this assignment and with the new surface frames. Writers keep the M frames as the earlier iteration and as the layout and content record. Writers restyle the M frames per Section 6 of [02-design-systems.md](02-design-systems.md), keep every M frame ID, and draw no M frame into a new surface frame.
 
 Writers hold every document in this folder at Proposed status. Writers claim no built interface, no accessibility compliance, and no sponsor approval from this set. Approval record: none. Approver: Unknown.
 
@@ -19,8 +19,8 @@ Writers use the frame prefixes that the surface documents assign. W names web of
 | Doc file | Authoring roles | Governing standards | Surfaces covered | Mockup frames |
 |---|---|---|---|---|
 | [01-discovery-ba-domain.md](01-discovery-ba-domain.md) | Business Analyst and Locker Domain Expert | ISO/IEC/IEEE 29148:2018; ISO/IEC/IEEE 15288; ISO/IEC/IEEE 12207 | All surfaces (stakeholder register, surface inventory, capabilities, journeys, domain rules) | None. Writers assign no new frame and feed documents 03 to 08. |
-| [02-design-systems.md](02-design-systems.md) | UX Consultant, Microsoft Fluent 2, and UX Consultant, Material Design 3 (UI Designer owns token files and open decisions) | ISO 9241-210:2019; WCAG 2.2; ISO/IEC 26514:2022 for derived guides | All surfaces (one system assignment per surface) | None new. Writers reskin M1 to M12 and assign systems to new surface frames at creation. |
-| [03-web-office-design.md](03-web-office-design.md) | Web Architect and UX Consultant, Microsoft Fluent 2 | ISO 9241-210:2019; WCAG 2.2; ISO/IEC 26514:2022 | Web office | W1 Dashboard and W2 Locker map and rental operations (new, at 1440 by 900px). Writers map M1, M2, M10, M11, and M12 content into Fluent components. |
+| [02-design-systems.md](02-design-systems.md) | UX Consultant, Material Design 3 (UI Designer owns token files and open decisions) | ISO 9241-210:2019; WCAG 2.2; ISO/IEC 26514:2022 for derived guides | All surfaces (Material 3 adaptive, large-screen, and phone; CLI terminal conventions) | None new. Writers reskin M1 to M12 in Material 3 and assign systems to new surface frames at creation. |
+| [03-web-office-design.md](03-web-office-design.md) | Web Architect and UX Consultant, Material Design 3 | ISO 9241-210:2019; WCAG 2.2; ISO/IEC 26514:2022 | Web office | W1 Dashboard and W2 Locker map and rental operations (new, at 1440 by 900px). Writers map M1, M2, M10, M11, and M12 content into Material 3 components. |
 | [04-mobile-customer-app-design.md](04-mobile-customer-app-design.md) | Mobile Architect and UX Consultant, Material Design 3 | ISO 9241-210:2019; WCAG 2.2; ISO/IEC 26514:2022 | Mobile customer app | A1 Home, A2 Rental flow, and A3 Credential wallet (new, at 390 by 844px). Writers inherit M3, M5, M6, M7, and M9 patterns. |
 | [05-mobile-courier-app-design.md](05-mobile-courier-app-design.md) | Mobile Architect (staff line of business) and UX Consultant, Material Design 3, with the Domain Expert (parcels) | ISO 9241-210:2019; WCAG 2.2 | Mobile courier app | A4 Deposit flow, states A4-1 to A4-5 (new, at 430 by 900px, from M8). |
 | [06-kiosk-design.md](06-kiosk-design.md) | Kiosk UX Designer and Embedded/IoT Engineer | WCAG 2.2; ADA Standards section 811 (section 225.2.1 locker provision); ISO 9241-210:2019 | Kiosk | No new K frame. Writers annotate session, accessibility, offline, and fault variants on M4, M6, M7, and M9 and redraw the M8 pattern at kiosk geometry. |
@@ -51,13 +51,11 @@ Writers record the tools and sources that documents 01 to 08 cite, with retrieva
 
 | Tool | Library or source | Date | Used in |
 |---|---|---|---|
-| Context7 | `/websites/m3_material_io` | 2026-12-15 | Documents 02, 04, 05, and 06 (Material Design 3 tokens, roles, type scale, and components). |
-| Context7 | `/microsoft/fluentui` | 2026-12-15 | Documents 02 and 03 (Fluent 2 tokens, type ramp, and components). |
+| Context7 | `/websites/m3_material_io` | 2026-12-15 | Documents 02, 03, 04, 05, 06, and API docs (Material Design 3 tokens, roles, type scale, shape, elevation, navigation rail, and components). |
 | Context7 | `/websites/deepwiki_dotnet_command-line-api` | 2026-12-15 | Document 07 (System.CommandLine RootCommand, model binding, and completions). |
 | Context7 | `/microsoft/openapi.net` | 2026-12-15 | Document 08 (OpenAPI 3.1 document generation). |
 | Context7 | `/dotnet/mqttnet` | 2026-12-15 | Document 08 (MQTT client certificates, QoS, and retain flags). |
-| Firecrawl | m3.material.io | 2026-12-15 | Documents 02, 04, and 05 (design tokens, colour roles, typography, components, and touch targets). |
-| Firecrawl | fluent2.microsoft.design | 2026-12-15 | Documents 02 and 03 (design tokens, colour tokens, typography, get-started page, and list usage). |
+| Firecrawl | m3.material.io | 2026-12-15 | Documents 02 to 06 and API docs (design tokens, colour roles, typography, breakpoints, navigation rail, components, and touch targets). |
 | Firecrawl | access-board.gov ADA | 2026-12-15 | Documents 01 and 06 (ADA Standards section 225.2.1 locker provision and section 811 storage requirements). |
 | Firecrawl | access-board.gov SSTM, vispero.com, pmc.ncbi.nlm.nih.gov (search snippets) | 2026-12-15 | Document 06 (kiosk accessibility retrieval; writers cite snippet content only). |
 | OpenPencil CLI and MCP toolset | openpencil CLI v0.18.0 (`import`, `eval`, `render`, `export`, `get_page_tree`) | 2026-12-15 for M1 to M12; following phase for W, A, and C frames | [docs/mockup/README.md](../../../../design/README.md) records the M1 to M12 export method. The mockup phase renders W1, W2, A1 to A4, and C1 from the frame plans in documents 03 to 05 and 07, and annotates M4, M6, M7, and M9 variants per document 06. |

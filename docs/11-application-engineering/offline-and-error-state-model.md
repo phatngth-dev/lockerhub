@@ -167,7 +167,7 @@ The kiosk variant applies the fail-closed Proposed default: zero cached credenti
 | Denial events | Each offline denial queues as a denial event under Section 3 with zero credential value. The platform counts failures on reconnect under FR-022 thresholds. |
 | Privacy clear | At completion, at timeout, and at return to the attract screen, the surface wipes PIN digits, receipt destinations, rental summary, credential presentation state, and the spoken prompt queue (SEC-003, PRI-008). The surface queues zero personal data past the clear. |
 | Evidence exclusion | Writers carry the Proposed fail-closed offline rule for evidence compartments from DOM-EVENTS Section 5.3: zero offline allowances build for evidence compartments, and each evidence access runs online custody and clearance checks. Writers mark the rule Proposed pending the Security Engineer ruling. |
-| Accessibility floor | Targets measure at least 44 by 44px in the high-contrast theme. The tactile keypad mirrors each PIN action. Audio prompts mirror screen text, speak zero PIN digits, and stop at the privacy clear (A11Y-006, A11Y-008). |
+| Accessibility floor | Targets measure at least 48 by 48dp in the high-contrast theme. The tactile keypad mirrors each PIN action. Audio prompts mirror screen text, speak zero PIN digits, and stop at the privacy clear (A11Y-006, A11Y-008). |
 
 ## 8. Reconnect storm duties
 

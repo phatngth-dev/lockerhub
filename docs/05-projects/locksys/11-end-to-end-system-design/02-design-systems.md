@@ -1,158 +1,140 @@
-# LockSys Design Systems: Fluent 2 and Material Design 3
+# LockSys Design System: Material Design 3
 
-Status: Proposed. The Fluent 2 consultant and the Material Design 3 consultant write this document jointly. Writers assign one design system to each LockSys surface, map the current LockSys tokens into each system, and mark every generated colour value as an Assumption until a theme file states the value. Writers claim no accessibility compliance and no built interface from this document.
+Status: Proposed. The UX Consultant for Material Design 3 and the UI Designer write this document jointly. Writers assign one design system to every LockSys interactive surface, map the current LockSys tokens into Material 3 roles, document screen-by-screen treatment in the design pack, and mark every generated colour value as an Assumption until a theme file states the value. Writers claim no accessibility compliance and no built interface from this document.
+
+This document supersedes the earlier mixed-dialect assignment. Material 3 now covers office web, kiosk, operator, recipient, and API documentation surfaces. CLI keeps terminal conventions. The ruling is recorded in the LockSys decision log.
 
 Governing standards:
 
 - ISO 9241-210:2019 governs the human-centred design process for this document. The standards register states the scope as human-centred design covering UX research and usability evaluation steps (`docs/00-framework/standards-register.md`, ISO publisher page retrieved 2026-12-15).
-- WCAG 2.2 governs accessibility checks for every user interface in this document. The standards register states the same scope for WCAG 2.2 (W3C publisher page retrieved 2026-12-15). Writers target WCAG 2.2 AA checks and claim no compliance.
+- WCAG 2.2 governs accessibility checks for every user interface in this document. The standards register states the same scope for WCAG 2.2 (W3C publisher page retrieved 2026-12-15). Writers target WCAG 2.2 AA checks and claim no compliance. Contradiction C-71 keeps the governing WCAG edition contested.
 - ISO/IEC 26514:2022 governs user guide and admin guide documents that teams later derive from the rules in this document. The standards register states that scope (ISO publisher page retrieved 2026-12-15).
 
 Owner roles:
 
-- UX Consultant, Microsoft Fluent 2: owns Section 2 and the Fluent 2 side of Sections 4 and 5.
-- UX Consultant, Material Design 3: owns Section 3 and the Material Design 3 side of Sections 4 and 5.
-- UI Designer (`docs/01-roles/ui-designer.md`): owns the token files, the frame updates in Section 6, and the open decisions in Section 7.
+- UX Consultant, Material Design 3: owns Sections 1 to 5 and the surface component mappings in Section 6.
+- UI Designer (`docs/01-roles/ui-designer.md`): owns token files, the screen detail files under `design/docs/m3/`, and the open decisions in Section 9.
+- Frontend, Mobile, and Embedded engineers: consume M3 system roles and component tokens in their surface specifications.
 
 ## 1. Purpose and system selection
 
-Writers select one primary design system per surface so that each surface team consumes one token vocabulary, one component set, and one focus and target rule set. Writers keep the current LockSys palette, type sizes, and spacing scale from [design tokens](../../../../design/mockups/design-tokens.json) as the shared brand input. Each system then generates its own theme from that input by its own method (Section 4).
+Writers select one design system across interactive surfaces so every team consumes one token vocabulary, one component set, one focus rule, and one target rule. Writers keep the current LockSys palette, type sizes, and spacing scale from [design tokens](../../../../design/mockups/design-tokens.json) as the shared brand input and map it to Material 3 system roles.
 
-| Surface | Design system | Rationale |
+| Surface | Material 3 treatment | Rationale |
 |---|---|---|
-| Web office | Microsoft Fluent 2 | Writers run tenant admin, site management, billing, maintenance, and evidence work as desktop-class productivity tasks with dense data grids, tables, filters, and dialogs. Fluent 2 supplies the token layers, type ramp, and component set for that work (Section 2). |
-| Mobile customer app | Material Design 3 | Writers build Android-first customer flows for rental confirmation, credential display, QR presentation, and pickup. Material Design 3 supplies expressive components, dynamic colour from a seed, and tonal surface hierarchy (Section 3). |
-| Mobile courier and staff app | Material Design 3 | Writers reuse the customer app system for courier deposit and staff patterns so that couriers and customers share cards, chips, and status treatments. Teams keep one M3 theme for both apps. |
-| Kiosk | Material Design 3, large-screen adaptation | Writers keep the 44px minimum touch targets already stated for frames M4 and M6 in [screens-reference.md](../../../../design/docs/screen-inventory.md) and raise every target to at least that size. Writers adapt M3 layout and surface containers to the large touch screen and keep PIN and credential entry patterns from M6 and M7. |
-| CLI | Terminal conventions, no GUI design system | Writers apply CLI conventions instead of a GUI system: teams print a help text for every command, return documented exit codes for every outcome, and emit a machine-readable output mode for scripts. Writers keep 12-factor CLI app guidance as the reference frame for those three rules and mark implementation detail as a surface-phase decision. |
-| Device and embedded UI | None | Writers assign no design system to controller firmware. Where a controller presents a display, writers apply the kiosk rules in Section 5 to that display. |
+| Web office | Material 3 adaptive: expanded or collapsed navigation rail on Medium through Extra-large windows, navigation bar on Compact, top app bar, data tables, cards, filter chips, dialogs, side sheets | Dense administration, tenant switching, tables, and dialogs match adaptive panes and Material 3 components. |
+| Mobile customer app | Material 3 phone: top app bar, navigation bar with five destinations or fewer, stacked cards, segmented buttons, filter chips, bottom sheets, banners, FAB only for one primary action | Touch-first rental, pickup, credential wallet, and notice tasks match Material 3 phone patterns. |
+| Mobile courier and staff app | Material 3 phone with stacked task cards, stepper rows, filled primary action in the lower reach area, tonal recovery actions, state chips | Couriers and staff share the customer app theme and card, chip, and button vocabulary. |
+| Kiosk | Material 3 large-screen: large panes, 24 to 28dp cards, pill filled and tonal buttons, text chips, 48dp minimum targets, high-contrast role pairing, no navigation rail | Walk-up tasks are linear and need large targets, clear pane hierarchy, and persistent help. |
+| API documentation surface | Material 3 adaptive web: navigation rail, top app bar, code cards, callouts, tables | Integrators see the same hierarchy, focus, and status language as office users. |
+| CLI | Terminal conventions, no GUI component | Help text, status words, exit codes, and machine-readable output serve scripted use. |
+| Device and embedded UI | No design system for controller firmware; where a controller shows a display, apply kiosk large-screen rules | Firmware has no human interface unless a device profile states one. |
 
-Writers record two tensions that surface phases must resolve. First, frames M5 draws a mobile pattern while contradiction C-07 keeps native mobile scope contested, as screens-reference.md already records. Second, the web rental frame M3 serves customers on a web surface, while this table assigns the desktop-class Fluent 2 system to web work. Section 6 keeps M3 on the Fluent 2 web ramp and Section 7 carries the customer web treatment as an open decision.
+Writers record two tensions that surface phases keep visible. First, frame M5 draws a mobile pattern while contradiction C-07 keeps native mobile scope contested in [screen inventory](../../../../design/docs/screen-inventory.md). Second, sponsor approval of the channel set stays pending under DEC-P00-01; writers design responsive web and PWA forms and label native forms Proposed.
 
-## 2. Fluent 2 for the web office
+## 2. Verified Material 3 context
 
-The Fluent 2 consultant owns this section.
+Writers verified the external Material 3 facts in this document on 2026-12-15 with Context7 and Firecrawl. Writers cite no unverified Material 3 claim.
 
-### 2.1 Token method
+### 2.1 Context7 retrieval
 
-Writers retrieved the Fluent 2 design tokens page on 2026-12-15 (https://fluent2.microsoft.design/design-tokens). The page states that Fluent uses two token layers. Global tokens store raw values, such as hex codes for colour, and also store typography, border radius, stroke width, and animation information. Alias tokens form the second layer and add semantic meaning to the stored values. The page also states that the token set supports operating system theming for light, dark, high-contrast, and branded elements and that the Fluent tokens support sufficient colour contrast across the system.
+Context7 library `/websites/m3_material_io` returned these facts for the queries on tokens, colour roles, typography, shape, and navigation rail:
 
-Writers map LockSys styles to alias tokens and never hardcode a raw hex value in a web office component. Writers consume these alias groups, which the Fluent 2 colour tokens page lists (https://fluent2.microsoft.design/color-tokens, retrieved through Firecrawl search on 2026-12-15):
+- Material 3 has three token classes: reference tokens (`md.ref...`) hold raw values, system tokens (`md.sys...`) carry theme decisions and roles, and component tokens (`md.comp...`) bind component properties to system roles. Components consume system and component tokens, never raw hex values.
+- The type system has one scale with 15 baseline styles and 15 emphasized styles from Display Large to Label Small across display, headline, title, body, and label roles.
+- Shape token defaults use corner radii 4dp extra-small, 8dp small, 12dp medium, 16dp large, and 28dp extra-large.
+- Tonal surface roles (`surface-container-lowest` through `surface-container-highest`) replaced elevation-based surface overlays; components update to these roles.
+- Navigation rails serve medium, expanded, large, and extra-large windows and hold 3 to 7 destinations plus an optional FAB.
 
-- Neutral background and foreground groups, including `colorNeutralBackground1` and `colorNeutralForeground1` with hover, pressed, and selected variants.
-- Brand background and foreground groups, including `colorBrandBackground` with hover, pressed, and selected variants, `colorBrandBackgroundStatic`, and `colorBrandForeground1`.
-- Neutral stroke tokens for borders and dividers.
-- Overlay and palette groups for dialogs and status colour, including `colorBackgroundOverlay` and the red palette background group.
+### 2.2 Firecrawl retrieval
 
-Writers treat every alias value in a LockSys theme as per generated theme until the Fluent theme file states the value (Section 4).
+Firecrawl scrapes of `https://m3.material.io/foundations/layout/breakpoints`, `https://m3.material.io/styles/color/roles`, and `https://m3.material.io/components/navigation-rail/overview` on 2026-12-15 returned:
 
-### 2.2 Type scale method
+- Breakpoint widths: Compact under 600dp, Medium 600 to 839dp, Expanded 840 to 1199dp, Large 1200 to 1599dp, Extra-large 1600dp and above.
+- Pane guidance: single pane on Compact and Medium; one or two panes on Expanded and Large; one to three panes on Extra-large.
+- Navigation selection: navigation bar on Compact; collapsed, modal expanded, or standard expanded navigation rail on larger widths; never show a navigation bar and rail together.
+- Colour roles: 26 standard roles in six groups: primary, secondary, tertiary, error, surface, and outline. Roles pair with their `on` partner, containers are fills rather than text colours, and error roles stay static under dynamic colour.
+- Navigation rail use on medium through extra-large windows with 3 to 7 destinations and an optional FAB.
 
-Writers retrieved the Fluent typography page on 2026-12-15 (https://fluent2.microsoft.design/typography). The page states that the Fluent type ramp for web uses Segoe UI as the default typeface and that the Windows ramp uses Segoe UI Variable. The page lists the web ramp with named roles and size and line-height pairs, for example Caption 1 at 12px and 16px, Body 1 at 14px and 20px, Subtitle 1 at 20px and 26px, Title 1 at 32px and 40px, and Display at 68px and 92px.
+## 3. Token method and colour roles
 
-Writers assign the web office to the Fluent web ramp and name Segoe UI Variable only for Windows-hosted surfaces. Writers record that split as a decision the Fluent consultant must confirm in OD-04 (Section 7), because the retrieved page assigns the Variable face to the Windows ramp and the Segoe UI face to the web ramp. Writers map current LockSys heading and body sizes to ramp roles by size first: Heading 1 at 32px and 40px maps to Title 1, Heading 3 at 20px and 28px maps near Subtitle 1, and Body at 14px and 20px maps to Body 1. Section 6 lists the resulting deltas.
+Writers build each theme at the system layer. Writers name colour roles as system tokens and let component tokens consume them. Writers never hardcode a hex value in a component. The mapping below replaces the earlier mixed-system mapping.
 
-### 2.3 Component set for the web office
+| LockSys source token | Source value | Material 3 role | Status rule |
+|---|---|---|---|
+| Primary | #1E40AF | `md.sys.color.primary` | Seed stated. Generated scheme values are Assumption. |
+| On primary | #FFFFFF | `md.sys.color.on-primary` | Source pair states 8.6:1. Generated values are Assumption. |
+| Primary Light | #3B82F6 | `md.sys.color.primary` state layer and focus indicator | Focus pair states 5.0:1 against white. Generated values are Assumption. |
+| Primary Dark | #1E3A8A | `on-primary-container` or pressed state | Source value; generated role value is Assumption. |
+| Accent | #7C3AED | `md.sys.color.tertiary`, `tertiary-container`, and paired `on` roles | Generated values are Assumption. |
+| Neutral 50 | #F9FAFB | `md.sys.color.surface` | Generated values are Assumption. |
+| Neutral 100 | #F3F4F6 | `md.sys.color.surface-container-low` | Generated values are Assumption. |
+| White | #FFFFFF | `surface-container-lowest` or card surface | Generated values are Assumption. |
+| Neutral 200 | #E5E7EB | `md.sys.color.outline-variant` for dividers and `outline` for boundaries | Input border pair measures 1.5:1 in source against a 3:1 requirement; OD-07 stays open. |
+| Neutral 500 | #6B7280 | `md.sys.color.on-surface-variant` | Source value; generated role value is Assumption. |
+| Neutral 700 | #374151 | `md.sys.color.on-surface` | Source value; generated role value is Assumption. |
+| Neutral 900 | #111827 | `md.sys.color.on-surface` | Source value; generated role value is Assumption. |
+| Error | #DC2626 | `md.sys.color.error` | Error roles stay static under dynamic colour. |
+| Error Light | #FEE2E2 | `md.sys.color.error-container` | Paired with `on-error-container`. |
+| Secondary | #059669 | Extended success role | Core Material 3 has no success role; component mapping stays OD-06. |
+| Warning | #D97706 | Extended warning role | Core Material 3 has no warning role; component mapping stays OD-06. |
+| Info | #2563EB | Extended info role | Core Material 3 has no info role; component mapping stays OD-06. |
 
-Writers adopt this component set for every web office screen. Each component consumes alias tokens from Section 2.1 and current LockSys sizes from design-tokens.json Section 6 until the theme file replaces a value.
+Writers use the six role groups according to intent: primary for the strongest action and active state; secondary for less prominent selected and tonal actions such as filter chips; tertiary for contrasting badges and highlights; error for failure and destructive actions; surface roles for backgrounds and nested containers; outline for boundaries and dividers. Writers never put text or icons directly on a container role without its paired `on` role. Writers never use `outline-variant` as the boundary of an interactive target.
 
-| Component | LockSys rule |
-|---|---|
-| Button | Writers style the primary action with the brand background alias group and the foreground alias the generated theme pairs with that background. Writers keep the current button heights: 32px small, 40px medium, and 48px large. |
-| Card | Writers fill cards with the neutral background alias group, bound the card with a neutral stroke token, and apply the current shadow tokens until the theme file states elevation tokens. |
-| DataGrid and table | Writers build every dense admin list as a DataGrid or table pattern (M1 dashboard lists, M10 billing tables, M11 work orders, M12 audit view). Writers bind header text, row text, and separators to neutral foreground and stroke aliases and keep row actions as text buttons with visible labels. |
-| Navigation | Writers build the office navigation rail and top bar from neutral background and brand foreground aliases and mark the selected item with text and icon, never with colour alone. |
-| Dialog | Writers place dialogs on the overlay alias group, trap focus inside the dialog, close on Escape, and return focus to the trigger, following the current modal rule in design-tokens.json Section 6. |
-| Input | Writers bind the default border to a neutral stroke token, the hover border to a stronger neutral stroke, and the focus and error states to brand and error palette aliases. Section 5 records the known contrast failure on the current default border. |
+Writers generate theme values from the #1E40AF seed. Writers record generated role values as Assumption until a theme file exists in the repository and mark dynamic colour behaviour in OD-10.
 
-### 2.4 Density and focus indicator rules
+## 4. Typography and type roles
 
-Writers set comfortable density as the office default across navigation, forms, and dialogs. Writers allow compact density only inside DataGrid and table rows where a pointer drives the input, and writers never apply compact density to a touch surface. Density changes change spacing tokens only. Density never shrinks a target below the rule in Section 5.
+Writers map the LockSys type scale to Material 3 roles by size and weight until a generated typescale exists. Writers read exact size, weight, line height, and tracking from `md.sys.typescale.*` tokens when a theme file states them.
 
-Writers never remove a focus indicator. Teams render a visible focus stroke around the focused component, keep the current 2px focus outline value from design-tokens.json Section 6 until the generated theme states a focus stroke value, and honour the high-contrast theme context that the retrieved Fluent tokens page describes. Microsoft Fluent web component theming exposes focus stroke controls, including `focusStrokeWidth`, in component theme keys (https://learn.microsoft.com/en-us/fluent-ui/web-components/getting-started/styling, retrieved through Firecrawl search on 2026-12-15). Writers record the exact LockSys focus stroke values as per generated theme.
+| LockSys style | Current size | Material 3 role | Use |
+|---|---|---|---|
+| Heading 1 | 32px bold | Headline Medium | Page title on office and kiosk headers |
+| Heading 2 | 24px bold | Headline Small | Major pane title |
+| Heading 3 | 20px semibold | Title Large | Section heading and card group title |
+| Card title | 15 to 16px bold | Title Medium | Card and dialog heading |
+| Body | 14px regular | Body Medium | Primary reading text and table cells |
+| Small body | 12 to 13px regular | Body Small | Supporting detail and helper text |
+| Label | 11 to 12px bold | Label Medium or Label Small | Buttons, chips, table headers, overline |
 
-## 3. Material Design 3 for the mobile apps and the kiosk
+Writers keep plain typeface for body and label styles and may use the brand typeface for display and headline styles once a theme file states the font. Writers record the Inter versus Roboto choice in OD-05.
 
-The Material Design 3 consultant owns this section.
+## 5. Shape, elevation, and adaptive layout
 
-### 3.1 Token classes
+Writers use the Material 3 shape scale: 4dp extra-small for tight inline chips, 8dp small, 12dp medium for inputs and inner containers, 16dp large for cards, banners, and panels, and 28dp extra-large for dialogs, sheets, and large kiosk panes. Buttons, chips, and active navigation indicators use pill shapes.
 
-Writers retrieved the Material Design 3 design tokens overview on 2026-12-15 (https://m3.material.io/foundations/design-tokens/overview). The page states that Material Design has three token classes:
+Writers express elevation through tonal surface container steps rather than shadow first. Writers use `surface-container-lowest` for raised cards on low surfaces, `surface-container-low` for page cards, `surface-container` for nested panels, and higher containers for dialogs and overlays. Writers reserve shadows for components whose component token requires them. Writers build light and high-contrast theme contexts from the same role map.
 
-- Reference tokens (`md.ref...`) hold all available options with associated values, such as a colour hex code or a font size. Reference tokens do not change by context.
-- System tokens (`md.sys...`) record decisions and roles that give the theme its character. Theming happens at this layer, and a system token can point to different reference tokens for a light or dark theme.
-- Component tokens (`md.comp...`) assign design properties to elements inside a component, such as the container colour of a FAB in `md.comp.fab.primary.container.color`.
+Adaptive layout follows the verified breakpoint table:
 
-Writers build each M3 theme at the system layer. Writers name colour roles as system tokens, for example `md.sys.color.primary`, `md.sys.color.on-primary`, and `md.sys.color.primary-container`, and writers let component tokens consume those roles. Writers never hardcode a hex value in a component.
-
-### 3.2 Colour roles
-
-Writers retrieved the Material Design 3 colour roles page on 2026-12-15 (https://m3.material.io/styles/color/roles). The page states that Material Design 3 tokenizes colour roles, that teams apply colours only in the intended pairs and layering orders, and that the system builds accessible pairings such as a surface colour with its paired text colour. Writers use these role groups:
-
-- Primary group: `primary` for high-emphasis fills, text, and icons, `on-primary` for text and icons on primary, `primary-container` for standout fills such as a FAB, and `on-primary-container` for text and icons on primary container.
-- Secondary group: `secondary`, `on-secondary`, `secondary-container`, and `on-secondary-container` for less prominent elements such as filter chips and tonal buttons.
-- Tertiary group: `tertiary`, `on-tertiary`, `tertiary-container`, and `on-tertiary-container` for contrasting accents and badges.
-- Error group: `error`, `on-error`, `error-container`, and `on-error-container` for error states. The retrieved page states that error roles stay static in dynamic colour schemes and still adapt between light and dark themes.
-- Surface group: `surface` as the default background, `on-surface` and `on-surface-variant` for text and icons on surfaces, and five surface container levels (`surface-container-lowest` through `surface-container-highest`) for cards, navigation areas, sheets, and dialogs. The retrieved page states that surface container roles help teams build hierarchy and nested containers.
-- Outline group: `outline` for important boundaries such as a text field outline, and `outline-variant` for dividers and decorative elements. The retrieved page warns teams against using outline for dividers and against using outline-variant to define the boundary of a target.
-
-Writers generate every role value from the LockSys seed colour in Section 4 and mark each generated value as per generated theme.
-
-### 3.3 Type scale
-
-Writers retrieved the Material Design 3 typography pages on 2026-12-15 (https://m3.material.io/styles/typography/overview and https://m3.material.io/styles/typography/type-scale-tokens). The pages state five type roles: display, headline, title, body, and label. The scale runs from Display Large to Label Small and carries 15 baseline styles plus 15 emphasized styles. The retrieved pages assign the plain typeface to smaller styles such as body and label and the brand typeface to larger styles such as display and headline, and the pages state Roboto as the default typeface for both. Writers record no example font sizes in this document because the retrieved page text does not state size values outside its interactive token modules. Teams read each size, weight, line height, and tracking value from the `md.sys.typescale...` tokens in the generated theme. Section 7 carries the Inter-versus-Roboto decision as OD-05.
-
-### 3.4 Component set for the mobile apps and the kiosk
-
-Writers adopt this component set for the customer app, the courier and staff app, and the kiosk pattern.
-
-| Component | LockSys rule |
-|---|---|
-| Navigation bar | Writers fill the bar with a surface container role and mark the selected destination with icon, label, and the secondary or primary role the theme assigns. |
-| FAB | Writers reserve the FAB for the single primary creation action on a screen (for example, start a deposit) and fill it with the primary container role pair. |
-| Cards | Writers place rental, locker, parcel, and credential content on cards that consume surface container roles, and writers build hierarchy with tonal surface steps rather than shadow alone. |
-| Chips | Writers use filter and locker-size chips with the secondary container pair and keep chip labels as text at body or label size. |
-| Segmented duration picker | Writers present rental duration choices as a segmented control with one selected segment, a text label for every segment, and the current locker size and price beside the control. |
-| Switch | Writers use switches for binary rental and notification settings only, pair every switch with a text label, and bind the off state to the surface container roles the retrieved roles page assigns to switches. |
-
-### 3.5 Dynamic colour and tonal elevation
-
-Writers retrieved the dynamic colour definition on the colour roles page: dynamic colour takes a single colour from a wallpaper or in-app content and creates an accessible colour scheme for the UI. Writers generate the LockSys M3 scheme from the single seed colour in Section 4 by that method and record the seed-scheme behaviour as a surface-phase decision in OD-10. Writers keep error roles static under dynamic colour, following the retrieved roles page statement.
-
-Writers express elevation tonally. Writers step cards, sheets, dialogs, and navigation areas through the five surface container levels and reserve shadows for the small set of components the M3 component tokens assign shadows to. Writers retain the current LockSys shadow tokens from design-tokens.json Section 4 as the starting values until component tokens replace them.
-
-## 4. Shared brand bridge
-
-Writers keep one brand input for both systems: the LockSys blue seed colour Primary #1E40AF from design-tokens.json Section 1. Each system generates its theme from that seed by its own method. Fluent 2 generates brand and neutral alias values for the Fluent theme. Material Design 3 generates a colour scheme of system roles from the seed, by the dynamic colour method in Section 3.5. Writers mark every generated hex value an Assumption until a theme file in the repository states the value. No theme file exists at the time writers write this document, so writers state no generated hex value in this section.
-
-| Current LockSys token (design-tokens.json) | LockSys use | Fluent 2 token or group | Material Design 3 system role | Value status |
+| Breakpoint | Width | Panes | Navigation | LockSys use |
 |---|---|---|---|---|
-| Primary #1E40AF | Primary actions, navigation, links | `colorBrandBackground` group | `md.sys.color.primary` | Seed stated. Generated values: Assumption, per generated theme. |
-| Primary Light #3B82F6 | Hover states, secondary buttons | `colorBrandBackgroundHover` | `md.sys.color.primary` through component state tokens | Seed-side value stated. Generated values: Assumption. |
-| Primary Dark #1E3A8A | Active states, focus indicators | `colorBrandBackgroundPressed`, plus focus stroke tokens | `md.sys.color.primary` through component state tokens | Seed-side value stated. Generated values: Assumption. |
-| White #FFFFFF on Primary (Section 7 pair, 8.6:1 in source) | Text on primary buttons | Foreground alias the generated theme pairs with `colorBrandBackground` | `md.sys.color.on-primary` | Pair stated in source. Generated values: Assumption. |
-| Neutral 900 #111827 | Headings | `colorNeutralForeground1` | `md.sys.color.on-surface` | Source value stated. Generated values: Assumption. |
-| Neutral 700 #374151 | Primary text | `colorNeutralForeground1` | `md.sys.color.on-surface` | Source value stated. Generated values: Assumption. |
-| Neutral 500 #6B7280 | Secondary text | Lower-emphasis neutral foreground alias, per generated theme | `md.sys.color.on-surface-variant` | Source value stated. Generated alias name and values: Assumption. |
-| Neutral 50 #F9FAFB | Backgrounds | `colorNeutralBackground1` | `md.sys.color.surface` | Source value stated. Generated values: Assumption. |
-| Neutral 100 #F3F4F6 | Card backgrounds | Neutral background alias for cards, per generated theme | `md.sys.color.surface-container` | Source value stated. Generated values: Assumption. |
-| Neutral 200 #E5E7EB | Borders, dividers | Neutral stroke token group, per generated theme | `md.sys.color.outline-variant` for dividers, `md.sys.color.outline` for important boundaries | Source value stated. Generated values: Assumption. |
-| Error #DC2626 | Error states, destructive actions | Red palette alias group, per generated theme | `md.sys.color.error` | Source value stated. Generated values: Assumption. |
-| Error Light #FEE2E2 | Error backgrounds | Red palette background alias group, per generated theme | `md.sys.color.error-container` | Source value stated. Generated values: Assumption. |
-| Secondary #059669 and Secondary Light #10B981 | Success states | Green palette alias group, per generated theme | No success role exists in the retrieved role groups. Writers carry success colour as a component-level Assumption (OD-06). | Source values stated. Both generated mappings: Assumption. |
-| Accent #7C3AED | Highlights, badges, notifications | Brand or palette alias group, per generated theme | `md.sys.color.tertiary` and `md.sys.color.on-tertiary` | Source value stated. Generated values: Assumption. |
-| Warning #D97706 and Warning Light #FEF3C7 | Warning states | Dark-orange palette alias group, per generated theme | No warning role exists in the retrieved role groups. Writers carry warning colour as a component-level Assumption (OD-06). | Source values stated. Both generated mappings: Assumption. |
-| Info #2563EB and Info Light #DBEAFE | Informational messages | `colorBrandForeground1` group and brand background variants, per generated theme | No info role exists in the retrieved role groups. Writers carry info colour as a component-level Assumption (OD-06). | Source values stated. Generated values: Assumption. |
+| Compact | Under 600dp | 1 | Navigation bar or modal expanded navigation rail | Operator and recipient phone PWA at 390 x 844dp |
+| Medium | 600 to 839dp | 1, 2 for low-density content | Navigation bar or navigation rail | Tablet office review and hands-on operator use |
+| Expanded | 840 to 1199dp | 1 or 2 | Collapsed or modal expanded rail | Small office browser window |
+| Large | 1200 to 1599dp | 2 | Collapsed or expanded rail | Office web frame at 1440 x 900px |
+| Extra-large | 1600dp and above | 1 to 3 | Expanded rail | Wide office monitors and landscape kiosk panes |
 
-Writers keep the remaining current tokens as shared input until a theme file replaces them: the Inter type sizes in design-tokens.json Section 2, the 4px-based spacing scale in Section 3, and the radius and shadow tokens in Section 4. Writers record the known gaps exactly as design-tokens.json records them: Neutral 400, Neutral 600, and Neutral 800 stay Unknown, dark mode colour tokens stay Unknown, and spacing steps with no stated value stay Unknown.
+Writers keep panes in reading order when switching breakpoints and keep task order, labels, and focus order unchanged. Writers redesign no task for a second form factor. Writers keep the navigation rail in the same place on every office screen and never show a navigation bar and rail at the same time.
 
-## 5. Accessibility rules per system
+## 6. Component mapping per surface
 
-Writers target WCAG 2.2 AA checks on every surface and claim no compliance from any statement in this document. Teams run the checks per frame and record results in the verification artifacts. The Fluent consultant owns the web office rows. The Material Design 3 consultant owns the mobile and kiosk rows.
+| Surface | Required components and rules |
+|---|---|
+| Office web (adaptive) | Expanded or collapsed navigation rail with 3 to 7 top-level facets plus optional FAB; top app bar with tenant and site context; cards and data tables on surface containers; filter chips and search field; filled, tonal, outlined, and text buttons; dialogs at 28dp radius with focus trap and Escape close; side sheets for detail edits; snackbars; outlined text fields with error text beside the field; status chips always paired with text. |
+| Kiosk (large-screen) | Top app bar with service context, high-contrast toggle, and session timer; large pane cards at 24 to 28dp radius; one primary filled action per pane; tonal secondary actions; text chips for progress and state; 48dp minimum keypad; full-width sheets and dialogs; persistent help action; privacy clear overlay on surface-container-highest. |
+| Operator and recipient (phone) | Top app bar; navigation bar with five destinations or fewer; stacked cards; stepper rows; segmented buttons for duration and options; filter chips; filled primary action in the lower reach area; tonal recovery action; state chips and banners; bottom sheets; switches for binary settings only. |
+| API documentation (adaptive web) | Same tokens and components as office web; documentation navigation rail; code cards with copy action labelled in text; callout containers for info, warning, and error; endpoint tables; status chips with text labels. |
+| CLI | Text help, text status words, documented exit codes, machine-readable mode. Writers never encode status with colour alone and keep progress and errors off standard output. |
 
-### 5.1 Contrast pairs the source already states
+Writers keep component states in [component inventory](../../../../design/docs/component-inventory.md) and screen-by-screen treatments in [design/docs/m3/README.md](../../../../design/docs/m3/README.md). Writers record no component as built from design evidence.
 
-Writers restate the contrast pairs from design-tokens.json Section 7. Writers copy the ratios from the source and claim no measured result. Writers carry the failing input border row forward as a defect for OD-07.
+## 7. Accessibility rules
+
+Writers target WCAG 2.2 AA checks on every surface and claim no compliance from any statement in this document. Teams run checks per frame and record results in verification artifacts.
+
+Writers restate the contrast pairs from `design-tokens.json` Section 7. Writers copy the ratios from the source and claim no measured result.
 
 | Element | Foreground | Background | Ratio in source | Requirement in source | Status |
 |---|---|---|---|---|---|
@@ -161,89 +143,61 @@ Writers restate the contrast pairs from design-tokens.json Section 7. Writers co
 | Primary button | White #FFFFFF | Primary #1E40AF | 8.6:1 | At least 4.5:1 | Proposed |
 | Error text | Error #DC2626 | White #FFFFFF | 5.6:1 | At least 4.5:1 | Proposed |
 | Link text | Primary #1E40AF | White #FFFFFF | 8.6:1 | At least 4.5:1 | Proposed |
-| Input border | Neutral 200 #E5E7EB | White #FFFFFF | 1.5:1 | At least 3:1 for UI components, flagged in source as needing the focus state | Proposed, fails stated requirement |
+| Input border | Neutral 200 #E5E7EB | White #FFFFFF | 1.5:1 | At least 3:1 for UI components | Proposed, fails stated requirement, OD-07 |
 | Focus indicator | Primary #3B82F6 | White #FFFFFF | 5.0:1 | At least 3:1 | Proposed |
 
-### 5.2 Web office rules (Fluent 2)
+Surface rules:
 
-- Writers keep standard text at a contrast ratio of at least 4.5:1 and large text at at least 3:1. The retrieved Fluent typography page states the same thresholds.
-- Writers keep a visible focus indicator on every interactive element in keyboard order and honour the high-contrast theme context (Section 2.4).
-- Writers keep every pointer target at least 24 CSS pixels in each dimension and prefer the current button heights of 32px, 40px, and 48px from design-tokens.json Section 6. Writers treat touch use of the office web UI as a kiosk or mobile case instead.
-- Writers never encode locker status, alarm state, or payment state with colour alone. Writers pair every status colour with a text label or an icon with a text alternative.
+- Writers pair every colour role with its `on` role and retest contrast after any generated theme change.
+- Writers keep touch targets at least 48 by 48dp on kiosk, phone, and touch-capable surfaces. Writers keep office pointer targets at least 24 CSS pixels and prefer 48px where the row is touch-capable.
+- Writers keep visible focus on every interactive element in keyboard order and honour high-contrast mode and reduced motion.
+- Writers pair every status colour with a text label. Writers state locker, alarm, occupancy, credential, and payment state in words.
+- Writers trap focus inside dialogs and sheets, close on Escape, and return focus to the trigger. Writers keep focus, sort, filter values, and dialog state stable across live updates.
+- Writers support 200 percent font scaling without clipping price, locker identity, expiry, or primary actions.
+- Writers keep kiosk PIN digits spoken never, masked on screen, and cleared with session data at timeout and privacy clear.
 
-### 5.3 Mobile app rules (Material Design 3)
+## 8. Frame mapping from M1 to M12
 
-- Writers pair colour roles exactly as the retrieved roles page directs: primary with on-primary, primary-container with on-primary-container, error with on-error, and surface roles with on-surface or on-surface-variant. Writers retest contrast after any dynamic colour change.
-- Writers size every touch target at least 48 by 48dp. Firecrawl search retrieved the Material Design guidance on 2026-12-15 (https://m3.material.io/foundations/designing/structure) stating that teams consider touch targets of at least 48 by 48dp for most platforms.
-- Writers keep text labels on every icon-only control and keep status text beside every status colour dot.
-- Writers honour the reduced-motion rule that design-tokens.json Section 5 cites from EXPERIENCE.md, and writers test every flow with large text settings before release.
+Writers keep frame IDs, screen purpose, and requirement citations in [screen inventory](../../../../design/docs/screen-inventory.md). Writers reskin each frame with Material 3 rather than changing its purpose.
 
-### 5.4 Kiosk rules
-
-- Writers keep every kiosk target at least 44 by 44px, following the existing rule for frames M4 and M6 in screens-reference.md and design-tokens.json. Writers treat 44px as a floor and enlarge primary actions past that floor where space allows.
-- Writers keep PIN entry, QR presentation, and RFID prompts usable with gloves and at arm length: large type from the display and headline roles, high tonal separation between card and background, and no hover-only affordance.
-- Writers present errors as text beside the affected control, following the error role pair rule in Section 5.3.
-
-### 5.5 CLI rules
-
-- Writers print help text to standard output for every command and document every exit code beside the help.
-- Writers never encode success, warning, or failure with colour alone in terminal output. Writers print a text status word for every result and keep the machine-readable mode free of colour and decoration.
-
-## 6. What changes from the M1 to M12 generic frames
-
-Writers keep the frames M1 to M12 in [screens-reference.md](../../../../design/docs/screen-inventory.md) as the layout and content record. Writers change no frame ID, no screen purpose, and no requirement citation. Writers reskin each frame with the system this document assigns to its surface. New surface frames that carry S, W, A, and C prefixes in the surface phases adopt these systems at creation; writers do not restyle the M frames into those frames.
-
-| Frame | Surface assignment | Change writers apply |
+| Frame | Surface | Material 3 change |
 |---|---|---|
-| M1 tenant admin dashboard (web) | Fluent 2 | Writers restyle dashboard lists as DataGrid patterns and bind cards and alerts to neutral and brand aliases. |
-| M2 facility locker map (web) | Fluent 2 | Writers restyle the map panel and locker detail card with Fluent neutral and stroke aliases and keep the out-of-service text label. |
-| M3 rental flow (web) | Fluent 2 | Writers restyle the size, duration, payment, and credential steps with Fluent components. OD-08 in Section 7 tracks the customer-facing web treatment. |
-| M4 rental flow (kiosk) | Material Design 3, large-screen | Writers rebuild the steps with M3 cards, chips, and a segmented duration picker at kiosk target sizes. |
-| M5 rental confirmation (mobile) | Material Design 3 | Writers restyle the confirmation and credential prompt with M3 cards and roles. Contradiction C-07 on mobile scope stays open. |
-| M6 credential entry with PIN (kiosk and web pattern) | Kiosk: Material Design 3. Web pattern: Fluent 2 | Writers split the pattern by surface and keep the PIN pad at kiosk sizes on the kiosk variant. |
-| M7 credential methods (mobile and kiosk pattern) | Material Design 3 | Writers restyle QR and RFID panels and the guest grant panel with M3 cards and surface roles. |
-| M8 parcel courier deposit (staff app pattern) | Material Design 3 | Writers restyle the deposit flow with M3 cards, chips, and a FAB for the primary deposit action. |
-| M9 parcel pickup with overdue banner (mobile and kiosk pattern) | Material Design 3 | Writers restyle the pickup screen and carry the overdue state as an error-container banner with text. |
-| M10 billing (web) | Fluent 2 | Writers restyle plan, invoice, and usage tables as DataGrid patterns. |
-| M11 maintenance work orders (web) | Fluent 2 | Writers restyle work order lists and assignment panels with Fluent DataGrid and dialog patterns. |
-| M12 evidence and audit view (web, admin only) | Fluent 2 | Writers restyle the custody timeline and audit table with Fluent patterns and keep the admin-only marker in the frame. |
+| M1 tenant admin dashboard (web) | Office web adaptive | Navigation rail with pill active indicator, top app bar, summary cards on surface-container-low, exception table with text-paired severity chips, filled Review buttons. |
+| M2 facility locker map (web) | Office web adaptive | Two-pane map and detail card at 16dp radius, filter chips, status chips with text, out-of-service label repeated in card and table equivalent. |
+| M3 rental flow (web) | Office web adaptive | Stepper chips, size cards on surface containers, segmented duration buttons, summary card and filled Continue button. |
+| M4 rental flow (kiosk) | Kiosk large-screen | Large pane cards at 24 to 28dp radius, pill size and duration choices, 48dp targets, high-contrast toggle in header. |
+| M5 rental confirmation (mobile) | Phone | Confirmation card, wallet credential card behind reveal action, filled primary button in reach zone. |
+| M6 credential entry with PIN (kiosk and web pattern) | Kiosk large-screen and office web | Kiosk uses tonal PIN keys at 48dp plus filled Enter; web uses outlined text field and dialog at 28dp radius. |
+| M7 credential methods (mobile and kiosk) | Phone and kiosk large-screen | QR, RFID, and guest cards on surface containers with text instructions and status chips. |
+| M8 parcel courier deposit (staff app) | Phone | Stacked task cards, stepper rows, filled primary action, chips for assigned and pending states. |
+| M9 parcel pickup (recipient and kiosk) | Phone and kiosk large-screen | Notice card, pickup code card, overdue warning container, filled Open locker action. |
+| M10 billing (web) | Office web adaptive | Plan cards, invoice and usage tables with state chips and text-paired emphasis, provider boundary action. |
+| M11 maintenance work orders (web) | Office web adaptive | Work-order table with priority and state chips, assignment dialog at 28dp radius, detail cards. |
+| M12 evidence and audit view (web, admin only) | Office web adaptive | Admin-only chip in header, append-only timeline card, no edit or delete control, export dialog at 28dp radius. |
 
-Token deltas writers apply to the generic frames:
+Writers restate the office, kiosk, and phone frame rules in [03-web-office-design.md](03-web-office-design.md), [04-mobile-customer-app-design.md](04-mobile-customer-app-design.md), [05-mobile-courier-app-design.md](05-mobile-courier-app-design.md), and [06-kiosk-design.md](06-kiosk-design.md).
 
-- Colour: writers replace direct hex fills with Fluent alias tokens on web frames and with M3 system roles on mobile and kiosk frames. Writers keep Primary #1E40AF as the seed on every frame and mark generated values per Section 4.
-- Type: writers map Inter sizes to Fluent web ramp roles on web frames and to M3 type roles on mobile and kiosk frames. Writers keep Caption at 11px only where a current frame already uses it and otherwise move small text to the nearest ramp role.
-- Spacing: writers keep the current spacing scale values from design-tokens.json Section 3. Writers map each step into the host system spacing tokens by value and leave unstated steps Unknown.
-- Radius and shadow: writers keep the current radius tokens and apply shadow tokens on web frames until Fluent elevation tokens land. Writers replace shadow-led card hierarchy on mobile and kiosk frames with tonal surface container steps (Section 3.5).
-- Targets: writers override the 32px small button height on every touch surface. Mobile targets follow the 48dp minimum and kiosk targets follow the 44px floor (Section 5).
-- Dark mode: writers state no dark mode values. Both systems support theme contexts, but LockSys dark values stay Unknown until a generated theme states them.
+## 9. Open decisions and known defects
 
-## 7. Open decisions for surface phases
-
-Writers assign each decision to one owner. The owner records the decision in the surface phase document and updates this document or the theme file before builders consume the value.
-
-1. OD-01: Confirm the expansion of the S, W, A, and C frame prefixes and assign frame IDs for the new surface frames. Owner: UI Designer.
-2. OD-02: Generate the Fluent 2 theme from the seed colour #1E40AF, publish every alias value, and retire the Assumption marks in Section 4 for web tokens. Owner: UX Consultant, Microsoft Fluent 2, with the UI Designer.
-3. OD-03: Generate the Material Design 3 colour scheme from the seed colour #1E40AF, publish every `md.sys.color` value, and retire the Assumption marks in Section 4 for mobile and kiosk tokens. Owner: UX Consultant, Material Design 3, with the UI Designer.
-4. OD-04: Decide whether Windows-hosted office surfaces use Segoe UI Variable and whether the web office stays on the retrieved web ramp Segoe UI default. Owner: UX Consultant, Microsoft Fluent 2.
-5. OD-05: Decide whether mobile and kiosk surfaces keep Inter from design-tokens.json or adopt the retrieved Material Design default typeface for plain and brand roles. Owner: UX Consultant, Material Design 3, with the UI Designer.
-6. OD-06: Decide the success, warning, and info colour mappings for Material Design 3 surfaces, since the retrieved role groups carry no such roles. Owner: both UX consultants jointly, UI Designer approves.
-7. OD-07: Fix the input border contrast failure (Neutral 200 on white at 1.5:1 against a stated 3:1 requirement) in the Fluent theme and the M3 outline role choice, then retest the pair. Owner: UI Designer, with the Fluent 2 consultant.
-8. OD-08: Confirm the exact Fluent neutral stroke alias names and focus stroke values in the generated theme, and confirm the customer-facing treatment of the web rental flow M3. Owner: UX Consultant, Microsoft Fluent 2.
-9. OD-09: Confirm the office pointer target minimum and the comfortable and compact density breakpoints through usability evaluation under ISO 9241-210. Owner: UI Designer.
-10. OD-10: Decide whether the mobile apps apply the seed-generated scheme only or accept device dynamic colour, and retest every colour pair under the chosen behaviour. Owner: UX Consultant, Material Design 3.
-11. OD-11: Confirm the large-screen M3 adaptation for the kiosk, including breakpoints and the 44px target floor at large sizes. Owner: UX Consultant, Material Design 3, with the UI Designer.
+| ID | Decision or defect | Owner | Closing record |
+|---|---|---|---|
+| OD-01 | Confirm S, W, A, and C frame prefix use and the binding of the new surface frames | UI Designer | Decision-log entry with frame prefix map |
+| OD-02 | Generate the Material 3 theme from seed #1E40AF and publish every role value | UI Designer | Theme file that retires Assumption marks on generated colours |
+| OD-03 | Retest every role pair under light, dark, and high-contrast schemes once the theme file exists | UI Designer and QA | Contrast report with measured pairs |
+| OD-05 | Choose Inter or Roboto for plain and brand type roles | UI Designer and Brand owner | Theme file with font decision |
+| OD-06 | Define extended success, warning, and info roles and their `on` pairs | UI Designer and Accessibility reviewer | Token file update and contrast record |
+| OD-07 | Fix input border contrast failure: Neutral 200 on white at 1.5:1 against a 3:1 requirement | UI Designer | Updated outline role pair and contrast record |
+| OD-08 | Confirm focus stroke role value and visible focus pair in the generated theme | UI Designer | Theme file and frame check |
+| OD-10 | Confirm dynamic colour behaviour for tenant branding and the fixed error roles | UI Designer and System Architect | Theme file and decision-log entry |
+| OD-11 | Confirm kiosk large-screen pane breakpoints and 48dp target floor in hardware frames | UI Designer and Embedded/IoT Engineer | Kiosk frame check and device profile note |
 
 ## Traceability and status note
 
-Writers trace current LockSys tokens, component values, and contrast pairs to [design tokens](../../../../design/mockups/design-tokens.json) Sections 1 to 7. Writers trace frame IDs, surfaces, and requirement citations to [screens-reference.md](../../../../design/docs/screen-inventory.md). Writers trace standards scope statements to [standards-register.md](../../../00-framework/standards-register.md). Writers trace every external design system fact to a Firecrawl CLI retrieval on 2026-12-15:
+Writers trace current LockSys tokens, component values, and contrast pairs to [design tokens](../../../../design/mockups/design-tokens.json) Sections 1 to 7. Writers trace screen IDs, surfaces, and frame assignments to [screen inventory](../../../../design/docs/screen-inventory.md) and the [Material 3 screen details](../../../../design/docs/m3/README.md). Writers trace standards scope statements to [standards-register.md](../../../00-framework/standards-register.md). Writers trace external Material 3 facts to Context7 `/websites/m3_material_io` and Firecrawl retrievals on 2026-12-15:
 
-- https://fluent2.microsoft.design/design-tokens: global and alias token layers, raw value storage, light, dark, high-contrast, and branded theming support.
-- https://fluent2.microsoft.design/color-tokens: alias names including `colorNeutralBackground1`, `colorNeutralForeground1`, and `colorBrandBackground` with state variants. Firecrawl search retrieved this content on 2026-12-15. A direct Firecrawl scrape retry on 2026-12-15 returned a connection-closed error, so writers cite the search retrieval and mark exact alias names for confirmation in OD-08.
-- https://fluent2.microsoft.design/typography: web ramp on Segoe UI, Windows ramp on Segoe UI Variable, named ramp roles with size and line-height pairs, and the 4.5:1 and 3:1 text contrast thresholds.
-- https://m3.material.io/foundations/design-tokens/overview: reference, system, and component token classes, token name parts, and dynamic colour support through tokens.
-- https://m3.material.io/styles/color/roles: role groups, intended pairings, surface container levels, outline rules, static error roles under dynamic colour, and the dynamic colour definition.
-- https://m3.material.io/styles/typography/overview and https://m3.material.io/styles/typography/type-scale-tokens: display, headline, title, body, and label roles, baseline and emphasized style sets, and Roboto as the default typeface.
-- https://m3.material.io/foundations/designing/structure: 48 by 48dp touch target guidance, retrieved through Firecrawl search on 2026-12-15.
-- https://learn.microsoft.com/en-us/fluent-ui/web-components/getting-started/styling: Fluent web component focus stroke theme keys, retrieved through Firecrawl search on 2026-12-15.
+- Context7 `/websites/m3_material_io`: three token classes; 15 baseline plus 15 emphasized type styles; shape corners 4/8/12/16/28dp; tonal surface container roles; navigation rail use with 3 to 7 destinations on medium through extra-large windows.
+- https://m3.material.io/foundations/layout/breakpoints: Compact under 600dp, Medium 600 to 839dp, Expanded 840 to 1199dp, Large 1200 to 1599dp, Extra-large 1600dp and above; pane guidance and navigation component choice.
+- https://m3.material.io/styles/color/roles: 26 standard colour roles in six groups, paired `on` roles, container use, and static error roles under dynamic colour.
+- https://m3.material.io/components/navigation-rail/overview: navigation rail for medium, expanded, large, or extra-large windows with 3 to 7 destinations and an optional FAB.
 
-Writers state no generated hex value for any Fluent alias token or M3 system role. Writers mark each generated value an Assumption until a theme file exists. Writers mark every system assignment, component rule, and generated mapping Proposed until the UI Designer reviews the surface frames and a test record exists. Writers dispatched no subagents for this document and claim no accessibility compliance from it.
+Writers state no generated hex value for any Material 3 role. Writers mark each generated value an Assumption until a theme file exists. Writers mark every system assignment, component rule, and generated mapping Proposed until the UI Designer reviews the surface frames and a test record exists. Writers claim no accessibility compliance from this document. Approval record: none. Approver: Unknown. Date: 2026-12-15.

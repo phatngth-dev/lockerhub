@@ -1,6 +1,6 @@
 # Mobile Customer App Design: LockSys Material Design 3 Customer Surface
 
-Status: Proposed. Writers design the mobile customer app for ACT-04 and trace every screen to the discovery document, the Material Design 3 baseline, the screens reference rows, the rental, credential, and parcel modules, and SAD Section 6.4. Writers take Material Design 3 token classes, colour roles, and type roles from [02-design-systems.md](02-design-systems.md) Sections 3 to 5 as the baseline for this document. Writers claim no accessibility compliance and no built interface from this document.
+Status: Proposed. Writers design the mobile customer app for ACT-04 and trace every screen to the discovery document, the Material Design 3 baseline, the screens reference rows, the rental, credential, and parcel modules, and SAD Section 6.4. Writers take Material Design 3 token classes, colour roles, and type roles from [02-design-systems.md](02-design-systems.md) Sections 2 to 7 as the baseline for this document. Screen-by-screen Material 3 rules for this surface live in [design/docs/m3/recipient.md](../../../../design/docs/m3/recipient.md). Writers claim no accessibility compliance and no built interface from this document.
 
 Governing standards:
 

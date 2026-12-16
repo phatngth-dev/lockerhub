@@ -16,14 +16,14 @@
       "docs/10-ux-and-design/design-system.md",
       "docs/10-ux-and-design/component-inventory.md"
     ],
-    "notes": "Seed colour Primary #1E40AF with every stated source value reused. Generated Fluent alias and M3 system role values carry Assumption status in each token description until a theme file states the value (OD-02, OD-03). Neutral 400, Neutral 600, Neutral 800, dark mode values, spacing steps spacing-7, spacing-9, spacing-11, spacing-13, spacing-14, spacing-15, fallback font stack, letter spacing, and easing carry Unknown status and hold no token in this file."
+    "notes": "Seed colour Primary #1E40AF with every stated source value reused. Generated Material 3 system role values carry Assumption status in each token description until a theme file states the value (OD-02, OD-03). Neutral 400, Neutral 600, Neutral 800, dark mode values, spacing steps spacing-7, spacing-9, spacing-11, spacing-13, spacing-14, spacing-15, fallback font stack, letter spacing, and easing carry Unknown status and hold no token in this file."
   },
   "color": {
     "reference": {
       "primary": {
         "$value": "#1E40AF",
         "$type": "color",
-        "description": "Seed value stated in source. Primary actions, navigation, links. Fluent brand background group and M3 md.sys.color.primary generated values: Assumption until a theme file states the value (OD-02, OD-03)."
+        "description": "Seed value stated in source. Primary actions, navigation, links. M3 md.sys.color.primary generated values: Assumption until a theme file states the value (OD-02, OD-03)."
       },
       "primary-light": {
         "$value": "#3B82F6",
@@ -53,7 +53,7 @@
       "neutral-50": {
         "$value": "#F9FAFB",
         "$type": "color",
-        "description": "Source value stated. Backgrounds. Generated Fluent colorNeutralBackground1 and M3 surface values: Assumption."
+        "description": "Source value stated. Backgrounds. Generated M3 surface values: Assumption."
       },
       "neutral-100": {
         "$value": "#F3F4F6",
@@ -125,7 +125,7 @@
       "brand-primary": {
         "$value": "#1E40AF",
         "$type": "color",
-        "description": "Shared semantic role for primary actions, navigation, and links. Value equals the stated seed. Fluent colorBrandBackground group generated value: Assumption. M3 md.sys.color.primary generated value: Assumption."
+        "description": "Shared semantic role for primary actions, navigation, and links. Value equals the stated seed. M3 md.sys.color.primary generated value: Assumption."
       },
       "brand-hover": {
         "$value": "#3B82F6",
@@ -160,7 +160,7 @@
       "surface-background": {
         "$value": "#F9FAFB",
         "$type": "color",
-        "description": "Shared semantic role for page and screen backgrounds. Value equals Neutral 50. Generated Fluent colorNeutralBackground1 and M3 surface values: Assumption."
+        "description": "Shared semantic role for page and screen backgrounds. Value equals Neutral 50. Generated M3 surface values: Assumption."
       },
       "surface-card": {
         "$value": "#F3F4F6",
@@ -239,7 +239,7 @@
       "sans": {
         "$value": "Inter",
         "$type": "fontFamily",
-        "description": "Stated font for the LockSys scale. Fallback stack: Unknown in source. Fluent web ramp assigns Segoe UI and the Windows ramp assigns Segoe UI Variable; the Windows choice is open (OD-04). M3 default typeface choice is open (OD-05). Generated theme font values: Assumption."
+        "description": "Stated font for the LockSys scale. Fallback stack: Unknown in source. M3 default typeface Roboto applies with plain and brand roles; the Inter versus Roboto choice is open (OD-05). Generated theme font values: Assumption."
       },
       "mono": {
         "$value": "JetBrains Mono",
@@ -255,7 +255,7 @@
         "lineHeight": "40px"
       },
       "$type": "typography",
-      "description": "Stated scale step. Maps near Fluent Title 1 on office web and to an M3 headline or display role on touch surfaces by size. Generated theme values: Assumption. Letter spacing: Unknown."
+      "description": "Stated scale step. Maps to an M3 Headline or Title role by size across surfaces. Generated theme values: Assumption. Letter spacing: Unknown."
     },
     "heading-2": {
       "$value": {
@@ -275,7 +275,7 @@
         "lineHeight": "28px"
       },
       "$type": "typography",
-      "description": "Stated scale step. Maps near Fluent Subtitle 1 on office web by size. Generated theme values: Assumption. Letter spacing: Unknown."
+      "description": "Stated scale step. Maps to an M3 Title role by size. Generated theme values: Assumption. Letter spacing: Unknown."
     },
     "heading-4": {
       "$value": {
@@ -305,7 +305,7 @@
         "lineHeight": "20px"
       },
       "$type": "typography",
-      "description": "Stated scale step. Maps to Fluent Body 1 on office web by size. Generated theme values: Assumption. Letter spacing: Unknown."
+      "description": "Stated scale step. Maps to an M3 Body role by size. Generated theme values: Assumption. Letter spacing: Unknown."
     },
     "body-small": {
       "$value": {
@@ -315,7 +315,7 @@
         "lineHeight": "16px"
       },
       "$type": "typography",
-      "description": "Stated scale step. Maps near Fluent Caption 1 on office web by size. Generated theme values: Assumption. Letter spacing: Unknown."
+      "description": "Stated scale step. Maps near M3 Label or Body Small role by size. Generated theme values: Assumption. Letter spacing: Unknown."
     },
     "caption": {
       "$value": {

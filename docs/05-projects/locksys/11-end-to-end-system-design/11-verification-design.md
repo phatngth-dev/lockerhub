@@ -280,7 +280,7 @@ Writers mark the Accessible locker assignment preference a Proposal under FR-011
 
 Writers test audio prompts with headphones connected and removed, with the accessibility entry activated before a task, and with audio inactive. Writers assert spoken prompts start on jack insertion or accessibility activation, mirror the screen text for deposit, pickup, PIN entry, tap zone, and door guidance steps, and stop at session end, at the privacy clear, and at jack removal.
 
-Writers assert spoken prompts never speak entered PIN digits and never speak receiptless email or SMS destinations. Writers assert the high-contrast toggle sits on the attract screen and every task screen header, switches the session pairing, keeps every target at least 44 by 44px, and resets to the standard theme at the privacy clear. Writers assert the tactile keypad mirrors every on-screen PIN action through numeric keys and enter and clear keys with tactile markers. Writers target WCAG 2.2 AA checks for the kiosk interface and claim no compliance result from an attended run alone.
+Writers assert spoken prompts never speak entered PIN digits and never speak receiptless email or SMS destinations. Writers assert the high-contrast toggle sits on the attract screen and every task screen header, switches the session pairing, keeps every target at least 48 by 48dp, and resets to the standard theme at the privacy clear. Writers assert the tactile keypad mirrors every on-screen PIN action through numeric keys and enter and clear keys with tactile markers. Writers target WCAG 2.2 AA checks for the kiosk interface and claim no compliance result from an attended run alone.
 
 ## 6. CLI verification
 

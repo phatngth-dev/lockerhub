@@ -44,7 +44,7 @@ Owner: A0-documentation-architect. Status: draft. Evidence status: Verified for 
 | typst/phase02/Phase02-Product-Business-Analysis.pdf | 81 | 24969d6985d6933d | converter + compile in folder |
 | typst/phase03/Phase03-Domain-Modeling.pdf | 124 | a576ad5723483880 | converter + compile in folder |
 | typst/phase04/Phase04-Requirements-Traceability.pdf | 120 | 0d231815bae37289 | converter + compile in folder |
-| typst/design/LockSys-Design-Pack.pdf | 57 (at last build) | 81137666db5b0efa | `python3 typst/design/convert_design.py && typst compile typst/design/main.typ typst/design/LockSys-Design-Pack.pdf` |
+| typst/phase05/LockSys-Design-Pack.pdf | 98 (at last build) | e52bca2f355e61ae | `python3 typst/phase05/convert_design.py && typst compile typst/phase05/main.typ typst/phase05/LockSys-Design-Pack.pdf` |
 | typst/phase06/Phase06-Architecture-ADRs.pdf | 75 | 539652b174fa59af | converter + compile in folder |
 | typst/phase07/Phase07-Application-Engineering.pdf | 70 | e06e7c07ff097804 | converter + compile in folder |
 | typst/phase08/Phase08-Data-Multitenancy.pdf | 78 | 4ad1be800b988fa5 | converter + compile in folder |
@@ -75,9 +75,9 @@ Page counts were verified by pypdf reads. Writers inspect rendered pages after e
 | `docs/00-framework/` to `docs/20-release-maintenance/` | Phase 00-14 Markdown deliverables plus framework, roles, templates, prompts | Converters under `typst/phaseXX/` |
 | `docs/_discovery/` | Phase 00 evidence baseline (10 documents) | Phase 00 book |
 | `docs/_audit/` | Phase 15 audit reports (8 documents incl. this index) | Phase 15 book |
-| `design/` | Rebuilt design pack: docs, source builders, mockups (24 frames), presentations, prototype boards | `bash design/source/build.sh` |
+| `design/` | Rebuilt design pack: docs, source builders, mockups (36 frames), presentations, prototype boards | `bash design/source/build.sh` |
 | `_handoffs/` | PHASE-00 to PHASE-15 handoffs | none (records) |
-| `typst/phase00` to `typst/phase15`, `typst/design` | Book converters, mains, chapters, PDFs | per-folder converter + typst compile |
+| `typst/phase00` to `typst/phase15`, `typst/phase05` | Book converters, mains, chapters, PDFs | per-folder converter + typst compile |
 
 ## 5. Known limitations
 

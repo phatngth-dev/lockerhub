@@ -41,7 +41,7 @@ FRAME_PNGS = [
     "00-cover.png", "01-design-system.png", "02-web-dashboard.png",
     "03-web-lockers-assignment.png", "04-operator-deposit.png",
     "05-operator-offline-sync.png", "06-recipient-pickup.png",
-    "07-kiosk-fluent-flow.png", "08-rental-pricing.png",
+    "07-kiosk-self-service.png", "08-rental-pricing.png",
     "09-evidence-chain.png", "10-system-design.png", "11-journeys.png",
     "12-tenants-onboarding.png", "13-facilities-devices.png",
     "14-credentials-revocation.png", "15-billing-invoices.png",
@@ -49,6 +49,12 @@ FRAME_PNGS = [
     "18-integrations-webhooks.png", "19-notifications.png",
     "20-deposit-jammed.png", "21-pickup-door-failed.png",
     "22-kiosk-pin-lockout.png", "23-state-gallery-web.png",
+    "24-office-signin-mfa.png", "25-kiosk-attract-access.png",
+    "26-kiosk-credential-methods.png", "27-kiosk-parcel-flows.png",
+    "28-kiosk-asset-flows.png", "29-kiosk-evidence-keys.png",
+    "30-kiosk-attendant-recovery.png", "31-office-parcels-assets-keys.png",
+    "32-office-tenant-config.png", "33-office-notifications-pricing.png",
+    "34-office-rental-revenue.png", "35-office-reports-admin.png",
 ]
 SCREENS_REF = DOCS.parent / "design" / "docs" / "screen-inventory.md"
 

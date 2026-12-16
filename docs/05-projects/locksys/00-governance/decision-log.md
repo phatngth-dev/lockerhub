@@ -13,6 +13,20 @@ Writers append entries here and never rewrite or delete past entries. Writers su
 
 ## 2026-12-15 decisions
 
+### 2026-12-15: Exhaustive office and kiosk module design, 36 frame pack
+- Decision: Writers exhaust office web and kiosk design by module. Office design now specifies MOD-01 to MOD-15 functionality, page decomposition, later screens, and FR mapping. Kiosk design now specifies module relevance, session lifecycle, service flows, device signals, failure branches, and vendor evidence. The rendered frame pack grows from 24 to 36 frames with p24 to p35 for sign-in, kiosk attract and credentials, parcel and asset flows, evidence and keys, attendant recovery, and office parcels, tenant configuration, notifications, pricing, rental, revenue, and reports. Canonical SCR IDs and requirement counts stay unchanged.
+- Rationale: The owner directed more detailed office and kiosk design with full module screens, pages, and packages after the screen row summaries proved insufficient. One module package per function stops designers from inventing pages during build.
+- Made by: project owner direction, recorded by the Technical Writer and UI Designer.
+- Supersedes: the superseded count note in the builder check settlements entry for frame inventory only. Requirement, module, and prompt counts stay unchanged.
+- Status: Proposed (design package). No sponsor approval, built interface, hardware validation, or accessibility compliance claim follows.
+
+### 2026-12-15: Material 3 across LockSys interactive surfaces
+- Decision: Writers use Material Design 3 on every LockSys interactive surface: adaptive on office web and API documentation, large-screen on kiosk, and phone on operator and recipient. CLI output keeps terminal conventions. The design pack, screen details, mockup source modules, and end-to-end design documents follow this single mapping.
+- Rationale: The owner directed Material 3 for office web, kiosk, and the remaining interactive surfaces after the rebuilt pack split those surfaces across two dialects. One system gives every surface one token vocabulary, one component set, one shape and elevation rule, and one accessibility floor.
+- Made by: project owner direction, recorded by the Technical Writer and UI Designer.
+- Supersedes: the earlier mixed-dialect design mapping in design/README.md and the end-to-end design set.
+- Status: Proposed (design direction). No sponsor approval or built interface claim follows.
+
 ### 2026-12-15: Framework approach A
 - Decision: Writers build the reusable documentation framework first and instantiate LockSys second (Approach A). Writers rejected Approach B (one project first) and Approach C (generation system only).
 - Rationale: The owner wants a repeatable way to create complete projects from old material, not a one-off LockSys rewrite. Design spec Section 4 records the trade-offs.

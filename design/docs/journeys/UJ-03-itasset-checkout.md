@@ -69,7 +69,7 @@ observed evidence terms and states no step complete on command issue.
 
 ## 4. Accessibility notes
 
-Kiosk badge and PIN entry on SCR-KIOSK-002 runs in text with a non-colour error state (Proposed). Battery and wait outcomes appear as text sentences on SCR-KIOSK-007, covering the no-charging-locker branch. Loan confirmation on SCR-REC-008 reaches the employee on a second channel (recipient experience or email per tenant template) so the kiosk screen alone holds no sole copy. Screen reader labels state the compartment identity and the door instruction after a grant (A11Y-007, AC-035). Kiosk targets measure at least 44 by 44px in the high-contrast theme, the tactile keypad mirrors every PIN action, and audio prompts mirror screen text with zero PIN digits spoken (A11Y-006, A11Y-008).
+Kiosk badge and PIN entry on SCR-KIOSK-002 runs in text with a non-colour error state (Proposed). Battery and wait outcomes appear as text sentences on SCR-KIOSK-007, covering the no-charging-locker branch. Loan confirmation on SCR-REC-008 reaches the employee on a second channel (recipient experience or email per tenant template) so the kiosk screen alone holds no sole copy. Screen reader labels state the compartment identity and the door instruction after a grant (A11Y-007, AC-035). Kiosk targets measure at least 48 by 48dp in the high-contrast theme, the tactile keypad mirrors every PIN action, and audio prompts mirror screen text with zero PIN digits spoken (A11Y-006, A11Y-008).
 
 ## 5. Offline branch
 

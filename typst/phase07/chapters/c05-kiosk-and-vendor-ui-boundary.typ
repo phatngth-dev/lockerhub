@@ -3,7 +3,7 @@
 
 #block(above: 2pt, below: 10pt)[#text(size: 8.5pt, fill: luma(80))[_id: APP-KIOSK - owner: A10-iot-hardware-architect - status: draft - evidence status: proposed_]]
 
-Owner: A10-iot-hardware-architect. Reviewers: A12-security-architect, A8-frontend-accessibility-architect, and A0-documentation-architect. Status: draft. Evidence status: Proposed. A10 owns this boundary. A12 supplies security input on session wipe, PIN lockout, and offline defaults. A8 reviews Fluent 2 presentation and accessibility duties. Writers claim approval for zero rows in this document. Approver: Unknown.
+Owner: A10-iot-hardware-architect. Reviewers: A12-security-architect, A8-frontend-accessibility-architect, and A0-documentation-architect. Status: draft. Evidence status: Proposed. A10 owns this boundary. A12 supplies security input on session wipe, PIN lockout, and offline defaults. A8 reviews Material 3 large-screen presentation and accessibility duties. Writers claim approval for zero rows in this document. Approver: Unknown.
 
 == 1. Boundary statement
 
@@ -23,9 +23,9 @@ The accountable owner holds correctness for the capability. A supporting actor p
 
 Writers trace row duties to device requirements DEV-001 to DEV-017 in the interface and device requirements catalogue. DEV-001 assigns per-controller mutual TLS. DEV-005 to DEV-008 assign command identifiers, expiry checks, acknowledgements, and deduplication. DEV-010 assigns firmware version reporting. DEV-011 to DEV-013 assign door, latch, occupancy, and tamper reports. DEV-015 assigns clock handling. DEV-016 assigns retained state and Last Will offline marking. Each DEV row keeps hardware capability Unknown per model pending a device profile.
 
-== 3. Fluent 2 flow specification
+== 3. Material 3 large-screen flow specification
 
-A8 owns Fluent 2 presentation review for this flow. The flow uses large touch targets, high contrast, square corners, and linear steps. One screen carries one action. One dialect governs each screen, and writers mix zero Material controls into kiosk screens. The LockSys platform owns session rules, content, and evidence joins in this section. Vendor kiosk software renders each screen per model, with support Unknown per model under Section 2.
+A8 owns Material 3 large-screen presentation review for this flow. The flow uses large panes, 24 to 28dp cards, 48dp minimum targets, tonal surface containers, and linear steps. One screen carries one action. One Material 3 system governs every kiosk screen, and writers mix zero other GUI controls into LockSys-owned kiosk screens. The LockSys platform owns session rules, content, and evidence joins in this section. Vendor kiosk software renders each screen per model, with support Unknown per model under Section 2.
 
 === 3.1 Self-service flow frame
 
@@ -82,7 +82,7 @@ The display follows physical reports at each failure. The platform writes diverg
 
 FR-011 requires each facility to track ADA compliance. The count rule holds at least 5 percent of lockers per facility and no fewer than one compliant locker of each type, with compliance under ADA Standards section 811 for lockers under section 225.2.1. Facility class applicability of the count stays Unknown pending owner confirmation. A13 owns the applicability confirmation with A8 review. This document claims zero facility applicability ruling.
 
-A11Y-009 in the security, privacy, safety, and accessibility requirements catalogue governs commissioning duties. Staff commission compliant lockers per unit and record reach height, operating force, knee space, approach floor clearance, door swing clearance, and placement of the tactile keypad, audio jack, volume control, tap zone marker, and high-contrast toggle. Staff operate every control from a seated approach at commissioning and record pass or fail per control with measured values. Numeric reach, force, and clearance values read Unknown until the hardware owner records commissioning values per unit against ADA Standards section 811. Tenant operator owns placement duties at the site: approach floor kept clear, door swing kept outside knee space, and power plus network provision at the bank. Vendor hardware evidence owns geometry claims per model under Section 4. A8 reviews Fluent 2 software duties for contrast, target size, text scaling, and audio provision. Audio cue provision per model holds Unknown status pending device profile evidence.
+A11Y-009 in the security, privacy, safety, and accessibility requirements catalogue governs commissioning duties. Staff commission compliant lockers per unit and record reach height, operating force, knee space, approach floor clearance, door swing clearance, and placement of the tactile keypad, audio jack, volume control, tap zone marker, and high-contrast toggle. Staff operate every control from a seated approach at commissioning and record pass or fail per control with measured values. Numeric reach, force, and clearance values read Unknown until the hardware owner records commissioning values per unit against ADA Standards section 811. Tenant operator owns placement duties at the site: approach floor kept clear, door swing kept outside knee space, and power plus network provision at the bank. Vendor hardware evidence owns geometry claims per model under Section 4. A8 reviews Material 3 large-screen software duties for contrast, target size, text scaling, and audio provision. Audio cue provision per model holds Unknown status pending device profile evidence.
 
 == 8. Open decisions
 
@@ -96,4 +96,4 @@ Writers trace the boundary to Rule PHY-RULE-1, physical states PHY-LOCKED throug
 
 == 10. Change log
 
-#block(above: 6pt, below: 6pt)[#text(size: 8pt)[#table(columns: (1fr, 1fr, 1fr, 1fr, 1fr), align: (left,) * 1, stroke: 0.4pt + luma(190), inset: 4pt, table.header([*Version*], [*Date*], [*Author role*], [*Change*], [*Approver*]), [0.1], [2026-12-15], [A10-iot-hardware-architect], [Initial Phase 07 draft: boundary statement, responsibility matrix, Fluent 2 flow and PIN lockout rules, vendor evidence bar, offline Unknowns, ADA pointer, failure modes], [])]]
+#block(above: 6pt, below: 6pt)[#text(size: 8pt)[#table(columns: (1fr, 1fr, 1fr, 1fr, 1fr), align: (left,) * 1, stroke: 0.4pt + luma(190), inset: 4pt, table.header([*Version*], [*Date*], [*Author role*], [*Change*], [*Approver*]), [0.1], [2026-12-15], [A10-iot-hardware-architect], [Initial Phase 07 draft: boundary statement, responsibility matrix, Material 3 large-screen flow and PIN lockout rules, vendor evidence bar, offline Unknowns, ADA pointer, failure modes], [])]]

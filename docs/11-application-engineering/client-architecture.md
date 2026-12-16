@@ -29,7 +29,7 @@ Checker note for parallel writers: Phase 07 writers produce sibling documents in
 
 A8 architects the client tier here: the office web application, the operator and recipient PWA surfaces, the vendor kiosk boundary, and the operator CLI pointer. Readers open the [office web application specification](office-web-application-specification.md) for office portal detail, the [operator application specification](operator-application-specification.md) for field tasks, the [end user experience specification](end-user-experience-specification.md) for recipient tasks, the [kiosk and vendor UI boundary](kiosk-and-vendor-ui-boundary.md) for the vendor split, the [frontend security and session model](frontend-security-and-session-model.md) for session rules, the [offline and error state model](offline-and-error-state-model.md) for queue and error rules, and the [page API permission matrix](page-api-permission-matrix.md) for page-level traces.
 
-Writers take surface assignments from the [design surface map](../../design/docs/surface-map.md) (DS-SURF): Material 3 for office web and phone surfaces, Fluent 2 for the kiosk. Writers take container assignments CONT-01 to CONT-05 from the [container architecture](../05-architecture/container-architecture.md) (ARCH-CONT). Writers take channel status from [ADR-017](../05-architecture/architecture-decisions/ADR-017-web-pwa-channels.md): option A (M3), responsive web and PWA for version 1, stays a Proposed recommendation pending sponsor ruling DEC-P00-01, with contradiction C-07 open. Writers take API duties from IFR-001 to IFR-022 in the [interface and device requirements catalogue](../04-requirements/interface-and-device-requirements.md). Writers take component states from CMP-01 to CMP-24 in the [component inventory](../../design/docs/component-inventory.md) (UX-COMP) and accessibility duties A11Y-001 to A11Y-010 from the [security, privacy, safety, and accessibility requirements](../04-requirements/security-privacy-safety-accessibility-requirements.md).
+Writers take surface assignments from the [design surface map](../../design/docs/surface-map.md) (DS-SURF): Material 3 on every interactive surface, adaptive on office web and API docs, large-screen on kiosk, and phone on operator and recipient. Writers take container assignments CONT-01 to CONT-05 from the [container architecture](../05-architecture/container-architecture.md) (ARCH-CONT). Writers take channel status from [ADR-017](../05-architecture/architecture-decisions/ADR-017-web-pwa-channels.md): option A (M3), responsive web and PWA for version 1, stays a Proposed recommendation pending sponsor ruling DEC-P00-01, with contradiction C-07 open. Writers take API duties from IFR-001 to IFR-022 in the [interface and device requirements catalogue](../04-requirements/interface-and-device-requirements.md). Writers take component states from CMP-01 to CMP-24 in the [component inventory](../../design/docs/component-inventory.md) (UX-COMP) and accessibility duties A11Y-001 to A11Y-010 from the [security, privacy, safety, and accessibility requirements](../04-requirements/security-privacy-safety-accessibility-requirements.md).
 
 Writers mark each target rule Proposed. Writers mark zero target rule Approved in this document. Readers find full source paths in the [source freeze manifest](../05-projects/locksys/10-maintenance/source-freeze-manifest.md). This document proves no product implementation.
 
@@ -57,7 +57,7 @@ Writers map each surface to one container and one design dialect. Writers hold e
 | SURF-WEB office web portal | CONT-01 | Material 3 adaptive | Browser web application, online | Proposed |
 | SURF-OPS operator field app | CONT-02 | Material 3 phone | PWA-first, offline-tolerant queue for reads and confirmations | Proposed |
 | SURF-REC recipient experience | CONT-03 | Material 3 phone | Responsive web and PWA, online with offline-tolerant reads | Proposed |
-| SURF-KIOSK locker kiosk | CONT-04, vendor-owned | Fluent 2 for LockSys-specified screens | Vendor kiosk application under vendor ownership | Proposed; vendor boundary rules in the sibling boundary document |
+| SURF-KIOSK locker kiosk | CONT-04, vendor-owned | Material 3 large-screen for LockSys-specified screens | Vendor kiosk application under vendor ownership | Proposed; vendor boundary rules in the sibling boundary document |
 | SURF-CLI operator CLI | CONT-05 | Terminal conventions | Terminal caller, online | Proposed |
 
 ### 3.1 Office web (SURF-WEB, CONT-01)
@@ -92,7 +92,7 @@ The platform revalidates assignment state and credential state, including revoca
 
 ### 3.3 Kiosk vendor boundary pointer (SURF-KIOSK, CONT-04)
 
-Writers hold the kiosk application under vendor ownership per model. This architecture sets zero LockSys-owned kiosk application. The [kiosk and vendor UI boundary](kiosk-and-vendor-ui-boundary.md) owns the split between LockSys-specified screens (Fluent 2 dialect, CMP-14 PIN entry, CMP-24 attract prompt and inactivity warning) and vendor-supplied interface areas. Writers label LockSys-owned and vendor-supplied areas on each kiosk screen (DS-SURF). Vendor capability per model reads Unknown until a device profile record states door, occupancy, tamper, and battery reporting support. Offline door behaviour reads Unknown with a Proposed fail-closed default. Readers find container duties in ARCH-CONT CONT-04.
+Writers hold the kiosk application under vendor ownership per model. This architecture sets zero LockSys-owned kiosk application. The [kiosk and vendor UI boundary](kiosk-and-vendor-ui-boundary.md) owns the split between LockSys-specified screens (Material 3 large-screen dialect, CMP-14 PIN entry, CMP-24 attract prompt and inactivity warning) and vendor-supplied interface areas. Writers label LockSys-owned and vendor-supplied areas on each kiosk screen (DS-SURF). Vendor capability per model reads Unknown until a device profile record states door, occupancy, tamper, and battery reporting support. Offline door behaviour reads Unknown with a Proposed fail-closed default. Readers find container duties in ARCH-CONT CONT-04.
 
 ### 3.4 CLI terminal pointer (SURF-CLI, CONT-05)
 
@@ -100,7 +100,7 @@ Writers hold the CLI as an online terminal caller with zero offline authority (P
 
 ### 3.5 Component dialect remap
 
-Writers flag one conflict in this section. The component inventory rows carry dialect labels from the Phase 05 mapping: Fluent 2 on office web, Material 3 on touch and kiosk forms. DS-SURF supersedes the mapping for the design tree: Material 3 adaptive on office web, Material 3 phone on operator and recipient surfaces, Fluent 2 on kiosk screens. Writers carry CMP identifiers, required states (D, H, F, Dis, L, E, O, Den), accessibility notes, and size floors from the inventory. Writers remap the dialect column per DS-SURF before a screen spec builds a component. A8 owns the remap at the screen phase. Writers hold the remap as an open defect until screen specs land.
+Writers record that the earlier dialect labels are resolved. Component inventory rows now carry Material 3 across interactive surfaces: adaptive on office web and API docs, large-screen on kiosk, and phone on operator and recipient. DS-SURF and the design system agree on that mapping. Writers carry CMP identifiers, required states (D, H, F, Dis, L, E, O, Den), accessibility notes, and size floors from the inventory. Writers remap the dialect column per DS-SURF before a screen spec builds a component. A8 owns the remap at the screen phase. Writers hold the remap as an open defect until screen specs land.
 
 ### 3.6 Server state and client state rules
 
@@ -119,12 +119,12 @@ Section 4 rules bind each surface in Section 3. Writers hold each rule at Propos
 
 ### 4.1 Design token consumption
 
-Writers consume tokens from [design-tokens.json](../../design/mockups/design-tokens.json) (UX-DESIGN-TOKENS, status Proposed, owner A8). The file carries seed primary #1E40AF, semantic colour roles, a type scale, spacing steps on an 8px grid, radius steps, shadows, motion durations, focus outline 2px solid, breakpoints, and target floors (48px touch, 44px kiosk, 24px web minimum).
+Writers consume tokens from [design-tokens.json](../../design/mockups/design-tokens.json) (UX-DESIGN-TOKENS, status Proposed, owner A8). The file carries seed primary #1E40AF, semantic colour roles, a type scale, spacing steps on an 8px grid, radius steps, shadows, motion durations, focus outline 2px solid, breakpoints, and target floors (48px touch, 48dp kiosk, 24px web minimum).
 
 Consumption rules:
 
 1. Component code binds semantic roles: brand-primary, text-primary, surface-card, border-divider, focus-indicator, error, success, warning, and info groups. Component code holds zero raw hex value as a design decision.
-2. The build step generates theme values from the JSON file. Generated Fluent and Material 3 role values carry Assumption status in each token description (OD-02, OD-03). Writers test generated pairs at build and record contrast results per token pair (A11Y-005).
+2. The build step generates theme values from the JSON file. Generated Material 3 role values carry Assumption status in each token description (OD-02, OD-03). Writers test generated pairs at build and record contrast results per token pair (A11Y-005).
 3. Success, warning, and info mappings on Material 3 surfaces carry Assumption status (OD-06). Writers treat CMP-09 and CMP-16 touch variants as component-level Assumptions until a ruling lands.
 4. The input border pair measures 1.5:1 against a stated 3:1 requirement (OD-07). Writers record OD-07 as an open defect against A11Y-001 and A11Y-005. Writers ship zero screen spec against the failing pair.
 5. Dark mode values, Neutral 400/600/800, font fallback stacks, letter spacing, and easing read Unknown in the token file. Writers hold zero fallback invention for Unknown tokens.
@@ -204,7 +204,7 @@ Writers test to the WCAG 2.2 AA candidate target. A11Y-001 governs the candidate
 | A11Y-003 | Visible focus indicator on each interactive element. CMP-19 polite live region. CMP-18 disconnect banner with reconnect action | Proposed |
 | A11Y-004 | Text labels name each target record. Status badges pair colour with text (CMP-09). Field errors sit beside inputs (CMP-07) | Proposed |
 | A11Y-005 | Token pair contrast measurement per theme state. OD-07 recorded as a defect | Proposed |
-| A11Y-006 | 48dp phone and PWA targets, 44px kiosk targets. 200 percent font scaling with zero truncation | Proposed |
+| A11Y-006 | 48dp phone, PWA, and kiosk targets. 200 percent font scaling with zero truncation | Proposed |
 | A11Y-007 | Screen reader labels state unlock steps, QR purpose, locker identity, expiry, and PIN alternative (CMP-14, CMP-15) | Proposed |
 | A11Y-008 | Kiosk inactivity warning, high-contrast toggle, audio prompts, tactile keypad mirror (CMP-24). Vendor hardware evidence absent | Proposed |
 | A11Y-009 | Physical locker commissioning per facility. Hardware records sit outside the client tier | Proposed |

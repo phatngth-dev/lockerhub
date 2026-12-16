@@ -30,11 +30,11 @@ Owner: A8-frontend-accessibility-architect. Status: draft. Evidence status: Prop
 | Operator phone (M3) | Stepper states announce by text, never by colour or icon alone | Inspection | Not run |
 | Operator phone (M3) | 48dp touch targets on primary actions | Token rule inspection | Not run |
 | Recipient phone (M3) | Error and expired states name the recovery action in text | Inspection of SCR-REC-PICK frame | Not run |
-| Kiosk (Fluent 2) | Large type runs one action per screen; support number persists | Inspection of SCR-KIOSK-FLOW | Not run |
+| Kiosk (Material 3 large-screen) | Large type runs one action per pane; support number persists; 48dp minimum targets | Inspection of SCR-KIOSK-FLOW | Not run |
 | Kiosk (physical) | Reach and operability follow ADA locker rules (225.2.1/811 as recorded in Phase 00 discovery) | Counsel and hardware evidence | Not run |
 | CLI (text) | Exit codes and error text carry meaning without colour | Inspection of legacy CLI frame | Not run |
 | All surfaces | 200 percent font scaling keeps actions reachable | Test at build | Not run |
 | All surfaces | Reduced motion replaces animated transitions | Test at build | Not run |
 | All surfaces | Language, time zone, and locale render per tenant settings | Test at build | Not run |
 
-Open defects carried: input-border contrast at 1.5:1 in the source token record (owner A8, fix before build), generated theme pairs untested (OD-02/OD-03), kiosk vendor hardware evidence absent.
+Open defects carried: input-border contrast at 1.5:1 in the source token record (owner A8, fix before build), generated theme pairs untested (OD-02/OD-03), kiosk vendor hardware evidence absent. Material 3 breakpoint, colour role, shape, and navigation-rail context was verified on 2026-12-15 through Context7 `/websites/m3_material_io` and Firecrawl `m3.material.io` pages, recorded in [design-system.md](design-system.md).

@@ -26,7 +26,7 @@ last_reviewed: "2026-12-15"
 Status: Proposed. The Frontend and Accessibility Architect (A8) owns this inventory with input from the Product and Business Analyst (A3). The Requirements Engineer (A4) and the Documentation Architect (A0) review this inventory. No screen in this inventory carries Approved status. Writers claim no implementation evidence and no test result in this inventory.
 
 
-> Combined edition (2026-12-15, fork branch): this inventory merges the Phase 05 screen inventory (57 screens, SCR-OFF/OPS/REC/KIOSK/CLI families) into the rebuilt design pack. Office-web screens now use Material 3 adaptive per owner direction (Phase 05 original used Fluent 2 for office web). Kiosk screens use Fluent 2. The appendix maps every rebuilt frame file to inventory IDs.
+> Combined edition (2026-12-15, fork branch): this inventory merges the Phase 05 screen inventory (57 screens, SCR-OFF/OPS/REC/KIOSK/CLI families) into the rebuilt design pack. Every interactive surface now uses Material Design 3 per the recorded owner direction: adaptive on office web, large-screen on kiosk, and phone on operator and recipient surfaces. Screen-by-screen Material 3 details live in the [m3 detail folder](m3/README.md). The appendix maps every rebuilt frame file to inventory IDs.
 
 ## 1. Purpose and basis
 
@@ -129,7 +129,7 @@ Writers design the LockSys kiosk screens in this section. A vendor-supplied devi
 | SCR-KIOSK-010 | Rental access during term | ACT-04 | Open the rented compartment during the term. Entry: SCR-KIOSK-002 or SCR-KIOSK-003 | Compartment identity, access result, term state | Open compartment, close door, report fault | LDG, ERR, DEN, EXP (expired rental), OFF | FR-015 to FR-019; SAF-001; A11Y-007, A11Y-008; AC-003, AC-018, AC-031 | Existing M6, M7 |
 | SCR-KIOSK-011 | Timeout, privacy clear, and offline denial | ACT-04, ACT-05, ACT-07, guest | Close the session with no credential value on screen. Entry: inactivity timer on any kiosk task | Countdown warning, More time action, privacy clear statement, offline denial statement | Extend time, end session, start over | EXP (session timeout), OFF, DEN | SEC-009; PRI-008; A11Y-008; AC-026, AC-035 | New frame in Phase 05 mockups (state overlay on M4, M6, M7 patterns) |
 
-Writers state the kiosk accessibility floor for every SCR-KIOSK row. Targets measure at least 44 by 44px in the high-contrast theme. The tactile keypad mirrors every PIN action. Audio prompts mirror screen text, speak zero PIN digits, and stop at the privacy clear. The high-contrast toggle sits on SCR-KIOSK-001 and on every task screen header and resets at the privacy clear (A11Y-006, A11Y-008, AC-035). Device audio provision stays Unknown per device profile.
+Writers state the kiosk accessibility floor for every SCR-KIOSK row. Targets measure at least 48 by 48dp in the high-contrast theme, following Material 3 touch target guidance retrieved on 2026-12-15. The tactile keypad mirrors every PIN action. Audio prompts mirror screen text, speak zero PIN digits, and stop at the privacy clear. The high-contrast toggle sits on SCR-KIOSK-001 and on every task screen header and resets at the privacy clear (A11Y-006, A11Y-008, AC-035). Device audio provision stays Unknown per device profile.
 
 ## 7. CLI screens (SCR-CLI)
 
@@ -172,18 +172,18 @@ Writers record four open items that touch this inventory. The native application
 
 Approval record: none. Approver: Unknown. Date: 2026-12-15. Writers mark the inventory Proposed and claim screen validation for zero rows.
 
-## Appendix: rebuilt frame files (design pack, 24 frames)
+## Appendix: rebuilt frame files (design pack, 36 frames)
 
 | Frame file | Inventory IDs covered | Surface / system |
 |---|---|---|
 | 00-cover.png | Pack index (no SCR id) | Board |
-| 01-design-system.png | SCR-DS board (all families) | M3 + Fluent specimens |
+| 01-design-system.png | SCR-DS board (all families) | Material 3 tokens, roles, components, and states |
 | 02-web-dashboard.png | SCR-OFF-001 to SCR-OFF-003 area (dashboard, KPI cards, exception queue) | Office web, Material 3 adaptive |
 | 03-web-lockers-assignment.png | SCR-OFF locker and assignment screens | Office web, Material 3 adaptive |
 | 04-operator-deposit.png | SCR-OPS-004 deposit confirmation | Operator, Material 3 phone |
 | 05-operator-offline-sync.png | SCR-OPS-006 offline queue | Operator, Material 3 phone |
 | 06-recipient-pickup.png | SCR-REC-007 pickup and expired credential | Recipient, Material 3 phone |
-| 07-kiosk-fluent-flow.png | SCR-KIOSK-001..004 flow area | Kiosk, Fluent 2 |
+| 07-kiosk-self-service.png | SCR-KIOSK-001..004 flow area | Kiosk, Material 3 large-screen |
 | 08-rental-pricing.png | SCR-REC rental pricing screens | Recipient, Material 3 phone |
 | 09-evidence-chain.png | SCR-OFF evidence screens | Office web, Material 3 adaptive |
 | 10-system-design.png | Board (SYS traces) | Board |
@@ -198,8 +198,20 @@ Approval record: none. Approver: Unknown. Date: 2026-12-15. Writers mark the inv
 | 19-notifications.png | SCR-OPS-010 (new) | Operator/recipient, Material 3 phone |
 | 20-deposit-jammed.png | SCR-OPS-011 (new) | Operator, Material 3 phone |
 | 21-pickup-door-failed.png | SCR-REC-012 (new) | Recipient, Material 3 phone |
-| 22-kiosk-pin-lockout.png | SCR-KIOSK-012 (new) | Kiosk, Fluent 2 |
+| 22-kiosk-pin-lockout.png | SCR-KIOSK-012 (new) | Kiosk, Material 3 large-screen |
 | 23-state-gallery-web.png | SCR-OFF-030 (new) | Office web, Material 3 adaptive |
+| 24-office-signin-mfa.png | SCR-OFF-001 sign-in and MFA | Office web, Material 3 adaptive |
+| 25-kiosk-attract-access.png | SCR-KIOSK-001 attract and accessibility | Kiosk, Material 3 large-screen |
+| 26-kiosk-credential-methods.png | SCR-KIOSK-003 QR, RFID, guest, biometric methods | Kiosk, Material 3 large-screen |
+| 27-kiosk-parcel-flows.png | SCR-KIOSK-005 deposit and SCR-KIOSK-006 pickup | Kiosk, Material 3 large-screen |
+| 28-kiosk-asset-flows.png | SCR-KIOSK-007 checkout and SCR-KIOSK-008 check-in | Kiosk, Material 3 large-screen |
+| 29-kiosk-evidence-keys.png | SCR-KIOSK-009 evidence and provisional key pages | Kiosk, Material 3 large-screen |
+| 30-kiosk-attendant-recovery.png | SCR-KIOSK-011 attendant, timeout, offline, fault overlays | Kiosk, Material 3 large-screen |
+| 31-office-parcels-assets-keys.png | SCR-OFF-013 parcel, asset, key variants and SCR-OFF-014 | Office web, Material 3 adaptive |
+| 32-office-tenant-config.png | SCR-OFF-004 tenant configuration | Office web, Material 3 adaptive |
+| 33-office-notifications-pricing.png | Notification template pages and pricing plan pages | Office web, Material 3 adaptive |
+| 34-office-rental-revenue.png | SCR-OFF-009, SCR-OFF-020 subscription and revenue pages | Office web, Material 3 adaptive |
+| 35-office-reports-admin.png | Later revenue, localization, and offboarding screens | Office web, Material 3 adaptive |
 
 Promoted appendix screens (Phase 15 integration, frame-existence promotion; A8 owns, A4 reviews):
 

@@ -2,6 +2,10 @@
 
 This folder holds the full replacement documentation set for LockSys, the multi-tenant smart locker platform. Writers restated the set from the frozen source baseline and record legacy locker code as implementation evidence. Readers start here and follow the reading order in the next section. Readers never need to open the frozen source archive to get the substance of a requirement, and readers can still trace every requirement to its origin label in words. Readers find full source paths in the [source freeze manifest](10-maintenance/source-freeze-manifest.md).
 
+## Navigation guides
+
+Readers who move between the ideal sources, the old source archive, and the tracked LockSys platform start with the [navigation guide index](12-navigation-guides/README.md). The guides map the repository layout, ideal-to-module crosswalk, old-source audit, phase docs and Typst books, build sequence, agent routing, traceability, open gaps, and current navigation hazards. The project folder also holds [13-delivery/](13-delivery/README.md) for delivery and commercial readiness and [14-legacy-assessment/](14-legacy-assessment/README.md) for old-source legacy assessment, including its [legacy delivery subfolder](14-legacy-assessment/13-delivery/README.md). The [Phase 99 book](../../typst/phase99/Phase99-Legacy-Assessment-and-Audit-Guide.pdf) compiles the legacy assessment context and old-source audit.
+
 ## Reading order
 
 1. [Project charter](00-governance/project-charter.md) states purpose, scope, constraints, and success measures.

@@ -7,7 +7,7 @@ Reviewers: Security Engineer, QA Engineer, Support and Operations.
 Status vocabulary: Implemented, Verified, Tested, Approved, Proposed, Assumption, Unknown, Contradictory.
 Overall status: Proposed.
 
-Writers design every command against the REST conventions in the sibling document `08-api-device-design.md` in this folder: `/tenants/{tenantId}/...` resource paths, tenant isolation from the authenticated principal, and the problem type mapping in Section 7. Writers link to `08-api-device-design.md` for the authoritative path list, schema fields, pagination rule, and error types. Writers mark each divergence from `docs/05-projects/locksys/05-development/api-contracts.md` Sections 2, 6, and 7 as Proposed until the owner of document 08 confirms the rule.
+Writers design every command against the REST conventions in the sibling document `08-api-device-design.md` in this folder: `/tenants/{tenantId}/...` resource paths, tenant isolation from the authenticated principal, and the problem type mapping in Section 7. Writers link to `08-api-device-design.md` for the authoritative path list, schema fields, pagination rule, and error types. Screen-by-screen CLI and API documentation rules live in [design/docs/m3/api-cli.md](../../../../design/docs/m3/api-cli.md). Writers mark each divergence from `docs/05-projects/locksys/05-development/api-contracts.md` Sections 2, 6, and 7 as Proposed until the owner of document 08 confirms the rule.
 
 ## 1. Purpose and scope
 
